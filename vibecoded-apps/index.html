@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluffy's Vibecoded Apps</title>
+  <link rel="icon" href="./icons/home.ico" type="image/x-icon" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111317;
+      color: #e6e8ec;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    p.subtitle { color: #9aa0a6; margin-top: 0; }
+    .app-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .app-card {
+      display: block;
+      padding: 1.25rem;
+      background: #1b1f26;
+      border: 1px solid #2d333f;
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .app-card:hover { border-color: #5b8def; }
+    .app-card h2 { margin: 0 0 0.35rem; font-size: 1.15rem; color: #7aa7ff; }
+    .app-card p { margin: 0; color: #b0b6c0; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>Fluffy's Vibecoded Apps</h1>
+  <p class="subtitle">Browser-based 3D CAD and engine-building tools.</p>
+
+  <div class="app-grid">
+    <!-- <a class="app-card" href="./parametric-part-studio/">
+      <h2>Parametric Part Studio</h2>
+      <p>Generate 3D-printable fittings, adapters, and modular parts with live inspection and STL export.</p>
+    </a> -->
+
+    <a class="app-card" href="./engine-cid-calculator/">
+      <h2>Engine CID Calculator</h2>
+      <p>Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.</p>
+    </a>
+  </div>
+</body>
+</html>
