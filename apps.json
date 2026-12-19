@@ -1,0 +1,26 @@
+[
+  {
+    "id": "engine-cid-calculator",
+    "title": "Engine CID Calculator",
+    "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
+    "href": "./engine-cid-calculator/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator",
+    "icon": "./engine-cid-calculator/engine-cid-calculator.ico",
+    "category": "Engineering",
+    "tags": ["V8", "Displacement", "Automotive", "Calculator"],
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": "parametric-part-studio",
+    "title": "Parametric Part Studio",
+    "description": "Generate 3D-printable fittings, adapters, and modular parts with live inspection and STL export.",
+    "href": "./parametric-part-studio/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/parametric-part-studio",
+    "icon": "./parametric-part-studio/parametric-part-studio.ico",
+    "category": "3D & Parts",
+    "tags": ["3D Printing", "CAD", "Parametric", "STL Export"],
+    "featured": true,
+    "status": "inactive"
+  }
+]

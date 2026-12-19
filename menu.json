@@ -1,0 +1,14 @@
+[
+  {
+    "id": "downloads",
+    "label": "Downloads",
+    "icon": "download",
+    "action": "downloads"
+  },
+  {
+    "id": "changelog",
+    "label": "Changelog",
+    "icon": "history",
+    "action": "changelog"
+  }
+]

@@ -1,56 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluffy's Vibecoded Apps</title>
-  <link rel="icon" href="./icons/home.ico?v=2" type="image/x-icon" />
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #111317;
-      color: #e6e8ec;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2rem 1rem;
-      line-height: 1.5;
-    }
-    h1 { margin-bottom: 0.25rem; }
-    p.subtitle { color: #9aa0a6; margin-top: 0; }
-    .app-grid {
-      display: grid;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-    .app-card {
-      display: block;
-      padding: 1.25rem;
-      background: #1b1f26;
-      border: 1px solid #2d333f;
-      border-radius: 10px;
-      text-decoration: none;
-      color: inherit;
-    }
-    .app-card:hover { border-color: #5b8def; }
-    .app-card h2 { margin: 0 0 0.35rem; font-size: 1.15rem; color: #7aa7ff; }
-    .app-card p { margin: 0; color: #b0b6c0; font-size: 0.95rem; }
-  </style>
+  <link rel="icon" href="./home.ico?v=2" type="image/x-icon" />
+  <meta
+    name="description"
+    content="A curated suite of automotive calculators, 3D parametric studios, and experimental software tools."
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fva-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <h1>Fluffy's Vibecoded Apps</h1>
-  <p class="subtitle">Browser-based 3D CAD and engine-building tools.</p>
+  <!-- Floating Corner Controls -->
+  <header class="top-controls">
+    <button
+      id="menuToggle"
+      class="icon-btn"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-controls="sidebar"
+      aria-expanded="false"
+      title="Menu"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
 
-  <div class="app-grid">
-    <!-- <a class="app-card" href="./parametric-part-studio/">
-      <h2>Parametric Part Studio</h2>
-      <p>Generate 3D-printable fittings, adapters, and modular parts with live inspection and STL export.</p>
-    </a> -->
+    <button
+      id="themeToggle"
+      class="icon-btn"
+      type="button"
+      aria-label="Switch to light mode"
+      title="Toggle theme"
+    >
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"></circle>
+        <line x1="12" y1="2.5" x2="12" y2="5"></line>
+        <line x1="12" y1="19" x2="12" y2="21.5"></line>
+        <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+        <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+        <line x1="2.5" y1="12" x2="5" y2="12"></line>
+        <line x1="19" y1="12" x2="21.5" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+        <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+      </svg>
+    </button>
+  </header>
 
-    <a class="app-card" href="./engine-cid-calculator/">
-      <h2>Engine CID Calculator</h2>
-      <p>Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.</p>
-    </a>
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero">
+      <h1>Fluffy's Vibecoded Apps</h1>
+      <p class="subtitle">
+        A curated suite of automotive calculators, 3D parametric studios, and experimental software tools.
+      </p>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filter apps">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.2"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search apps by name, description, or #tag..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search apps by name, description, or tag"
+        />
+      </div>
+
+      <div id="filterBar" class="filter-bar" role="group" aria-label="Filter apps by category">
+        <!-- Populated dynamically from apps.json -->
+      </div>
+    </section>
+
+    <section id="appsGrid" class="apps-grid" aria-live="polite">
+      <!-- Populated dynamically from apps.json -->
+    </section>
+  </main>
+
+  <!-- Sidebar Drawer Backdrop -->
+  <div id="sidebarBackdrop" class="backdrop" hidden></div>
+
+  <!-- Sidebar Navigation Drawer -->
+  <aside
+    id="sidebar"
+    class="sidebar"
+    aria-label="Navigation menu"
+    aria-hidden="true"
+  >
+    <div class="sidebar-header">
+      <span class="sidebar-title">MENU</span>
+      <button
+        id="sidebarClose"
+        class="icon-btn icon-btn-sm"
+        type="button"
+        aria-label="Close navigation menu"
+        title="Close menu"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="sidebarNav" class="sidebar-nav" aria-label="Sidebar links">
+      <!-- Populated dynamically from menu.json -->
+    </nav>
+  </aside>
+
+  <!-- Modal Backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <!-- Downloads Modal -->
+    <div
+      id="downloadsModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="downloadsTitle"
+      hidden
+    >
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v12"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 id="downloadsTitle">Downloads</h2>
+            <p class="modal-subtitle">Available packages and standalone files.</p>
+          </div>
+        </div>
+        <button
+          class="icon-btn icon-btn-sm modal-close"
+          type="button"
+          data-close-modal
+          aria-label="Close downloads modal"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="downloadsBody" class="modal-body">
+        <!-- Populated dynamically from downloads.json -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" type="button" data-close-modal>Done</button>
+      </div>
+    </div>
+
+    <!-- Changelog Modal -->
+    <div
+      id="changelogModal"
+      class="modal modal-wide"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="changelogTitle"
+      hidden
+    >
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 id="changelogTitle">Changelog</h2>
+            <p class="modal-subtitle">Recent updates and improvements.</p>
+          </div>
+        </div>
+        <button
+          class="icon-btn icon-btn-sm modal-close"
+          type="button"
+          data-close-modal
+          aria-label="Close changelog modal"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="changelogBody" class="modal-body">
+        <!-- Populated dynamically from changelog.json -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" type="button" data-close-modal>Done</button>
+      </div>
+    </div>
   </div>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>

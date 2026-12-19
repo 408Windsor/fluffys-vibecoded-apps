@@ -1,0 +1,12 @@
+[
+  {
+    "id": "engine-cid-calculator-v1",
+    "title": "Engine CID Calculator V1",
+    "version": "v1.0.0",
+    "description": "Short description of the downloadable file.",
+    "size": "1.2 MB",
+    "icon": "./engine-cid-calculator/engine-cid-calculator.ico",
+    "href": "./downloads/engine-cid-calculator-v1.zip",
+    "filename": "engine-cid-calculator-v1.zip"
+  }
+]
