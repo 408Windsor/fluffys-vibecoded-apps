@@ -1,0 +1,21 @@
+[
+  {
+    "id": "2026-12-17",
+    "date": "2026-12-17",
+    "title": "Navigation Menu & Filtering",
+    "changes": [
+      "Added a customizable sidebar menu configured through menu.json with Downloads and Changelog.",
+      "Replaced the app counter with a Featured filter toggle.",
+      "Removed the top version badge and card Source buttons for a cleaner layout."
+    ]
+  },
+  {
+    "id": "2026-12-16",
+    "date": "2026-12-16",
+    "title": "Custom App Icons & JSON Catalog",
+    "changes": [
+      "Added support for relative file paths (such as .png and .ico) for app icons.",
+      "Moved app catalog entries, icons, and source URLs into apps.json."
+    ]
+  }
+]
