@@ -44,6 +44,7 @@ A pure static HTML/CSS/JS hub designed for **GitHub Pages** with JSON-driven con
 ### Add a sidebar item (`menu.json`)
 - Built-in modal actions: `"action": "downloads"` or `"action": "changelog"`.
 - Custom links: provide `"href"` (optional `"external": true` opens in a new tab).
+- Setting `"status": "inactive"`, `"hidden"`, or `"archived"` hides a menu item without deleting its entry (`"active"` or omitted shows it).
 - Supported icon keys include `download`, `history`, `home`, `link`, `external-link`, `github`, `info`, `code`, `book`, `file`, `wrench`, `cube`, `gear`, `flask`, `star`, and `grid`.
 
 ### Add a download (`downloads.json`)

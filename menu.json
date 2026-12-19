@@ -3,12 +3,14 @@
     "id": "downloads",
     "label": "Downloads",
     "icon": "download",
-    "action": "downloads"
+    "action": "downloads",
+    "status": "inactive"
   },
   {
     "id": "changelog",
     "label": "Changelog",
     "icon": "history",
-    "action": "changelog"
+    "action": "changelog",
+    "status": "active"
   }
 ]

@@ -243,11 +243,13 @@
   /* ------------------------------------------------------------------------
      Rendering: Filters & App Cards
      ------------------------------------------------------------------------ */
+  function isVisibleStatus(item) {
+    const status = String(item.status ?? "active").toLowerCase();
+    return status !== "inactive" && status !== "hidden" && status !== "archived";
+  }
+
   function visibleApps() {
-    return state.apps.filter((app) => {
-      const status = String(app.status ?? "active").toLowerCase();
-      return status !== "inactive" && status !== "hidden" && status !== "archived";
-    });
+    return state.apps.filter(isVisibleStatus);
   }
 
   function getCategories() {
@@ -433,19 +435,23 @@
   function renderMenu() {
     el.sidebarNav.innerHTML = "";
 
-    if (!state.loaded.menu || state.menu.length === 0) {
+    const items = state.menu.filter(isVisibleStatus);
+
+    if (!state.loaded.menu || items.length === 0) {
       const msg = document.createElement("p");
       msg.className = "subtitle";
       msg.style.padding = "8px 12px";
       msg.style.fontSize = "0.86rem";
-      msg.textContent = state.loaded.menu
-        ? "No menu items in menu.json."
-        : "Could not load menu.json.";
+      msg.textContent = !state.loaded.menu
+        ? "Could not load menu.json."
+        : state.menu.length === 0
+          ? "No menu items in menu.json."
+          : "No active menu items.";
       el.sidebarNav.appendChild(msg);
       return;
     }
 
-    for (const item of state.menu) {
+    for (const item of items) {
       const action = String(item.action || "").toLowerCase();
       const hasAction = action === "downloads" || action === "changelog";
 
