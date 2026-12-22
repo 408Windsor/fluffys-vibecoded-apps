@@ -1,0 +1,613 @@
+/* ==========================================================================
+   Shared App Sidebar Menu & Modals (Home Page + all ./<app-id>/ pages)
+   Adapts automatically to html.dark (Tailwind-style) and html[data-theme="dark"]
+   ========================================================================== */
+:root {
+  --fva-menu-surface: #ffffff;
+  --fva-menu-modal-bg: #ffffff;
+  --fva-menu-card-bg: #f8fafc;
+  --fva-menu-btn-bg: #f8fafc;
+  --fva-menu-btn-hover: #f1f5f9;
+  --fva-menu-item-hover: #f1f5f9;
+  --fva-menu-border: #e2e8f0;
+  --fva-menu-border-strong: #cbd5e1;
+  --fva-menu-text: #0f172a;
+  --fva-menu-text-body: #334155;
+  --fva-menu-text-muted: #64748b;
+  --fva-menu-text-dim: #6e7d92;
+  --fva-menu-accent: #1d6ef2;
+  --fva-menu-accent-hover: #155bd1;
+  --fva-menu-accent-soft: #eff6ff;
+  --fva-menu-accent-border: #bfdbfe;
+  --fva-menu-icon-bg: #f1f5f9;
+  --fva-menu-backdrop: rgba(15, 23, 42, 0.4);
+  --fva-menu-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  --fva-menu-focus: rgba(29, 110, 242, 0.35);
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --fva-menu-surface: #0d111a;
+  --fva-menu-modal-bg: #121722;
+  --fva-menu-card-bg: #0d111a;
+  --fva-menu-btn-bg: #161c28;
+  --fva-menu-btn-hover: #1e2636;
+  --fva-menu-item-hover: #1a2232;
+  --fva-menu-border: #1e293b;
+  --fva-menu-border-strong: #2c3749;
+  --fva-menu-text: #f1f5f9;
+  --fva-menu-text-body: #b7c2d0;
+  --fva-menu-text-muted: #8b95a7;
+  --fva-menu-text-dim: #6f7a8e;
+  --fva-menu-accent: #5aa2ff;
+  --fva-menu-accent-hover: #317ef7;
+  --fva-menu-accent-soft: #132238;
+  --fva-menu-accent-border: #1f3657;
+  --fva-menu-icon-bg: #141b27;
+  --fva-menu-backdrop: rgba(4, 7, 13, 0.68);
+  --fva-menu-shadow: 0 28px 64px rgba(0, 0, 0, 0.58);
+  --fva-menu-focus: rgba(96, 165, 250, 0.45);
+}
+
+body.fva-menu-open {
+  overflow: hidden;
+}
+
+/* Trigger & Close Buttons */
+.fva-menu-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fva-menu-btn-bg);
+  border: 1px solid var(--fva-menu-border-strong);
+  border-radius: 9px;
+  color: var(--fva-menu-text-body);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fva-menu-btn:hover {
+  background: var(--fva-menu-btn-hover);
+  color: var(--fva-menu-text);
+}
+
+.fva-menu-btn:focus-visible,
+.fva-sidebar-item:focus-visible,
+.fva-btn-primary:focus-visible {
+  outline: 2px solid var(--fva-menu-focus);
+  outline-offset: 2px;
+}
+
+.fva-menu-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fva-menu-btn-sm {
+  width: 34px;
+  height: 34px;
+}
+
+.fva-menu-btn-sm svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Backdrop & Sidebar Drawer */
+.fva-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: var(--fva-menu-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.fva-sidebar-backdrop.open {
+  opacity: 1;
+}
+
+.fva-sidebar-backdrop[hidden],
+.fva-modal-backdrop[hidden],
+.fva-modal[hidden] {
+  display: none !important;
+}
+
+.fva-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 910;
+  width: min(300px, 84vw);
+  background: var(--fva-menu-surface);
+  border-right: 1px solid var(--fva-menu-border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.fva-sidebar.open {
+  transform: translateX(0);
+}
+
+.fva-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 16px;
+}
+
+.fva-sidebar-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--fva-menu-text-muted);
+}
+
+.fva-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.fva-sidebar-divider {
+  height: 1px;
+  background: var(--fva-menu-border);
+  margin: 8px 4px;
+}
+
+.fva-sidebar-section {
+  padding: 4px 10px 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fva-menu-text-muted);
+}
+
+.fva-sidebar-item {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fva-menu-text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fva-sidebar-item:hover {
+  background: var(--fva-menu-item-hover);
+  border-color: var(--fva-menu-border);
+}
+
+.fva-sidebar-item.is-current {
+  background: var(--fva-menu-accent-soft);
+  border-color: var(--fva-menu-accent-border);
+  color: var(--fva-menu-accent);
+  font-weight: 600;
+}
+
+.fva-sidebar-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--fva-menu-icon-bg);
+  border: 1px solid var(--fva-menu-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--fva-menu-text-muted);
+}
+
+.fva-sidebar-item:hover .fva-sidebar-icon,
+.fva-sidebar-item.is-current .fva-sidebar-icon {
+  color: var(--fva-menu-accent);
+}
+
+.fva-sidebar-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fva-sidebar-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fva-sidebar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fva-sidebar-empty {
+  margin: 4px 10px;
+  font-size: 0.82rem;
+  color: var(--fva-menu-text-muted);
+}
+
+/* ==========================================================================
+   Shared Downloads & Changelog Modals
+   ========================================================================== */
+.fva-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fva-menu-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.fva-modal {
+  width: 100%;
+  max-width: 745px;
+  max-height: min(86vh, 720px);
+  background: var(--fva-menu-modal-bg);
+  border: 1px solid var(--fva-menu-border-strong);
+  border-radius: 16px;
+  box-shadow: var(--fva-menu-shadow);
+  color: var(--fva-menu-text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fva-modal-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fva-modal-wide {
+  max-width: 745px;
+}
+
+@keyframes fva-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.fva-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+}
+
+.fva-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fva-modal-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--fva-menu-accent-soft);
+  border: 1px solid var(--fva-menu-accent-border);
+  color: var(--fva-menu-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fva-modal-badge svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fva-modal-heading h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fva-menu-text);
+}
+
+.fva-modal-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.87rem;
+  color: var(--fva-menu-text-muted);
+}
+
+.fva-modal-body {
+  padding: 2px 24px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fva-modal-footer {
+  padding: 12px 24px 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fva-btn-primary {
+  height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: #1d6ef2;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.fva-btn-primary:hover {
+  background: var(--fva-menu-accent-hover);
+}
+
+.fva-btn-primary svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fva-modal-state {
+  padding: 28px 18px;
+  text-align: center;
+  background: var(--fva-menu-card-bg);
+  border: 1px dashed var(--fva-menu-border-strong);
+  border-radius: 12px;
+  color: var(--fva-menu-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Downloads */
+.fva-download-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  background: var(--fva-menu-card-bg);
+  border: 1px solid var(--fva-menu-border);
+  border-radius: 12px;
+}
+
+.fva-download-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  background: var(--fva-menu-modal-bg);
+  border: 1px solid var(--fva-menu-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: var(--fva-menu-accent);
+}
+
+.fva-download-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fva-download-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fva-download-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fva-download-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fva-download-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 650;
+  color: var(--fva-menu-text);
+}
+
+.fva-download-version {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--fva-menu-text-muted);
+}
+
+.fva-download-desc {
+  margin: 3px 0 4px;
+  font-size: 0.84rem;
+  color: var(--fva-menu-text-body);
+  line-height: 1.4;
+}
+
+.fva-download-size {
+  font-size: 0.78rem;
+  color: var(--fva-menu-text-dim);
+}
+
+/* Changelog */
+.fva-changelog-card {
+  padding: 18px 20px;
+  background: var(--fva-menu-card-bg);
+  border: 1px solid var(--fva-menu-border);
+  border-radius: 12px;
+}
+
+.fva-changelog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fva-changelog-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--fva-menu-text);
+}
+
+.fva-changelog-section + .fva-changelog-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fva-menu-border);
+}
+
+.fva-changelog-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--fva-menu-text-muted);
+  white-space: nowrap;
+}
+
+.fva-changelog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fva-changelog-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.88rem;
+  color: var(--fva-menu-text-body);
+  line-height: 1.48;
+}
+
+.fva-changelog-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fva-menu-accent);
+}
+
+@media (max-width: 640px) {
+  .fva-download-card {
+    flex-wrap: wrap;
+  }
+
+  .fva-download-card .fva-btn-primary {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .fva-changelog-head {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .fva-modal-header {
+    padding: 18px 18px 14px;
+  }
+
+  .fva-modal-body {
+    padding: 2px 18px 14px;
+  }
+
+  .fva-modal-footer {
+    padding: 10px 18px 16px;
+  }
+}
+
+/* Shared 2-State Theme Button (Sun in dark mode, Moon in light mode) */
+.fva-theme-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.fva-theme-btn .fva-icon-sun,
+.fva-theme-btn .fva-icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .fva-theme-btn .fva-icon-sun {
+  display: block;
+}
+
+html[data-theme="light"] .fva-theme-btn .fva-icon-moon {
+  display: block;
+}
+
+/* Fallback if data-theme isn't set yet */
+html:not([data-theme]) .fva-theme-btn .fva-icon-sun {
+  display: block;
+}

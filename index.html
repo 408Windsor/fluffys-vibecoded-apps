@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluffy's Vibecoded Apps</title>
-  <link rel="icon" href="./home.ico?v=2" type="image/x-icon" />
+  <link rel="icon" href="./icons/home-48x48.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/home-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/home-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/home-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/home-180x180.png" />
   <meta
     name="description"
     content="A curated suite of automotive calculators, 3D parametric studios, and experimental software tools."
@@ -12,26 +16,28 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("fva-theme");
-        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        var saved = localStorage.getItem("fva-theme") || localStorage.getItem("ford_cid_theme_v1");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.toggle("dark", theme === "dark");
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./shared-menu.css" />
 </head>
 <body>
   <!-- Floating Corner Controls -->
   <header class="top-controls">
     <button
-      id="menuToggle"
+      id="appMenuToggle"
       class="icon-btn"
       type="button"
       aria-label="Open navigation menu"
-      aria-controls="sidebar"
-      aria-expanded="false"
       title="Menu"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -43,15 +49,12 @@
 
     <button
       id="themeToggle"
-      class="icon-btn"
+      class="icon-btn fva-theme-btn"
       type="button"
-      aria-label="Switch to light mode"
+      aria-label="Toggle theme"
       title="Toggle theme"
     >
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="fva-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4.5"></circle>
         <line x1="12" y1="2.5" x2="12" y2="5"></line>
         <line x1="12" y1="19" x2="12" y2="21.5"></line>
@@ -61,6 +64,9 @@
         <line x1="19" y1="12" x2="21.5" y2="12"></line>
         <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
         <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+      </svg>
+      <svg class="fva-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
       </svg>
     </button>
   </header>
@@ -100,125 +106,7 @@
     </section>
   </main>
 
-  <!-- Sidebar Drawer Backdrop -->
-  <div id="sidebarBackdrop" class="backdrop" hidden></div>
-
-  <!-- Sidebar Navigation Drawer -->
-  <aside
-    id="sidebar"
-    class="sidebar"
-    aria-label="Navigation menu"
-    aria-hidden="true"
-  >
-    <div class="sidebar-header">
-      <span class="sidebar-title">MENU</span>
-      <button
-        id="sidebarClose"
-        class="icon-btn icon-btn-sm"
-        type="button"
-        aria-label="Close navigation menu"
-        title="Close menu"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <nav id="sidebarNav" class="sidebar-nav" aria-label="Sidebar links">
-      <!-- Populated dynamically from menu.json -->
-    </nav>
-  </aside>
-
-  <!-- Modal Backdrop -->
-  <div id="modalBackdrop" class="modal-backdrop" hidden>
-    <!-- Downloads Modal -->
-    <div
-      id="downloadsModal"
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="downloadsTitle"
-      hidden
-    >
-      <div class="modal-header">
-        <div class="modal-heading">
-          <span class="modal-badge-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3v12"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
-            </svg>
-          </span>
-          <div>
-            <h2 id="downloadsTitle">Downloads</h2>
-            <p class="modal-subtitle">Available packages and standalone files.</p>
-          </div>
-        </div>
-        <button
-          class="icon-btn icon-btn-sm modal-close"
-          type="button"
-          data-close-modal
-          aria-label="Close downloads modal"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div id="downloadsBody" class="modal-body">
-        <!-- Populated dynamically from downloads.json -->
-      </div>
-      <div class="modal-footer">
-        <button class="btn-primary" type="button" data-close-modal>Done</button>
-      </div>
-    </div>
-
-    <!-- Changelog Modal -->
-    <div
-      id="changelogModal"
-      class="modal modal-wide"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="changelogTitle"
-      hidden
-    >
-      <div class="modal-header">
-        <div class="modal-heading">
-          <span class="modal-badge-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-              <path d="M3 3v5h5"></path>
-              <path d="M12 7v5l3 2"></path>
-            </svg>
-          </span>
-          <div>
-            <h2 id="changelogTitle">Changelog</h2>
-            <p class="modal-subtitle">Recent updates and improvements.</p>
-          </div>
-        </div>
-        <button
-          class="icon-btn icon-btn-sm modal-close"
-          type="button"
-          data-close-modal
-          aria-label="Close changelog modal"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div id="changelogBody" class="modal-body">
-        <!-- Populated dynamically from changelog.json -->
-      </div>
-      <div class="modal-footer">
-        <button class="btn-primary" type="button" data-close-modal>Done</button>
-      </div>
-    </div>
-  </div>
-
   <script src="./app.js" defer></script>
+  <script src="./shared-menu.js" data-base="." defer></script>
 </body>
 </html>

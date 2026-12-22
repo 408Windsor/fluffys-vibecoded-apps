@@ -34,7 +34,8 @@ A pure static HTML/CSS/JS hub designed for **GitHub Pages** with JSON-driven con
   "category": "Calculators",
   "tags": ["Tag1", "Tag2"],
   "featured": false,
-  "status": "active"
+  "status": "active",
+  "version": "v1.0.0"
 }
 ```
 - `icon` supports relative image paths (`.ico`, `.png`, `.svg`, `.webp`, `.jpg`) as well as built-in icon keys (`engine`, `parametric`, `dyno`, `gear`, `converter`, `mesh`, `cam`, `wrench`, `cube`, `flask`, `grid`).

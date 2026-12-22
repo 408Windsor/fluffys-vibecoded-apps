@@ -1,21 +1,57 @@
 [
   {
-    "id": "2026-12-17",
-    "date": "2026-12-17",
-    "title": "Navigation Menu & Filtering",
-    "changes": [
-      "Added a customizable sidebar menu configured through menu.json with Downloads and Changelog.",
-      "Replaced the app counter with a Featured filter toggle.",
-      "Removed the top version badge and card Source buttons for a cleaner layout."
+    "id": "2026-12-21",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "title": "Engine CID Calculator",
+        "items": [
+          "Separated Power Stroke Diesel (3.0L V6, 3.2L I5, 4.5L V6, 6.0L, 6.4L, 6.7L, 7.3L) and Boss (6.2L Boss) out of Super Duty into their own categories, and added the full Ford 385 Series family (370 Lima, 429, Boss 429, 460) with crank, bore, and deck swaps and Quick Build Recipes.",
+          "Dropped the (I5)/(V8)/(V10)/(V12) labels from the Cylinders dropdown and added 3-cylinder and 16-cylinder support.",
+          "Added an Engine Search Bar in Engine Selection with live token matching across engines, Quick Build Recipes, and crank/bore/deck swaps (including direct one-click loading of matching stroker builds, match count, Clear button, and Enter/Esc shortcuts).",
+          "Expanded the 427 FE lineup with Low-Riser, Medium-Riser, High-Riser, and Tunnel Port variants, and added the 427 SOHC \"Cammer\" to FE / FT with full swaps and Quick Build Recipes (bringing the catalog to 80 supported Ford engines and 212 recipes)."
+        ]
+      },
+      {
+        "title": "Website",
+        "items": [
+          "Separated changelog.json and the Changelog modal into grouped sections (such as Engine CID Calculator and Website) so updates are clearly organized by what they apply to.",
+          "Added multi-size app icon support via an optional icons map in apps.json with responsive srcset/sizes rendering on home page cards and in the sidebar menu, plus multi-size favicons and apple-touch-icon links."
+        ]
+      }
     ]
   },
   {
-    "id": "2026-12-16",
-    "date": "2026-12-16",
-    "title": "Custom App Icons & JSON Catalog",
-    "changes": [
-      "Added support for relative file paths (such as .png and .ico) for app icons.",
-      "Moved app catalog entries, icons, and source URLs into apps.json."
+    "id": "2026-12-19",
+    "date": "2026-12-19",
+    "sections": [
+      {
+        "title": "Engine CID Calculator",
+        "items": [
+          "Converted Engine CID & Stroker Calculator to static HTML, CSS, and JS for GitHub Pages.",
+          "Fixed comparison table and clipboard labels for unmatched overbores and custom rod lengths.",
+          "Expanded Metric text conversion to handle integer and fractional inch specs (such as 4\" and 3-5/16\").",
+          "Fixed mid-keystroke RPM clamping, lowered the minimum Peak RPM to 1,000, and raised the custom overbore cap to 1.000\" (25.40 mm).",
+          "Added Custom Overbore and Custom Drivetrain Loss sliders, stabilized swap note heights, reserved Clear button space, and fixed unit/Reset wrapping on mobile.",
+          "Added live URL hash syncing using a compact slash-tag format for non-default builds (including Power Estimator settings) and a Share Link button for easy bookmarking and sharing.",
+          "Added Save JSON and Load JSON build presets with version and schema validation for backwards compatibility.",
+          "Switched the Build Comparison table to full-width side-by-side columns (up to 32 saved builds with renameable responsive paged tabs, #1 Baseline pinned on every tab, Delete Page & Clear Comparison confirmation modals, larger remove icon on PC, and jump-free mobile/Add buttons), added CSV export, let the metric column scroll on mobile, and centered the footer.",
+          "Added a Quick Build Recipe dropdown backed by presets.json covering all 65 supported Ford engines (171 recipes for stroker, sleeve, and factory swap combos, with Power Estimator defaults synced per engine).",
+          "Added matching full-width sliders for Base Cylinder Bore, Crankshaft Stroke, Piston Pin Height, Connecting Rod Length, and Block Deck Height, added the smog-era 8.229\" 302W deck option, simplified the Custom Deck Height label, and removed the redundant Aluminator XS 5.0L crank swap.",
+          "Split Theoretical Power Estimator into Build / Cam & Head Tier, Fuel Delivery, Aspiration / Power Adder (with Nitrous Shot slider), Fuel Type (including historical Pre-1975 leaded gasoline grades), and conditional Pump Gas Additive / Blend controls (presets + slider for <=93 AKI), expanded full-width across both columns on PC.",
+          "Added Fuel Knock & Compatibility status (Safe / Borderline / Knock Risk), minimum recommended fuel, fuel-system headroom guardrails, torque curve shape, and estimated peak torque/power RPM windows.",
+          "Added a dedicated Rod & Piston Kinematics card (Average Piston Speed, Rod-to-Stroke Ratio, and Max Rod Angle) and added those kinematics metrics to Build Comparison, clipboard copy, and CSV export (with JSON presets bumped to v2 with v1 migration)."
+        ]
+      },
+      {
+        "title": "Website",
+        "items": [
+          "Unified the 3-bar sidebar menu and Downloads/Changelog modals across the home page and all apps (powered by apps.json and menu.json with a Home link and active app highlighting).",
+          "Added an optional version field to apps.json and displayed it as a badge on each home page app card.",
+          "Unified the theme button and storage across the home page and all apps (automatically follows browser/OS theme until manually toggled between Light and Dark, synced across tabs), and matched ECID v2's color palette, floating corner controls, and full-width layout to the home page.",
+          "Added status filtering (active, inactive, hidden, archived) to apps.json and menu.json, plus localized changelog date formatting."
+        ]
+      }
     ]
   }
 ]

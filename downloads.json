@@ -5,7 +5,15 @@
     "version": "v1.0.0",
     "description": "Short description of the downloadable file.",
     "size": "1.2 MB",
-    "icon": "./engine-cid-calculator/engine-cid-calculator.ico",
+    "icon": "./engine-cid-calculator/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator/icons/engine-cid-calculator-512x512.png"
+    },
     "href": "./downloads/engine-cid-calculator-v1.zip",
     "filename": "engine-cid-calculator-v1.zip"
   }

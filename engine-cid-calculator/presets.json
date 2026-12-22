@@ -1,0 +1,1946 @@
+{
+    "mod-46-2v":  [
+                      {
+                          "id":  "mod-46-2v-300",
+                          "label":  "298 / 302 Mod Stroker (3.572\" × 3.750\", 5.850\" Rod)",
+                          "note":  "Classic 4.6L 2V forged stroker with +.020\" overbore, 3.750\" crank, and 5.850\" H-beam rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      },
+                      {
+                          "id":  "mod-46-2v-305",
+                          "label":  "305 Mod Stroker (3.572\" × 3.800\", 5.850\" Rod)",
+                          "note":  "Maximum common 4.6L deck stroker with +.020\" overbore, 3.800\" crank, and 5.850\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  3.8,
+                          "rodLengthIn":  5.85
+                      },
+                      {
+                          "id":  "mod-46-2v-323",
+                          "label":  "323 Sleeved Big-Bore (3.700\" × 3.750\", 5.850\" Rod)",
+                          "note":  "Darton-sleeved 3.700\" big-bore Modular block with 3.750\" crank and 5.850\" rods.",
+                          "baseBoreIn":  3.7,
+                          "overboreIn":  0,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      }
+                  ],
+    "mod-46-3v":  [
+                      {
+                          "id":  "mod-46-3v-300",
+                          "label":  "298 / 302 Mod Stroker (3.572\" × 3.750\", 5.850\" Rod)",
+                          "note":  "Popular S197 3V stroker combo with +.020\" overbore, 3.750\" crank, and 5.850\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      },
+                      {
+                          "id":  "mod-46-3v-323",
+                          "label":  "323 Sleeved Big-Bore (3.700\" × 3.750\", 5.850\" Rod)",
+                          "note":  "Sleeved aluminum 3V block opened to 3.700\" with 3.750\" crank and 5.850\" rods.",
+                          "baseBoreIn":  3.7,
+                          "overboreIn":  0,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      }
+                  ],
+    "mod-46-4v":  [
+                      {
+                          "id":  "mod-46-4v-300",
+                          "label":  "298 / 302 Mod Stroker (3.572\" × 3.750\", 5.850\" Rod)",
+                          "note":  "Teksid/WAP 4V forged stroker with +.020\" overbore, 3.750\" crank, and 5.850\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      },
+                      {
+                          "id":  "mod-46-4v-323",
+                          "label":  "323 Sleeved Big-Bore (3.700\" × 3.750\", 5.850\" Rod)",
+                          "note":  "Sleeved 3.700\" 4V block unshrouding DOHC valves with 3.750\" crank and 5.850\" rods.",
+                          "baseBoreIn":  3.7,
+                          "overboreIn":  0,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      }
+                  ],
+    "mod-46-terminator":  [
+                              {
+                                  "id":  "mod-46-term-300",
+                                  "label":  "298 / 302 Mod Stroker (3.572\" × 3.750\", 5.850\" Rod)",
+                                  "note":  "Forged Terminator stroker assembly with +.020\" overbore, 3.750\" crank, and 5.850\" rods.",
+                                  "overboreIn":  0.02,
+                                  "strokeIn":  3.75,
+                                  "rodLengthIn":  5.85
+                              },
+                              {
+                                  "id":  "mod-46-term-323",
+                                  "label":  "323 Sleeved Big-Bore (3.700\" × 3.750\", 5.850\" Rod)",
+                                  "note":  "Sleeved aluminum big-bore swap with 3.750\" crank and 5.850\" rods.",
+                                  "baseBoreIn":  3.7,
+                                  "overboreIn":  0,
+                                  "strokeIn":  3.75,
+                                  "rodLengthIn":  5.85
+                              }
+                          ],
+    "mod-54-4v":  [
+                      {
+                          "id":  "mod-54-4v-351",
+                          "label":  "351 Mod Stroker (3.572\" × 4.375\", 6.658\" Rod)",
+                          "note":  "5.4L 4V forged stroker with +.020\" overbore, 4.375\" billet crank, and stock-length 6.658\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  4.375,
+                          "rodLengthIn":  6.658
+                      },
+                      {
+                          "id":  "mod-54-4v-358",
+                          "label":  "355 Trinity Bore Swap (3.681\" × 4.165\", 6.658\" Rod)",
+                          "note":  "5.8L Trinity 3.681\" bore spec paired with the stock 4.165\" stroke and 6.658\" rods.",
+                          "baseBoreIn":  3.681,
+                          "overboreIn":  0,
+                          "strokeIn":  4.165,
+                          "rodLengthIn":  6.658
+                      },
+                      {
+                          "id":  "mod-54-4v-376",
+                          "label":  "377 Sleeved Big-Bore Stroker (3.701\" × 4.375\", 6.658\" Rod)",
+                          "note":  "Darton 3.701\" sleeved block paired with 4.375\" billet stroker crank and 6.658\" rods.",
+                          "baseBoreIn":  3.701,
+                          "overboreIn":  0,
+                          "strokeIn":  4.375,
+                          "rodLengthIn":  6.658
+                      }
+                  ],
+    "mod-54-fordgt":  [
+                          {
+                              "id":  "mod-54-fordgt-351",
+                              "label":  "351 Mod Stroker (3.572\" × 4.375\", 6.658\" Rod)",
+                              "note":  "Ford GT aluminum block stroked to 4.375\" with +.020\" overbore and 6.658\" rods.",
+                              "overboreIn":  0.02,
+                              "strokeIn":  4.375,
+                              "rodLengthIn":  6.658
+                          },
+                          {
+                              "id":  "mod-54-fordgt-376",
+                              "label":  "377 Darton Sleeved Stroker (3.701\" × 4.375\", 6.658\" Rod)",
+                              "note":  "3.701\" (94.0 mm) sleeved big-bore Ford GT block with 4.375\" crank and 6.658\" rods.",
+                              "baseBoreIn":  3.701,
+                              "overboreIn":  0,
+                              "strokeIn":  4.375,
+                              "rodLengthIn":  6.658
+                          }
+                      ],
+    "mod-54-gt500":  [
+                         {
+                             "id":  "mod-54-gt500-351",
+                             "label":  "351 GT500 Stroker (3.572\" × 4.375\", 6.658\" Rod)",
+                             "note":  "Classic GT500 forged stroker with +.020\" overbore, 4.375\" crank, and 6.658\" rods.",
+                             "overboreIn":  0.02,
+                             "strokeIn":  4.375,
+                             "rodLengthIn":  6.658
+                         },
+                         {
+                             "id":  "mod-54-gt500-355",
+                             "label":  "355 Trinity PTWA Bore (3.681\" × 4.165\", 6.658\" Rod)",
+                             "note":  "Converts 5.4L GT500 to 5.8L Trinity 3.681\" bore spec with stock 4.165\" stroke.",
+                             "baseBoreIn":  3.681,
+                             "overboreIn":  0,
+                             "strokeIn":  4.165,
+                             "rodLengthIn":  6.658
+                         },
+                         {
+                             "id":  "mod-54-gt500-381",
+                             "label":  "381 Sleeved Big-Bore Stroker (3.721\" × 4.375\", 6.658\" Rod)",
+                             "note":  "3.701\" sleeved block honed +.020\" (3.721\") with 4.375\" billet crank and 6.658\" rods.",
+                             "baseBoreIn":  3.701,
+                             "overboreIn":  0.02,
+                             "strokeIn":  4.375,
+                             "rodLengthIn":  6.658
+                         }
+                     ],
+    "mod-58-trinity":  [
+                           {
+                               "id":  "mod-58-trinity-372",
+                               "label":  "372 Trinity Stroker (3.681\" × 4.375\", 6.658\" Rod)",
+                               "note":  "5.8L Trinity bore paired with 4.375\" billet stroker crank and 6.658\" rods.",
+                               "overboreIn":  0,
+                               "strokeIn":  4.375,
+                               "rodLengthIn":  6.658
+                           },
+                           {
+                               "id":  "mod-58-trinity-384",
+                               "label":  "385 Darton Big-Bore Stroker (3.740\" × 4.375\", 6.658\" Rod)",
+                               "note":  "3.740\" (95.0 mm) Darton big-bore sleeves with 4.375\" stroker crank and 6.658\" rods.",
+                               "baseBoreIn":  3.74,
+                               "overboreIn":  0,
+                               "strokeIn":  4.375,
+                               "rodLengthIn":  6.658
+                           }
+                       ],
+    "triton-46":  [
+                      {
+                          "id":  "triton-46-300",
+                          "label":  "301 Triton Stroker (3.572\" × 3.750\", 5.850\" Rod)",
+                          "note":  "4.6L Triton forged stroker with +.020\" overbore, 3.750\" crank, and 5.850\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      },
+                      {
+                          "id":  "triton-46-305",
+                          "label":  "305 Max-Stroke Triton (3.572\" × 3.800\", 5.850\" Rod)",
+                          "note":  "+.020\" overbore paired with 3.800\" stroker crank and 5.850\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  3.8,
+                          "rodLengthIn":  5.85
+                      },
+                      {
+                          "id":  "triton-46-323",
+                          "label":  "323 Sleeved Big-Bore (3.700\" × 3.750\", 5.850\" Rod)",
+                          "note":  "3.700\" (94.0 mm) sleeved big-bore block with 3.750\" crank and 5.850\" rods.",
+                          "baseBoreIn":  3.7,
+                          "overboreIn":  0,
+                          "strokeIn":  3.75,
+                          "rodLengthIn":  5.85
+                      }
+                  ],
+    "triton-54":  [
+                      {
+                          "id":  "triton-54-351",
+                          "label":  "351 Triton Stroker (3.572\" × 4.375\", 6.658\" Rod)",
+                          "note":  "5.4L Triton iron block with +.020\" overbore, 4.375\" crank, and 6.658\" rods.",
+                          "overboreIn":  0.02,
+                          "strokeIn":  4.375,
+                          "rodLengthIn":  6.658
+                      },
+                      {
+                          "id":  "triton-54-358",
+                          "label":  "358 Sleeved Big-Bore (3.700\" × 4.165\", 6.658\" Rod)",
+                          "note":  "3.700\" sleeved big-bore iron block keeping factory 4.165\" stroke and 6.658\" rods.",
+                          "baseBoreIn":  3.7,
+                          "overboreIn":  0,
+                          "strokeIn":  4.165,
+                          "rodLengthIn":  6.658
+                      }
+                  ],
+    "mod-54-lightning":  [
+                             {
+                                 "id":  "mod-54-lightning-351",
+                                 "label":  "351 Lightning Stroker (3.572\" × 4.375\", 6.658\" Rod)",
+                                 "note":  "Built SVT Lightning recipe with +.020\" overbore, 4.375\" crank, and 6.658\" rods.",
+                                 "overboreIn":  0.02,
+                                 "strokeIn":  4.375,
+                                 "rodLengthIn":  6.658
+                             },
+                             {
+                                 "id":  "mod-54-lightning-358",
+                                 "label":  "358 Sleeved Big-Bore (3.700\" × 4.165\", 6.658\" Rod)",
+                                 "note":  "3.700\" sleeved iron block with stock 4.165\" crank and 6.658\" rods for high-boost builds.",
+                                 "baseBoreIn":  3.7,
+                                 "overboreIn":  0,
+                                 "strokeIn":  4.165,
+                                 "rodLengthIn":  6.658
+                             }
+                         ],
+    "triton-68-v10":  [
+                          {
+                              "id":  "triton-68-v10-438",
+                              "label":  "438 V10 Stroker (3.572\" × 4.375\", 6.658\" Rod)",
+                              "note":  "6.8L Triton V10 with +.020\" overbore, 4.375\" custom billet crank, and 6.658\" rods.",
+                              "overboreIn":  0.02,
+                              "strokeIn":  4.375,
+                              "rodLengthIn":  6.658
+                          },
+                          {
+                              "id":  "triton-68-v10-447",
+                              "label":  "448 Sleeved Big-Bore V10 (3.700\" × 4.165\", 6.658\" Rod)",
+                              "note":  "3.700\" sleeved big-bore V10 iron block with stock 4.165\" stroke and 6.658\" rods.",
+                              "baseBoreIn":  3.7,
+                              "overboreIn":  0,
+                              "strokeIn":  4.165,
+                              "rodLengthIn":  6.658
+                          }
+                      ],
+    "coyote-gen1-2":  [
+                          {
+                              "id":  "coyote-g12-52",
+                              "label":  "5.2L Sleeved Bore (3.701\" × 3.650\", 5.933\" Rod)",
+                              "note":  "Resleeved 94.0 mm bore matching GT350/Predator displacement with factory crank and rods.",
+                              "baseBoreIn":  3.701,
+                              "overboreIn":  0,
+                              "strokeIn":  3.65,
+                              "rodLengthIn":  5.933
+                          },
+                          {
+                              "id":  "coyote-g12-326",
+                              "label":  "326 / 5.3L Sleeved Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                              "note":  "Big-bore sleeved Coyote paired with 3.800\" stroker crank and 5.850\" rods.",
+                              "baseBoreIn":  3.701,
+                              "overboreIn":  0,
+                              "strokeIn":  3.8,
+                              "rodLengthIn":  5.85
+                          }
+                      ],
+    "coyote-roadrunner":  [
+                              {
+                                  "id":  "coyote-roadrunner-315",
+                                  "label":  "315 Roadrunner Stroker (3.630\" × 3.800\", 5.850\" Rod)",
+                                  "note":  "Boss 302 block with 3.800\" forged stroker crank and 5.850\" rods.",
+                                  "overboreIn":  0,
+                                  "strokeIn":  3.8,
+                                  "rodLengthIn":  5.85
+                              },
+                              {
+                                  "id":  "coyote-roadrunner-327",
+                                  "label":  "327 Sleeved Big-Bore Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                                  "note":  "3.701\" 5.2L sleeved bore with 3.800\" stroker crank and 5.850\" rods.",
+                                  "baseBoreIn":  3.701,
+                                  "overboreIn":  0,
+                                  "strokeIn":  3.8,
+                                  "rodLengthIn":  5.85
+                              },
+                              {
+                                  "id":  "coyote-roadrunner-343",
+                                  "label":  "343 Max Big-Bore Stroker (3.740\" × 3.900\", 5.850\" Rod)",
+                                  "note":  "3.740\" (95.0 mm) Darton big-bore sleeves with 3.900\" billet crank and 5.850\" rods.",
+                                  "baseBoreIn":  3.74,
+                                  "overboreIn":  0,
+                                  "strokeIn":  3.9,
+                                  "rodLengthIn":  5.85
+                              }
+                          ],
+    "coyote-gen3-4":  [
+                          {
+                              "id":  "coyote-g34-52",
+                              "label":  "5.2L Sleeved Bore (3.701\" × 3.650\", 5.933\" Rod)",
+                              "note":  "Resleeved 94.0 mm bore matching 5.2L displacement with factory crank and rods.",
+                              "baseBoreIn":  3.701,
+                              "overboreIn":  0,
+                              "strokeIn":  3.65,
+                              "rodLengthIn":  5.933
+                          },
+                          {
+                              "id":  "coyote-g34-326",
+                              "label":  "326 / 5.3L Sleeved Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                              "note":  "Big-bore sleeved Coyote paired with 3.800\" stroker crank and 5.850\" rods.",
+                              "baseBoreIn":  3.701,
+                              "overboreIn":  0,
+                              "strokeIn":  3.8,
+                              "rodLengthIn":  5.85
+                          }
+                      ],
+    "coyote-aluminator-52":  [
+                                 {
+                                     "id":  "coyote-aluminator-52-327",
+                                     "label":  "327 Aluminator Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                                     "note":  "5.2L sleeved bore paired with 3.800\" forged stroker crank and 5.850\" rods.",
+                                     "overboreIn":  0,
+                                     "strokeIn":  3.8,
+                                     "rodLengthIn":  5.85
+                                 },
+                                 {
+                                     "id":  "coyote-aluminator-52-336",
+                                     "label":  "336 Max-Stroke 5.2L (3.701\" × 3.900\", 5.850\" Rod)",
+                                     "note":  "5.2L sleeved bore with 3.900\" billet stroker crank and 5.850\" rods.",
+                                     "overboreIn":  0,
+                                     "strokeIn":  3.9,
+                                     "rodLengthIn":  5.85
+                                 },
+                                 {
+                                     "id":  "coyote-aluminator-52-343",
+                                     "label":  "343 Big-Bore Stroker (3.740\" × 3.900\", 5.850\" Rod)",
+                                     "note":  "3.740\" (95.0 mm) big-bore sleeves with 3.900\" billet crank and 5.850\" rods.",
+                                     "baseBoreIn":  3.74,
+                                     "overboreIn":  0,
+                                     "strokeIn":  3.9,
+                                     "rodLengthIn":  5.85
+                                 }
+                             ],
+    "mod-52-voodoo":  [
+                          {
+                              "id":  "mod-52-voodoo-327",
+                              "label":  "327 Voodoo Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                              "note":  "5.2L sleeved block with 3.800\" forged stroker crank and 5.850\" rods.",
+                              "overboreIn":  0,
+                              "strokeIn":  3.8,
+                              "rodLengthIn":  5.85
+                          },
+                          {
+                              "id":  "mod-52-voodoo-343",
+                              "label":  "343 Darton Big-Bore Stroker (3.740\" × 3.900\", 5.850\" Rod)",
+                              "note":  "3.740\" (95.0 mm) Darton big-bore sleeves with 3.900\" stroker crank and 5.850\" rods.",
+                              "baseBoreIn":  3.74,
+                              "overboreIn":  0,
+                              "strokeIn":  3.9,
+                              "rodLengthIn":  5.85
+                          }
+                      ],
+    "coyote-52-predator":  [
+                               {
+                                   "id":  "coyote-52-predator-327",
+                                   "label":  "327 Predator Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                                   "note":  "GT500 Predator block with 3.800\" forged stroker crank and 5.850\" rods.",
+                                   "overboreIn":  0,
+                                   "strokeIn":  3.8,
+                                   "rodLengthIn":  5.85
+                               },
+                               {
+                                   "id":  "coyote-52-predator-343",
+                                   "label":  "343 Darton Big-Bore Stroker (3.740\" × 3.900\", 5.850\" Rod)",
+                                   "note":  "3.740\" (95.0 mm) Darton big-bore sleeves with 3.900\" stroker crank and 5.850\" rods.",
+                                   "baseBoreIn":  3.74,
+                                   "overboreIn":  0,
+                                   "strokeIn":  3.9,
+                                   "rodLengthIn":  5.85
+                               }
+                           ],
+    "coyote-52-carnivore":  [
+                                {
+                                    "id":  "coyote-52-carnivore-327",
+                                    "label":  "327 Carnivore Stroker (3.701\" × 3.800\", 5.850\" Rod)",
+                                    "note":  "Raptor R Carnivore block with 3.800\" forged stroker crank and 5.850\" rods.",
+                                    "overboreIn":  0,
+                                    "strokeIn":  3.8,
+                                    "rodLengthIn":  5.85
+                                },
+                                {
+                                    "id":  "coyote-52-carnivore-343",
+                                    "label":  "343 Darton Big-Bore Stroker (3.740\" × 3.900\", 5.850\" Rod)",
+                                    "note":  "3.740\" (95.0 mm) Darton big-bore sleeves with 3.900\" stroker crank and 5.850\" rods.",
+                                    "baseBoreIn":  3.74,
+                                    "overboreIn":  0,
+                                    "strokeIn":  3.9,
+                                    "rodLengthIn":  5.85
+                                }
+                            ],
+    "win-221":  [
+                    {
+                        "id":  "win-221-231",
+                        "label":  "231 302 Crank Swap (3.500\" × 3.000\", 5.155\" Rod)",
+                        "note":  "Classic budget upgrade swapping a 3.000\" 302W crank into the 221 block.",
+                        "overboreIn":  0,
+                        "strokeIn":  3,
+                        "rodLengthIn":  5.155
+                    },
+                    {
+                        "id":  "win-221-272",
+                        "label":  "272 260 Bore + 302 Crank (3.800\" × 3.000\", 5.155\" Rod)",
+                        "note":  "Combines 3.800\" 260 Windsor bore spec with the 3.000\" 302W crank.",
+                        "baseBoreIn":  3.8,
+                        "overboreIn":  0,
+                        "strokeIn":  3,
+                        "rodLengthIn":  5.155
+                    }
+                ],
+    "win-255":  [
+                    {
+                        "id":  "win-255-263",
+                        "label":  "259 +.030\" Rebuild (3.710\" × 3.000\", 5.090\" Rod)",
+                        "note":  "Standard +.030\" overbore rebuild keeping the factory 3.000\" crank and 5.090\" rods.",
+                        "overboreIn":  0.03,
+                        "rodLengthIn":  5.09
+                    },
+                    {
+                        "id":  "win-255-297",
+                        "label":  "298 351W Crank Swap (3.680\" × 3.500\", 5.090\" Rod)",
+                        "note":  "Swaps a turned-main 3.500\" 351W crank into the 255 block.",
+                        "overboreIn":  0,
+                        "strokeIn":  3.5,
+                        "rodLengthIn":  5.09
+                    }
+                ],
+    "win-260":  [
+                    {
+                        "id":  "win-260-272",
+                        "label":  "272 302 Crank Swap (3.800\" × 3.000\", 5.155\" Rod)",
+                        "note":  "Drops a factory 3.000\" 302W crank into the 260 Windsor block.",
+                        "overboreIn":  0,
+                        "strokeIn":  3,
+                        "rodLengthIn":  5.155
+                    },
+                    {
+                        "id":  "win-260-299",
+                        "label":  "300 3.250\" Stroker (3.830\" × 3.250\", 5.400\" Rod)",
+                        "note":  "+.030\" overbore paired with a 3.250\" stroker crank and 5.400\" rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.25,
+                        "rodLengthIn":  5.4
+                    }
+                ],
+    "win-289":  [
+                    {
+                        "id":  "win-289-331",
+                        "label":  "332 Stroker (4.030\" × 3.250\", 5.400\" Rod)",
+                        "note":  "Classic 331 street stroker with +.030\" overbore, 3.250\" crank, and 5.400\" rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.25,
+                        "rodLengthIn":  5.4
+                    },
+                    {
+                        "id":  "win-289-347",
+                        "label":  "347 Stroker (4.030\" × 3.400\", 5.400\" Rod)",
+                        "note":  "Popular 347 combo using +.030\" overbore, 3.400\" stroker crank, and 5.400\" rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.4,
+                        "rodLengthIn":  5.4
+                    },
+                    {
+                        "id":  "win-289-363",
+                        "label":  "364 Dart Big-Bore (4.125\" × 3.400\", 5.400\" Rod)",
+                        "note":  "Aftermarket 4.125\" bore block paired with 3.400\" crank and 5.400\" rods.",
+                        "baseBoreIn":  4.125,
+                        "overboreIn":  0,
+                        "strokeIn":  3.4,
+                        "rodLengthIn":  5.4
+                    }
+                ],
+    "win-302":  [
+                    {
+                        "id":  "win-302-331",
+                        "label":  "331 Stroker (4.030\" × 3.250\", 5.400\" Rod)",
+                        "note":  "Street-friendly 302 stroker with +.030\" overbore, 3.250\" crank, and 5.400\" rods for strong rod-to-stroke ratio.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.25,
+                        "rodLengthIn":  5.4
+                    },
+                    {
+                        "id":  "win-302-347",
+                        "label":  "347 Stroker (4.030\" × 3.400\", 5.400\" Rod)",
+                        "note":  "Classic 347 recipe using +.030\" overbore, 3.400\" stroker crank, and 5.400\" connecting rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.4,
+                        "rodLengthIn":  5.4
+                    },
+                    {
+                        "id":  "win-302-363",
+                        "label":  "363 Dart Big-Bore (4.125\" × 3.400\", 5.400\" Rod)",
+                        "note":  "Aftermarket 4.125\" bore Dart/Boss block paired with 3.400\" crank and 5.400\" rods.",
+                        "baseBoreIn":  4.125,
+                        "overboreIn":  0,
+                        "strokeIn":  3.4,
+                        "rodLengthIn":  5.4
+                    }
+                ],
+    "win-boss-302":  [
+                         {
+                             "id":  "win-boss-302-331",
+                             "label":  "332 Boss Stroker (4.030\" × 3.250\", 5.400\" Rod)",
+                             "note":  "High-revving 331 Boss combo with +.030\" overbore, 3.250\" crank, and 5.400\" rods.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  3.25,
+                             "rodLengthIn":  5.4
+                         },
+                         {
+                             "id":  "win-boss-302-347",
+                             "label":  "347 Boss Stroker (4.030\" × 3.400\", 5.400\" Rod)",
+                             "note":  "Classic 347 Boss stroker with +.030\" overbore, 3.400\" crank, and 5.400\" rods.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  3.4,
+                             "rodLengthIn":  5.4
+                         },
+                         {
+                             "id":  "win-boss-302-363",
+                             "label":  "364 Boss Big-Bore (4.125\" × 3.400\", 5.400\" Rod)",
+                             "note":  "Ford Performance 4.125\" Boss 302 block with 3.400\" crank and 5.400\" rods.",
+                             "baseBoreIn":  4.125,
+                             "overboreIn":  0,
+                             "strokeIn":  3.4,
+                             "rodLengthIn":  5.4
+                         }
+                     ],
+    "win-351":  [
+                    {
+                        "id":  "win-351-393",
+                        "label":  "393W Stroker (4.030\" × 3.850\", 5.956\" Rod)",
+                        "note":  "Budget-friendly 351W stroker using +.030\" overbore, 3.850\" crank, and factory-length 5.956\" rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.85,
+                        "rodLengthIn":  5.956
+                    },
+                    {
+                        "id":  "win-351-408",
+                        "label":  "408W Stroker (4.030\" × 4.000\", 6.200\" Rod)",
+                        "note":  "Most popular 351W stroker combo: +.030\" overbore, 4.000\" crank, and 6.200\" rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4.0,
+                        "rodLengthIn":  6.2
+                    },
+                    {
+                        "id":  "win-351-427",
+                        "label":  "427W Big-Bore Stroker (4.125\" × 4.000\", 6.200\" Rod)",
+                        "note":  "Aftermarket 4.125\" bore block paired with 4.000\" stroker crank and 6.200\" rods.",
+                        "baseBoreIn":  4.125,
+                        "overboreIn":  0,
+                        "strokeIn":  4.0,
+                        "rodLengthIn":  6.2
+                    }
+                ],
+    "clev-302c":  [
+                      {
+                          "id":  "clev-302c-347",
+                          "label":  "347C Stroker (4.030\" × 3.400\", 6.000\" Rod)",
+                          "note":  "Australian 302C stroked with +.030\" overbore, 3.400\" crank, and 6.000\" rods.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  3.4,
+                          "rodLengthIn":  6
+                      },
+                      {
+                          "id":  "clev-302c-352",
+                          "label":  "352 351C Crank Swap (4.000\" × 3.500\", 5.780\" Rod)",
+                          "note":  "Converts 302C to 351C geometry using 3.500\" crank and 5.780\" rods.",
+                          "overboreIn":  0,
+                          "strokeIn":  3.5,
+                          "rodLengthIn":  5.78
+                      },
+                      {
+                          "id":  "clev-302c-402",
+                          "label":  "402 400M Crank Swap (4.000\" × 4.000\", 6.000\" Rod)",
+                          "note":  "Turned-main 4.000\" 400M crank inside the 9.206\" 302C deck with 6.000\" rods.",
+                          "overboreIn":  0,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6
+                      }
+                  ],
+    "clev-351c":  [
+                      {
+                          "id":  "clev-351c-393",
+                          "label":  "393C Stroker (4.030\" × 3.850\", 5.780\" Rod)",
+                          "note":  "351C stroker pairing +.030\" overbore, 3.850\" crank, and stock-length 5.780\" rods.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  3.85,
+                          "rodLengthIn":  5.78
+                      },
+                      {
+                          "id":  "clev-351c-408",
+                          "label":  "408C Stroker (4.030\" × 4.000\", 6.000\" Rod)",
+                          "note":  "Classic 408 Cleveland recipe with +.030\" overbore, 4.000\" crank, and 6.000\" rods.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  4.0,
+                          "rodLengthIn":  6.0
+                      }
+                  ],
+    "clev-351m":  [
+                      {
+                          "id":  "clev-351m-402",
+                          "label":  "402 400 Crank Swap (4.000\" × 4.000\", 6.580\" Rod)",
+                          "note":  "Direct drop-in 4.000\" 400M crank converting a 351M into a 400.",
+                          "overboreIn":  0,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.58
+                      },
+                      {
+                          "id":  "clev-351m-434",
+                          "label":  "434M Stroker (4.030\" × 4.250\", 6.580\" Rod)",
+                          "note":  "Popular 351M/400 stroker with +.030\" overbore, 4.250\" crank, and 6.580\" rods.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  4.25,
+                          "rodLengthIn":  6.58
+                      },
+                      {
+                          "id":  "clev-351m-454",
+                          "label":  "454 Big-Bore Stroker (4.125\" × 4.250\", 6.580\" Rod)",
+                          "note":  "4.125\" big-bore sleeve/aftermarket block with 4.250\" crank and 6.580\" rods.",
+                          "baseBoreIn":  4.125,
+                          "overboreIn":  0,
+                          "strokeIn":  4.25,
+                          "rodLengthIn":  6.58
+                      }
+                  ],
+    "clev-400":  [
+                     {
+                         "id":  "clev-400-418",
+                         "label":  "418M Stroker (4.030\" × 4.100\", 6.580\" Rod)",
+                         "note":  "+.030\" overbore paired with 4.100\" forged stroker crank and 6.580\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.1,
+                         "rodLengthIn":  6.58
+                     },
+                     {
+                         "id":  "clev-400-434",
+                         "label":  "434M Stroker (4.030\" × 4.250\", 6.580\" Rod)",
+                         "note":  "Classic 434M combo with +.030\" overbore, 4.250\" crank, and 6.580\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  6.58
+                     },
+                     {
+                         "id":  "clev-400-454",
+                         "label":  "454 Big-Bore Stroker (4.125\" × 4.250\", 6.580\" Rod)",
+                         "note":  "4.125\" aftermarket/sleeved block with 4.250\" crank and 6.580\" rods.",
+                         "baseBoreIn":  4.125,
+                         "overboreIn":  0,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  6.58
+                     }
+                 ],
+    "fe-332":  [
+                   {
+                       "id":  "fe-332-380",
+                       "label":  "380 390 Crank Swap (4.000\" × 3.784\", 6.488\" Rod)",
+                       "note":  "Swaps a 3.784\" 390 FE crank and 6.488\" rods into the 332 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.784,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "fe-332-421",
+                       "label":  "421 4.125\" Stroker (4.030\" × 4.125\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.125\" forged FE stroker crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.125,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-332-445",
+                       "label":  "445 FE Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.080\" eff. bore (+.080\") with 4.250\" forged crank and 6.700\" rods.",
+                       "overboreIn":  0.08,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "fe-352":  [
+                   {
+                       "id":  "fe-352-380",
+                       "label":  "380 390 Crank Swap (4.000\" × 3.784\", 6.488\" Rod)",
+                       "note":  "Drops a 3.784\" 390 FE crank and 6.488\" rods into the 352 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.784,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "fe-352-445",
+                       "label":  "445 FE Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.080\" eff. bore (+.080\") with 4.250\" forged crank and 6.700\" rods.",
+                       "overboreIn":  0.08,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-352-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "fe-360":  [
+                   {
+                       "id":  "fe-360-390",
+                       "label":  "390 Bolt-In Swap (4.050\" × 3.784\", 6.488\" Rod)",
+                       "note":  "Direct bolt-in 3.784\" 390 FE crank and 6.488\" rods turning a 360 truck block into a 390.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.784,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "fe-360-445",
+                       "label":  "445 FE Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "Classic 445 FE street stroker with +.030\" overbore, 4.250\" crank, and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-360-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block paired with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "fe-390":  [
+                   {
+                       "id":  "fe-390-445",
+                       "label":  "445 FE Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "Classic 445 FE street stroker with +.030\" overbore, 4.250\" crank, and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "fe-406":  [
+                   {
+                       "id":  "fe-406-427",
+                       "label":  "427 428 Crank Swap (4.130\" × 3.984\", 6.488\" Rod)",
+                       "note":  "Factory 3.984\" 428 FE crank swap inside the 4.130\" 406 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.984,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "fe-406-462",
+                       "label":  "462 FE Stroker (4.160\" × 4.250\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.250\" forged crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-406-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "fe-410":  [
+                   {
+                       "id":  "fe-410-431",
+                       "label":  "431 4.125\" Stroker (4.080\" × 4.125\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore with 4.125\" forged stroker crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.125,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-410-445",
+                       "label":  "445 FE Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "Classic 445 FE street stroker with +.030\" overbore, 4.250\" crank, and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-410-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "fe-427":  [
+                   {
+                       "id":  "fe-427-482",
+                       "label":  "482 Shelby 427 Stroker (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "Iconic 482 FE build: 4.250\" Shelby/Pond bore with 4.250\" forged crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-427-511",
+                       "label":  "511 Race Stroker (4.250\" × 4.500\", 6.750\" Rod)",
+                       "note":  "4.250\" bore paired with 4.500\" billet race crank and 6.750\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.5,
+                       "rodLengthIn":  6.75
+                   },
+                   {
+                       "id":  "fe-427-541",
+                       "label":  "541 Max Race-Sleeve FE (4.375\" × 4.500\", 6.750\" Rod)",
+                       "note":  "4.375\" race-sleeved FE bore with 4.500\" billet crank and 6.750\" rods.",
+                       "baseBoreIn":  4.375,
+                       "overboreIn":  0,
+                       "strokeIn":  4.5,
+                       "rodLengthIn":  6.75
+                   }
+               ],
+    "fe-427-lr":  [
+                      {
+                          "id":  "fe-427-lr-454",
+                          "label":  "454 428-Crank Hybrid (4.263\" × 3.984\", 6.488\" Rod)",
+                          "note":  "+.030\" 427 Low-Riser bore paired with a 3.984\" 428 FE crank for classic street torque under a stock hood.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  3.984,
+                          "rodLengthIn":  6.488
+                      },
+                      {
+                          "id":  "fe-427-lr-482",
+                          "label":  "482 Low-Riser Street Stroker (4.250\" × 4.250\", 6.700\" Rod)",
+                          "note":  "Square 4.250\" × 4.250\" forged stroker on an aftermarket FE block with 6.700\" rods.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.25,
+                          "rodLengthIn":  6.7
+                      },
+                      {
+                          "id":  "fe-427-lr-511",
+                          "label":  "511 Billet Stroker (4.3125\" × 4.375\", 6.700\" Rod)",
+                          "note":  "4.313\" Pond/Shelby big-bore block with 4.375\" billet crank and 6.700\" rods.",
+                          "baseBoreIn":  4.3125,
+                          "overboreIn":  0,
+                          "strokeIn":  4.375,
+                          "rodLengthIn":  6.7
+                      }
+                  ],
+    "fe-427-mr":  [
+                      {
+                          "id":  "fe-427-mr-468",
+                          "label":  "468 Medium-Riser Street/Strip (4.250\" × 4.125\", 6.700\" Rod)",
+                          "note":  "4.250\" bore paired with a 4.125\" forged crank for strong mid-range pull.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.125,
+                          "rodLengthIn":  6.7
+                      },
+                      {
+                          "id":  "fe-427-mr-482",
+                          "label":  "482 Cobra Medium-Riser Stroker (4.250\" × 4.250\", 6.700\" Rod)",
+                          "note":  "Classic Shelby Cobra 427 replica build: 4.250\" bore × 4.250\" stroke with 6.700\" rods.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.25,
+                          "rodLengthIn":  6.7
+                      },
+                      {
+                          "id":  "fe-427-mr-511",
+                          "label":  "511 Race Stroker (4.250\" × 4.500\", 6.750\" Rod)",
+                          "note":  "4.250\" bore paired with a 4.500\" billet race crank and 6.750\" rods.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.5,
+                          "rodLengthIn":  6.75
+                      }
+                  ],
+    "fe-427-hr":  [
+                      {
+                          "id":  "fe-427-hr-468",
+                          "label":  "468 Thunderbolt Drag Stroker (4.250\" × 4.125\", 6.700\" Rod)",
+                          "note":  "4.250\" bore with 4.125\" forged crank to feed tall High-Riser rectangular ports.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.125,
+                          "rodLengthIn":  6.7
+                      },
+                      {
+                          "id":  "fe-427-hr-482",
+                          "label":  "482 High-Riser Stroker (4.250\" × 4.250\", 6.700\" Rod)",
+                          "note":  "Square 4.250\" × 4.250\" forged stroker ideal for High-Riser dual-quad setups.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.25,
+                          "rodLengthIn":  6.7
+                      },
+                      {
+                          "id":  "fe-427-hr-541",
+                          "label":  "541 Max Race-Sleeve High-Riser (4.375\" × 4.500\", 6.750\" Rod)",
+                          "note":  "Max-bore 4.375\" race block with 4.500\" billet crank and 6.750\" rods.",
+                          "baseBoreIn":  4.375,
+                          "overboreIn":  0,
+                          "strokeIn":  4.5,
+                          "rodLengthIn":  6.75
+                      }
+                  ],
+    "fe-427-tp":  [
+                      {
+                          "id":  "fe-427-tp-454",
+                          "label":  "454 428-Crank High-RPM (4.263\" × 3.984\", 6.488\" Rod)",
+                          "note":  "+.030\" 427 bore with 3.984\" 428 crank for rev-happy Tunnel Port top-end airflow.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  3.984,
+                          "rodLengthIn":  6.488
+                      },
+                      {
+                          "id":  "fe-427-tp-496",
+                          "label":  "496 Tunnel Port Race Stroker (4.250\" × 4.375\", 6.700\" Rod)",
+                          "note":  "4.250\" bore paired with a 4.375\" billet crank and 6.700\" rods.",
+                          "baseBoreIn":  4.25,
+                          "overboreIn":  0,
+                          "strokeIn":  4.375,
+                          "rodLengthIn":  6.7
+                      },
+                      {
+                          "id":  "fe-427-tp-541",
+                          "label":  "541 Max Race-Sleeve Tunnel Port (4.375\" × 4.500\", 6.750\" Rod)",
+                          "note":  "4.375\" race-sleeved FE block with 4.500\" billet crank and 6.750\" rods.",
+                          "baseBoreIn":  4.375,
+                          "overboreIn":  0,
+                          "strokeIn":  4.5,
+                          "rodLengthIn":  6.75
+                      }
+                  ],
+    "fe-427-sohc":  [
+                        {
+                            "id":  "fe-427-sohc-454",
+                            "label":  "454 Retro Cammer Stroker (4.262\" × 3.984\", 6.490\" Rod)",
+                            "note":  "+.030\" Cammer bore with 3.984\" FE crank geometry and 6.490\" forged rods.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.984,
+                            "rodLengthIn":  6.49
+                        },
+                        {
+                            "id":  "fe-427-sohc-482",
+                            "label":  "482 Pond/Dove Cammer Stroker (4.250\" × 4.250\", 6.700\" Rod)",
+                            "note":  "Popular modern 427 SOHC stroker on a 4.250\" aftermarket aluminum/iron block.",
+                            "baseBoreIn":  4.25,
+                            "overboreIn":  0,
+                            "strokeIn":  4.25,
+                            "rodLengthIn":  6.7
+                        },
+                        {
+                            "id":  "fe-427-sohc-511",
+                            "label":  "511 Nostalgia Race Cammer (4.3125\" × 4.375\", 6.700\" Rod)",
+                            "note":  "4.313\" big-bore aftermarket FE/SOHC block with 4.375\" billet crank and 6.700\" rods.",
+                            "baseBoreIn":  4.3125,
+                            "overboreIn":  0,
+                            "strokeIn":  4.375,
+                            "rodLengthIn":  6.7
+                        },
+                        {
+                            "id":  "fe-427-sohc-541",
+                            "label":  "541 Max Race-Sleeve Cammer (4.375\" × 4.500\", 6.750\" Rod)",
+                            "note":  "All-out 4.375\" × 4.500\" nostalgia Funny Car / drag Cammer stroker.",
+                            "baseBoreIn":  4.375,
+                            "overboreIn":  0,
+                            "strokeIn":  4.5,
+                            "rodLengthIn":  6.75
+                        }
+                    ],
+    "fe-428":  [
+                   {
+                       "id":  "fe-428-449",
+                       "label":  "449 4.125\" Stroker (4.160\" × 4.125\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.125\" forged stroker crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.125,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-428-462",
+                       "label":  "462 CJ Stroker (4.160\" × 4.250\", 6.700\" Rod)",
+                       "note":  "Popular 428 CJ stroker: +.030\" overbore, 4.250\" crank, and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "fe-428-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block paired with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "ft-330":  [
+                   {
+                       "id":  "ft-330-357",
+                       "label":  "357 391 FT Crank Swap (3.875\" × 3.786\", 6.488\" Rod)",
+                       "note":  "Swaps a forged 3.786\" 391 FT / 390 FE crank and 6.488\" rods into the 330 HD block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.786,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "ft-330-407",
+                       "label":  "407 4.250\" Stroker (3.905\" × 4.250\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore with 4.250\" forged FE stroker crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "ft-330-445",
+                       "label":  "445 FE Conversion (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.080\" bore spec with 4.250\" forged FE crank and 6.700\" rods.",
+                       "baseBoreIn":  4.08,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "ft-361":  [
+                   {
+                       "id":  "ft-361-390",
+                       "label":  "390 391 FT Crank Swap (4.050\" × 3.786\", 6.488\" Rod)",
+                       "note":  "Factory 3.786\" forged 391 FT crank and 6.488\" rods inside the 361 HD block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.786,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "ft-361-445",
+                       "label":  "445 Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.250\" FE stroker crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "ft-361-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "ft-391":  [
+                   {
+                       "id":  "ft-391-411",
+                       "label":  "411 428 FE Crank Swap (4.050\" × 3.984\", 6.488\" Rod)",
+                       "note":  "Swaps a 3.984\" 410/428 FE crank into the heavy-duty 391 FT block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.984,
+                       "rodLengthIn":  6.488
+                   },
+                   {
+                       "id":  "ft-391-445",
+                       "label":  "445 Stroker (4.080\" × 4.250\", 6.700\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.250\" forged stroker crank and 6.700\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   },
+                   {
+                       "id":  "ft-391-482",
+                       "label":  "482 Shelby/Pond Big-Bore (4.250\" × 4.250\", 6.700\" Rod)",
+                       "note":  "4.250\" aftermarket FE block with 4.250\" crank and 6.700\" rods.",
+                       "baseBoreIn":  4.25,
+                       "overboreIn":  0,
+                       "strokeIn":  4.25,
+                       "rodLengthIn":  6.7
+                   }
+               ],
+    "godzilla-68":  [
+                        {
+                            "id":  "godzilla-68-445",
+                            "label":  "445 7.3L Crank Swap (4.220\" × 3.976\", 6.319\" Rod)",
+                            "note":  "Factory 3.976\" 7.3L Godzilla crank swap converting 6.8L Mini-Zilla to 7.3L.",
+                            "overboreIn":  0,
+                            "strokeIn":  3.976,
+                            "rodLengthIn":  6.319
+                        },
+                        {
+                            "id":  "godzilla-68-468",
+                            "label":  "468 4.125\" Stroker (4.250\" × 4.125\", 6.319\" Rod)",
+                            "note":  "+.030\" overbore (4.250\") paired with 4.125\" forged crank and 6.319\" rods.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  4.125,
+                            "rodLengthIn":  6.319
+                        },
+                        {
+                            "id":  "godzilla-68-503",
+                            "label":  "504 Max Billet Stroker (4.220\" × 4.500\", 6.319\" Rod)",
+                            "note":  "Stock 4.220\" bore with 4.500\" max billet stroker crank and 6.319\" rods.",
+                            "overboreIn":  0,
+                            "strokeIn":  4.5,
+                            "rodLengthIn":  6.319
+                        }
+                    ],
+    "godzilla-73":  [
+                        {
+                            "id":  "godzilla-73-468",
+                            "label":  "468 Big-Bore Stroker (4.250\" × 4.125\", 6.200\" Rod)",
+                            "note":  "Aftermarket 4.250\" bore Godzilla paired with 4.125\" stroker crank and 6.200\" rods.",
+                            "baseBoreIn":  4.25,
+                            "overboreIn":  0,
+                            "strokeIn":  4.125,
+                            "rodLengthIn":  6.2
+                        },
+                        {
+                            "id":  "godzilla-73-482",
+                            "label":  "482 Stroker (4.250\" × 4.250\", 6.125\" Rod)",
+                            "note":  "Big-inch 4.250\" × 4.250\" square Godzilla rotating assembly with 6.125\" rods.",
+                            "baseBoreIn":  4.25,
+                            "overboreIn":  0,
+                            "strokeIn":  4.25,
+                            "rodLengthIn":  6.125
+                        }
+                    ],
+    "flat-136":  [
+                     {
+                         "id":  "flat-136-148",
+                         "label":  "148 Welded Stroker (2.640\" × 3.375\", 5.500\" Rod)",
+                         "note":  "+.040\" overbore with 3.375\" welded/offset-ground V8-60 stroker crank.",
+                         "overboreIn":  0.04,
+                         "strokeIn":  3.375,
+                         "rodLengthIn":  5.5
+                     },
+                     {
+                         "id":  "flat-136-164",
+                         "label":  "164 Midget Stroker (2.680\" × 3.625\", 5.500\" Rod)",
+                         "note":  "+.080\" heavy overbore with 3.625\" midget billet stroker crank.",
+                         "overboreIn":  0.08,
+                         "strokeIn":  3.625,
+                         "rodLengthIn":  5.5
+                     },
+                     {
+                         "id":  "flat-136-172",
+                         "label":  "172 Sleeved Big-Bore (2.750\" × 3.625\", 5.500\" Rod)",
+                         "note":  "2.750\" sleeved V8-60 block paired with 3.625\" billet stroker crank.",
+                         "baseBoreIn":  2.75,
+                         "overboreIn":  0,
+                         "strokeIn":  3.625,
+                         "rodLengthIn":  5.5
+                     }
+                 ],
+    "flat-221":  [
+                     {
+                         "id":  "flat-221-236",
+                         "label":  "236 Mercury 4\" Crank (3.063\" × 4.000\", 7.000\" Rod)",
+                         "note":  "Swaps a factory 4.000\" 255 Mercury crank into the 221 Flathead block.",
+                         "overboreIn":  0,
+                         "strokeIn":  4,
+                         "rodLengthIn":  7
+                     },
+                     {
+                         "id":  "flat-221-271",
+                         "label":  "271 Scat Stroker (3.188\" × 4.250\", 7.000\" Rod)",
+                         "note":  "3-3/16\" (3.188\") bore paired with 4.250\" Scat forged Flathead crank.",
+                         "baseBoreIn":  3.188,
+                         "overboreIn":  0,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  7
+                     },
+                     {
+                         "id":  "flat-221-293",
+                         "label":  "293 Sleeved Hot-Rod (3.313\" × 4.250\", 7.000\" Rod)",
+                         "note":  "3-5/16\" (3.313\") sleeved bore with 4.250\" forged stroker crank.",
+                         "baseBoreIn":  3.313,
+                         "overboreIn":  0,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  7
+                     }
+                 ],
+    "flat-239":  [
+                     {
+                         "id":  "flat-239-276",
+                         "label":  "276 Hot-Rod Flathead (3-5/16\" × 4.000\", 7.000\" Rod)",
+                         "note":  "Iconic 276 CID Flathead recipe: 3-5/16\" (3.313\") bore with 4.000\" Mercury crank.",
+                         "baseBoreIn":  3.313,
+                         "overboreIn":  0,
+                         "strokeIn":  4.0,
+                         "rodLengthIn":  7.0
+                     },
+                     {
+                         "id":  "flat-239-286",
+                         "label":  "286 Bonneville Spec (3-3/8\" × 4.000\", 7.000\" Rod)",
+                         "note":  "Max sonic-tested 3-3/8\" (3.375\") bore with 4.000\" Mercury crank.",
+                         "baseBoreIn":  3.375,
+                         "overboreIn":  0,
+                         "strokeIn":  4.0,
+                         "rodLengthIn":  7.0
+                     }
+                 ],
+    "flat-255":  [
+                     {
+                         "id":  "flat-255-276",
+                         "label":  "276 Hot-Rod Flathead (3.313\" × 4.000\", 7.000\" Rod)",
+                         "note":  "Classic 276 recipe: 3-5/16\" (3.313\") bore with factory 4.000\" Mercury crank.",
+                         "baseBoreIn":  3.313,
+                         "overboreIn":  0,
+                         "strokeIn":  4,
+                         "rodLengthIn":  7
+                     },
+                     {
+                         "id":  "flat-255-293",
+                         "label":  "293 Scat 4.250\" Stroker (3.313\" × 4.250\", 7.000\" Rod)",
+                         "note":  "+.125\" overbore (3-5/16\" / 3.313\") paired with 4.250\" Scat forged crank.",
+                         "overboreIn":  0.125,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  7
+                     },
+                     {
+                         "id":  "flat-255-325",
+                         "label":  "325 Bonneville Sleeved (3.438\" × 4.375\", 7.000\" Rod)",
+                         "note":  "3-7/16\" (3.438\") sleeved land-speed bore with 4.375\" billet crank.",
+                         "baseBoreIn":  3.438,
+                         "overboreIn":  0,
+                         "strokeIn":  4.375,
+                         "rodLengthIn":  7
+                     }
+                 ],
+    "flat-337":  [
+                     {
+                         "id":  "flat-337-358",
+                         "label":  "358 Offset Stroker (3.560\" × 4.500\", 7.750\" Rod)",
+                         "note":  "+.060\" overbore with 4.500\" offset-ground Lincoln Flathead stroker crank.",
+                         "overboreIn":  0.06,
+                         "strokeIn":  4.5,
+                         "rodLengthIn":  7.75
+                     },
+                     {
+                         "id":  "flat-337-392",
+                         "label":  "392 Bonneville Big-Bore (3.625\" × 4.750\", 7.750\" Rod)",
+                         "note":  "3.625\" sleeved 337 block with 4.750\" max billet stroker crank.",
+                         "baseBoreIn":  3.625,
+                         "overboreIn":  0,
+                         "strokeIn":  4.75,
+                         "rodLengthIn":  7.75
+                     }
+                 ],
+    "yb-239":  [
+                   {
+                       "id":  "yb-239-265",
+                       "label":  "265 312 Crank Swap (3.500\" × 3.440\", 6.252\" Rod)",
+                       "note":  "Turned-main 3.440\" 312 Y-Block crank and 6.252\" rods inside the 239 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.44,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-239-284",
+                       "label":  "284 3.625\" Stroker (3.530\" × 3.625\", 6.252\" Rod)",
+                       "note":  "+.030\" overbore with 3.625\" offset-ground/billet crank and 6.252\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  3.625,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-239-331",
+                       "label":  "331 292 Bore + Billet (3.750\" × 3.750\", 6.252\" Rod)",
+                       "note":  "3.750\" 292 bore spec paired with 3.750\" billet stroker crank and 6.252\" rods.",
+                       "baseBoreIn":  3.75,
+                       "overboreIn":  0,
+                       "strokeIn":  3.75,
+                       "rodLengthIn":  6.252
+                   }
+               ],
+    "yb-256":  [
+                   {
+                       "id":  "yb-256-284",
+                       "label":  "284 312 Crank Swap (3.625\" × 3.440\", 6.252\" Rod)",
+                       "note":  "Turned-main 3.440\" 312 Y-Block crank and 6.252\" rods inside the 256 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.44,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-256-304",
+                       "label":  "304 3.625\" Stroker (3.655\" × 3.625\", 6.252\" Rod)",
+                       "note":  "+.030\" overbore with 3.625\" stroker crank and 6.252\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  3.625,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-256-320",
+                       "label":  "320 3.750\" Billet Stroker (3.685\" × 3.750\", 6.252\" Rod)",
+                       "note":  "+.060\" overbore with 3.750\" billet Y-Block crank and 6.252\" rods.",
+                       "overboreIn":  0.06,
+                       "strokeIn":  3.75,
+                       "rodLengthIn":  6.252
+                   }
+               ],
+    "yb-272":  [
+                   {
+                       "id":  "yb-272-284",
+                       "label":  "284 312 Crank Swap (3.625\" × 3.440\", 6.252\" Rod)",
+                       "note":  "Turned-main 3.440\" 312 Y-Block crank and 6.252\" rods inside the 272 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.44,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-272-304",
+                       "label":  "304 3.625\" Stroker (3.655\" × 3.625\", 6.252\" Rod)",
+                       "note":  "+.030\" overbore with 3.625\" stroker crank and 6.252\" rods.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  3.625,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-272-320",
+                       "label":  "320 3.750\" Billet Stroker (3.685\" × 3.750\", 6.252\" Rod)",
+                       "note":  "+.060\" overbore with 3.750\" billet Y-Block crank and 6.252\" rods.",
+                       "overboreIn":  0.06,
+                       "strokeIn":  3.75,
+                       "rodLengthIn":  6.252
+                   }
+               ],
+    "yb-292":  [
+                   {
+                       "id":  "yb-292-304",
+                       "label":  "304 312 Crank Swap (3.750\" × 3.440\", 6.252\" Rod)",
+                       "note":  "Classic Y-Block swap: turned-main 3.440\" 312 crank and 6.252\" rods in the 292.",
+                       "overboreIn":  0,
+                       "strokeIn":  3.44,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-292-331",
+                       "label":  "331 3.625\" Stroker (3.810\" × 3.625\", 6.252\" Rod)",
+                       "note":  "Popular 331 Y-Block stroker: +.060\" overbore, 3.625\" crank, and 6.252\" rods.",
+                       "overboreIn":  0.06,
+                       "strokeIn":  3.625,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-292-342",
+                       "label":  "342 3.750\" Billet Stroker (3.810\" × 3.750\", 6.252\" Rod)",
+                       "note":  "+.060\" overbore paired with 3.750\" billet stroker crank and 6.252\" rods.",
+                       "overboreIn":  0.06,
+                       "strokeIn":  3.75,
+                       "rodLengthIn":  6.252
+                   }
+               ],
+    "yb-312":  [
+                   {
+                       "id":  "yb-312-340",
+                       "label":  "339 3.625\" Stroker (3.860\" × 3.625\", 6.252\" Rod)",
+                       "note":  "Offset-ground 3.625\" 312 crank with +.060\" overbore and 6.252\" rods.",
+                       "overboreIn":  0.06,
+                       "strokeIn":  3.625,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-312-351",
+                       "label":  "351 Y-Block Stroker (3.860\" × 3.750\", 6.252\" Rod)",
+                       "note":  "+.060\" overbore paired with 3.750\" billet stroker crank and 6.252\" rods.",
+                       "overboreIn":  0.06,
+                       "strokeIn":  3.75,
+                       "rodLengthIn":  6.252
+                   },
+                   {
+                       "id":  "yb-312-370",
+                       "label":  "370 Sleeved Comp Stroker (3.900\" × 3.875\", 6.252\" Rod)",
+                       "note":  "3.900\" sleeved competition bore with 3.875\" billet race crank and 6.252\" rods.",
+                       "baseBoreIn":  3.9,
+                       "overboreIn":  0,
+                       "strokeIn":  3.875,
+                       "rodLengthIn":  6.252
+                   }
+               ],
+    "yb-lincoln-317":  [
+                           {
+                               "id":  "yb-lincoln-317-357",
+                               "label":  "357 3.875\" Stroker (3.830\" × 3.875\", 7.065\" Rod)",
+                               "note":  "+.030\" overbore paired with 3.875\" offset-ground Lincoln stroker crank.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  3.875,
+                               "rodLengthIn":  7.065
+                           },
+                           {
+                               "id":  "yb-lincoln-317-402",
+                               "label":  "402 368 Bore + 4\" Crank (4.000\" × 4.000\", 7.065\" Rod)",
+                               "note":  "4.000\" 368 Lincoln bore spec paired with 4.000\" billet stroker crank.",
+                               "baseBoreIn":  4,
+                               "overboreIn":  0,
+                               "strokeIn":  4,
+                               "rodLengthIn":  7.065
+                           }
+                       ],
+    "yb-lincoln-341":  [
+                           {
+                               "id":  "yb-lincoln-341-383",
+                               "label":  "383 3.875\" Stroker (3.967\" × 3.875\", 7.065\" Rod)",
+                               "note":  "+.030\" overbore paired with 3.875\" offset-ground Lincoln stroker crank.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  3.875,
+                               "rodLengthIn":  7.065
+                           },
+                           {
+                               "id":  "yb-lincoln-341-402",
+                               "label":  "402 368 Bore + 4\" Crank (4.000\" × 4.000\", 7.065\" Rod)",
+                               "note":  "4.000\" 368 bore spec with 4.000\" billet stroker crank.",
+                               "baseBoreIn":  4,
+                               "overboreIn":  0,
+                               "strokeIn":  4,
+                               "rodLengthIn":  7.065
+                           },
+                           {
+                               "id":  "yb-lincoln-341-441",
+                               "label":  "441 Max Sleeved Stroker (4.125\" × 4.125\", 7.065\" Rod)",
+                               "note":  "4.125\" sleeved big-bore Lincoln block with 4.125\" billet crank.",
+                               "baseBoreIn":  4.125,
+                               "overboreIn":  0,
+                               "strokeIn":  4.125,
+                               "rodLengthIn":  7.065
+                           }
+                       ],
+    "yb-lincoln-368":  [
+                           {
+                               "id":  "yb-lincoln-368-395",
+                               "label":  "395 3.875\" Stroker (4.030\" × 3.875\", 7.065\" Rod)",
+                               "note":  "+.030\" overbore paired with 3.875\" offset-ground Lincoln crank.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  3.875,
+                               "rodLengthIn":  7.065
+                           },
+                           {
+                               "id":  "yb-lincoln-368-414",
+                               "label":  "414 4.000\" Billet Stroker (4.060\" × 4.000\", 7.065\" Rod)",
+                               "note":  "+.060\" overbore paired with 4.000\" billet Lincoln stroker crank.",
+                               "overboreIn":  0.06,
+                               "strokeIn":  4,
+                               "rodLengthIn":  7.065
+                           },
+                           {
+                               "id":  "yb-lincoln-368-441",
+                               "label":  "441 Max Sleeved Stroker (4.125\" × 4.125\", 7.065\" Rod)",
+                               "note":  "4.125\" sleeved big-bore block with 4.125\" max billet stroker crank.",
+                               "baseBoreIn":  4.125,
+                               "overboreIn":  0,
+                               "strokeIn":  4.125,
+                               "rodLengthIn":  7.065
+                           }
+                       ],
+    "mel-383":  [
+                    {
+                        "id":  "mel-383-430",
+                        "label":  "430 MEL Crank Swap (4.300\" × 3.700\", 6.600\" Rod)",
+                        "note":  "Factory 3.700\" 430 MEL crank converting a 383 into a 430.",
+                        "overboreIn":  0,
+                        "strokeIn":  3.7,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-383-471",
+                        "label":  "471 4.000\" Stroker (4.330\" × 4.000\", 6.600\" Rod)",
+                        "note":  "+.030\" overbore paired with 4.000\" offset-ground/billet MEL stroker crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-383-526",
+                        "label":  "526 Big-Bore Stroker (4.440\" × 4.250\", 6.600\" Rod)",
+                        "note":  "4.440\" (462 +.060\") sleeved big-bore spec with 4.250\" billet race crank.",
+                        "baseBoreIn":  4.44,
+                        "overboreIn":  0,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.6
+                    }
+                ],
+    "mel-410":  [
+                    {
+                        "id":  "mel-410-425",
+                        "label":  "424 462 Crank Swap (4.200\" × 3.830\", 6.600\" Rod)",
+                        "note":  "Factory 3.830\" 462 MEL crank swap inside the 4.200\" Edsel E-475 block.",
+                        "overboreIn":  0,
+                        "strokeIn":  3.83,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-410-450",
+                        "label":  "450 4.000\" Stroker (4.230\" × 4.000\", 6.600\" Rod)",
+                        "note":  "+.030\" overbore paired with 4.000\" offset-ground MEL stroker crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-410-526",
+                        "label":  "526 Big-Bore Stroker (4.440\" × 4.250\", 6.600\" Rod)",
+                        "note":  "4.440\" sleeved big-bore spec with 4.250\" max billet MEL crank.",
+                        "baseBoreIn":  4.44,
+                        "overboreIn":  0,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.6
+                    }
+                ],
+    "mel-430":  [
+                    {
+                        "id":  "mel-430-445",
+                        "label":  "445 462 Crank Swap (4.300\" × 3.830\", 6.600\" Rod)",
+                        "note":  "Drops a factory 3.830\" 462 MEL crank into the 430 block.",
+                        "overboreIn":  0,
+                        "strokeIn":  3.83,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-430-471",
+                        "label":  "471 4.000\" Stroker (4.330\" × 4.000\", 6.600\" Rod)",
+                        "note":  "+.030\" overbore paired with 4.000\" offset-ground/billet MEL crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-430-557",
+                        "label":  "557 Super-Marauder Race (4.500\" × 4.375\", 6.600\" Rod)",
+                        "note":  "4.500\" sleeved race bore with 4.375\" extreme billet MEL crank.",
+                        "baseBoreIn":  4.5,
+                        "overboreIn":  0,
+                        "strokeIn":  4.375,
+                        "rodLengthIn":  6.6
+                    }
+                ],
+    "mel-462":  [
+                    {
+                        "id":  "mel-462-489",
+                        "label":  "489 4.000\" Stroker (4.410\" × 4.000\", 6.600\" Rod)",
+                        "note":  "+.030\" overbore paired with 4.000\" offset-ground MEL stroker crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-462-526",
+                        "label":  "526 4.250\" Billet Stroker (4.440\" × 4.250\", 6.600\" Rod)",
+                        "note":  "+.060\" overbore paired with 4.250\" billet MEL stroker crank.",
+                        "overboreIn":  0.06,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.6
+                    },
+                    {
+                        "id":  "mel-462-557",
+                        "label":  "557 Big-Bore Race MEL (4.500\" × 4.375\", 6.600\" Rod)",
+                        "note":  "4.500\" sleeved race block paired with 4.375\" billet race crank.",
+                        "baseBoreIn":  4.5,
+                        "overboreIn":  0,
+                        "strokeIn":  4.375,
+                        "rodLengthIn":  6.6
+                    }
+                ],
+    "sd-401":  [
+                   {
+                       "id":  "sd-401-449",
+                       "label":  "449 534 Crank Swap (4.125\" × 4.200\", 6.720\" Rod)",
+                       "note":  "Factory 4.200\" 534 Super Duty crank and 6.720\" rods inside the 401 block.",
+                       "overboreIn":  0,
+                       "strokeIn":  4.2,
+                       "rodLengthIn":  6.72
+                   },
+                   {
+                       "id":  "sd-401-488",
+                       "label":  "488 Puller Stroker (4.155\" × 4.500\", 6.750\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.500\" billet puller stroker crank.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.5,
+                       "rodLengthIn":  6.75
+                   },
+                   {
+                       "id":  "sd-401-573",
+                       "label":  "573 477/534 Bore + 4.5\" (4.500\" × 4.500\", 6.750\" Rod)",
+                       "note":  "4.500\" 477/534 factory bore spec with 4.500\" billet puller crank.",
+                       "baseBoreIn":  4.5,
+                       "overboreIn":  0,
+                       "strokeIn":  4.5,
+                       "rodLengthIn":  6.75
+                   }
+               ],
+    "sd-477":  [
+                   {
+                       "id":  "sd-477-534",
+                       "label":  "534 Crank Swap (4.500\" × 4.200\", 6.720\" Rod)",
+                       "note":  "Factory 4.200\" 534 Super Duty crank and 6.720\" rods converting 477 to 534.",
+                       "overboreIn":  0,
+                       "strokeIn":  4.2,
+                       "rodLengthIn":  6.72
+                   },
+                   {
+                       "id":  "sd-477-580",
+                       "label":  "580 Puller Stroker (4.530\" × 4.500\", 6.750\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.500\" puller billet stroker crank.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.5,
+                       "rodLengthIn":  6.75
+                   },
+                   {
+                       "id":  "sd-477-638",
+                       "label":  "638 Tractor-Puller Big-Bore (4.625\" × 4.750\", 6.750\" Rod)",
+                       "note":  "4.625\" sleeved puller bore with 4.750\" extreme billet crank.",
+                       "baseBoreIn":  4.625,
+                       "overboreIn":  0,
+                       "strokeIn":  4.75,
+                       "rodLengthIn":  6.75
+                   }
+               ],
+    "sd-534":  [
+                   {
+                       "id":  "sd-534-580",
+                       "label":  "580 Puller Stroker (4.530\" × 4.500\", 6.720\" Rod)",
+                       "note":  "+.030\" overbore paired with 4.500\" custom puller stroker crank.",
+                       "overboreIn":  0.03,
+                       "strokeIn":  4.5,
+                       "rodLengthIn":  6.72
+                   },
+                   {
+                       "id":  "sd-534-638",
+                       "label":  "638 Sleeved Big-Bore (4.625\" × 4.750\", 6.720\" Rod)",
+                       "note":  "4.625\" sleeved big-bore block with 4.750\" extreme billet crank.",
+                       "baseBoreIn":  4.625,
+                       "overboreIn":  0,
+                       "strokeIn":  4.75,
+                       "rodLengthIn":  6.72
+                   },
+                   {
+                       "id":  "sd-534-656",
+                       "label":  "656 Max Puller Sleeve (4.688\" × 4.750\", 6.720\" Rod)",
+                       "note":  "4.688\" (4-11/16\") max tractor-puller sleeve with 4.750\" billet crank.",
+                       "baseBoreIn":  4.688,
+                       "overboreIn":  0,
+                       "strokeIn":  4.75,
+                       "rodLengthIn":  6.72
+                   }
+               ],
+    "sd-62-boss":  [
+                       {
+                           "id":  "sd-62-boss-411",
+                           "label":  "411 4.000\" Stroker (4.046\" × 4.000\", 6.200\" Rod)",
+                           "note":  "+.030\" overbore with 4.000\" forged stroker crank and stock 6.200\" rods.",
+                           "overboreIn":  0.03,
+                           "strokeIn":  4,
+                           "rodLengthIn":  6.2
+                       },
+                       {
+                           "id":  "sd-62-boss-437",
+                           "label":  "437 4.250\" Billet Stroker (4.046\" × 4.250\", 6.200\" Rod)",
+                           "note":  "+.030\" overbore paired with 4.250\" max billet stroker crank and 6.200\" rods.",
+                           "overboreIn":  0.03,
+                           "strokeIn":  4.25,
+                           "rodLengthIn":  6.2
+                       },
+                       {
+                           "id":  "sd-62-boss-454",
+                           "label":  "454 Big-Bore Stroker (4.125\" × 4.250\", 6.200\" Rod)",
+                           "note":  "4.125\" sleeved Boss block with 4.250\" billet crank and 6.200\" rods.",
+                           "baseBoreIn":  4.125,
+                           "overboreIn":  0,
+                           "strokeIn":  4.25,
+                           "rodLengthIn":  6.2
+                       }
+                   ],
+    "sd-67-powerstroke":  [
+                              {
+                                  "id":  "sd-67-powerstroke-439",
+                                  "label":  "438 Comp Stroker (3.938\" × 4.500\", 6.968\" Rod)",
+                                  "note":  "+.040\" (+1.00 mm) overbore with 4.500\" forged stroker crank and stock 6.968\" rods.",
+                                  "overboreIn":  0.04,
+                                  "strokeIn":  4.5,
+                                  "rodLengthIn":  6.968
+                              },
+                              {
+                                  "id":  "sd-67-powerstroke-465",
+                                  "label":  "465 Pulling Big-Bore (4.000\" × 4.625\", 6.968\" Rod)",
+                                  "note":  "4.000\" (101.6 mm) sleeved pulling bore with 4.625\" billet crank and 6.968\" rods.",
+                                  "baseBoreIn":  4,
+                                  "overboreIn":  0,
+                                  "strokeIn":  4.625,
+                                  "rodLengthIn":  6.968
+                              }
+                          ],
+    "ps-30-v6":  [
+                     {
+                         "id":  "ps-30-v6-187",
+                         "label":  "187 Overbore Rebuild (3.347\" × 3.543\", 5.118\" Rod)",
+                         "note":  "+.040\" (+1.00 mm) Lion V6 rebuild overbore with stock 3.543\" crank and 5.118\" rods.",
+                         "overboreIn":  0.04,
+                         "rodLengthIn":  5.118
+                     },
+                     {
+                         "id":  "ps-30-v6-200",
+                         "label":  "200 Sleeved Stroker (3.386\" × 3.700\", 5.118\" Rod)",
+                         "note":  "3.386\" (86.0 mm) sleeved bore paired with 3.700\" billet stroker crank and 5.118\" rods.",
+                         "baseBoreIn":  3.386,
+                         "overboreIn":  0,
+                         "strokeIn":  3.7,
+                         "rodLengthIn":  5.118
+                     }
+                 ],
+    "ps-32-i5":  [
+                     {
+                         "id":  "ps-32-i5-199",
+                         "label":  "199 Overbore Rebuild (3.579\" × 3.967\", 5.984\" Rod)",
+                         "note":  "+.040\" (+1.00 mm) Puma inline-5 rebuild overbore with stock 3.967\" crank and 5.984\" rods.",
+                         "overboreIn":  0.04,
+                         "rodLengthIn":  5.984
+                     },
+                     {
+                         "id":  "ps-32-i5-209",
+                         "label":  "209 Sleeved Stroker (3.600\" × 4.100\", 5.984\" Rod)",
+                         "note":  "3.600\" custom sleeved bore paired with 4.100\" billet stroker crank and 5.984\" rods.",
+                         "baseBoreIn":  3.6,
+                         "overboreIn":  0,
+                         "strokeIn":  4.1,
+                         "rodLengthIn":  5.984
+                     }
+                 ],
+    "ps-45-v6":  [
+                     {
+                         "id":  "ps-45-v6-285",
+                         "label":  "285 Billet Stroker (3.770\" × 4.250\", 6.929\" Rod)",
+                         "note":  "+.030\" overbore with 4.250\" custom forged V6 stroker crank and 6.929\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  6.929
+                     },
+                     {
+                         "id":  "ps-45-v6-292",
+                         "label":  "292 6.4L Bore Conversion (3.870\" × 4.134\", 6.929\" Rod)",
+                         "note":  "Bored/sleeved to 3.870\" 6.4L MaxxForce 7 diameter keeping stock 4.134\" stroke.",
+                         "baseBoreIn":  3.87,
+                         "overboreIn":  0,
+                         "strokeIn":  4.134,
+                         "rodLengthIn":  6.929
+                     }
+                 ],
+    "ps-60-v8":  [
+                     {
+                         "id":  "ps-60-v8-380",
+                         "label":  "380 4.250\" Stroker (3.770\" × 4.250\", 6.929\" Rod)",
+                         "note":  "+.030\" overbore with 4.250\" forged stroker crank and stock-length 6.929\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  6.929
+                     },
+                     {
+                         "id":  "ps-60-v8-389",
+                         "label":  "389 6.4L Bore Conversion (3.870\" × 4.134\", 6.929\" Rod)",
+                         "note":  "Bored/sleeved to 3.870\" 6.4L bore spec keeping the 4.134\" VT365 stroke and 6.929\" rods.",
+                         "baseBoreIn":  3.87,
+                         "overboreIn":  0,
+                         "strokeIn":  4.134,
+                         "rodLengthIn":  6.929
+                     },
+                     {
+                         "id":  "ps-60-v8-412",
+                         "label":  "412 Pulling Big-Bore Stroker (3.870\" × 4.375\", 6.929\" Rod)",
+                         "note":  "3.870\" bore paired with 4.375\" competition billet crank and 6.929\" rods.",
+                         "baseBoreIn":  3.87,
+                         "overboreIn":  0,
+                         "strokeIn":  4.375,
+                         "rodLengthIn":  6.929
+                     }
+                 ],
+    "ps-64-v8":  [
+                     {
+                         "id":  "ps-64-v8-408",
+                         "label":  "408 4.250\" Billet Stroker (3.910\" × 4.250\", 6.929\" Rod)",
+                         "note":  "+.040\" overbore with 4.250\" forged billet crank and stock-length 6.929\" rods.",
+                         "overboreIn":  0.04,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  6.929
+                     },
+                     {
+                         "id":  "ps-64-v8-429",
+                         "label":  "429 Sleeved Pulling Stroker (3.950\" × 4.375\", 6.929\" Rod)",
+                         "note":  "3.950\" sleeved pulling bore with 4.375\" extreme billet crank and 6.929\" rods.",
+                         "baseBoreIn":  3.95,
+                         "overboreIn":  0,
+                         "strokeIn":  4.375,
+                         "rodLengthIn":  6.929
+                     }
+                 ],
+    "ps-73-v8":  [
+                     {
+                         "id":  "ps-73-v8-458",
+                         "label":  "458 4.250\" Billet Stroker (4.140\" × 4.250\", 7.130\" Rod)",
+                         "note":  "+.030\" overbore with 4.250\" forged billet stroker crank and 7.130\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.25,
+                         "rodLengthIn":  7.13
+                     },
+                     {
+                         "id":  "ps-73-v8-471",
+                         "label":  "471 Competition Stroker (4.140\" × 4.375\", 7.130\" Rod)",
+                         "note":  "+.030\" overbore paired with 4.375\" pulling billet crank and 7.130\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.375,
+                         "rodLengthIn":  7.13
+                     },
+                     {
+                         "id":  "ps-73-v8-499",
+                         "label":  "499 Sleeved Max Puller (4.200\" × 4.500\", 7.130\" Rod)",
+                         "note":  "4.200\" dry-sleeved bore with 4.500\" extreme billet crank and 7.130\" rods.",
+                         "baseBoreIn":  4.2,
+                         "overboreIn":  0,
+                         "strokeIn":  4.5,
+                         "rodLengthIn":  7.13
+                     }
+                 ],
+    "lima-370":  [
+                     {
+                         "id":  "lima-370-397",
+                         "label":  "397 460 Crank Swap (4.050\" × 3.850\", 6.605\" Rod)",
+                         "note":  "Direct 3.850\" 460 crank swap inside the 4.050\" 370 Lima truck block.",
+                         "overboreIn":  0,
+                         "strokeIn":  3.85,
+                         "rodLengthIn":  6.605
+                     },
+                     {
+                         "id":  "lima-370-460",
+                         "label":  "460 429/460 Bore + Crank (4.360\" × 3.850\", 6.605\" Rod)",
+                         "note":  "4.360\" 429/460 bore paired with 3.850\" 460 crank and 6.605\" rods.",
+                         "baseBoreIn":  4.36,
+                         "overboreIn":  0,
+                         "strokeIn":  3.85,
+                         "rodLengthIn":  6.605
+                     }
+                 ],
+    "lima-429":  [
+                     {
+                         "id":  "lima-429-460",
+                         "label":  "460 460 Crank Conversion (4.360\" × 3.850\", 6.605\" Rod)",
+                         "note":  "Bolt-in 3.850\" 460 crank turning a 429 into a 460 big block.",
+                         "overboreIn":  0,
+                         "strokeIn":  3.85,
+                         "rodLengthIn":  6.605
+                     },
+                     {
+                         "id":  "lima-429-521",
+                         "label":  "521 Street/Strip Stroker (4.390\" × 4.300\", 6.700\" Rod)",
+                         "note":  "Popular +.030\" overbore (4.390\") with 4.300\" stroker crank and 6.700\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.3,
+                         "rodLengthIn":  6.7
+                     },
+                     {
+                         "id":  "lima-429-545",
+                         "label":  "545 Big-Inch Stroker (4.390\" × 4.500\", 6.700\" Rod)",
+                         "note":  "+.030\" overbore paired with 4.500\" stroker crank and 6.700\" rods (requires clearancing).",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.5,
+                         "rodLengthIn":  6.7
+                     }
+                 ],
+    "lima-boss-429":  [
+                          {
+                              "id":  "lima-boss-429-521",
+                              "label":  "521 Boss 9 Stroker (4.390\" × 4.300\", 6.700\" Rod)",
+                              "note":  "+.030\" overbore with 4.300\" stroker crank and 6.700\" rods.",
+                              "overboreIn":  0.03,
+                              "strokeIn":  4.3,
+                              "rodLengthIn":  6.7
+                          },
+                          {
+                              "id":  "lima-boss-429-573",
+                              "label":  "573 Kaase Boss 9 Big-Bore (4.500\" × 4.500\", 6.700\" Rod)",
+                              "note":  "4.500\" Kaase/A460 Boss 9 block paired with 4.500\" crank and 6.700\" rods.",
+                              "baseBoreIn":  4.5,
+                              "overboreIn":  0,
+                              "strokeIn":  4.5,
+                              "rodLengthIn":  6.7
+                          },
+                          {
+                              "id":  "lima-boss-429-598",
+                              "label":  "598 Pro Race Boss 9 (4.600\" × 4.500\", 6.700\" Rod)",
+                              "note":  "4.600\" aftermarket Boss 9 race block with 4.500\" crank and 6.700\" rods.",
+                              "baseBoreIn":  4.6,
+                              "overboreIn":  0,
+                              "strokeIn":  4.5,
+                              "rodLengthIn":  6.7
+                          }
+                      ],
+    "lima-460":  [
+                     {
+                         "id":  "lima-460-521",
+                         "label":  "521 Street/Strip Stroker (4.390\" × 4.300\", 6.700\" Rod)",
+                         "note":  "Most popular 460 kit: +.030\" overbore (4.390\"), 4.300\" crank, and 6.700\" rods.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.3,
+                         "rodLengthIn":  6.7
+                     },
+                     {
+                         "id":  "lima-460-545",
+                         "label":  "545 Big-Inch Stroker (4.390\" × 4.500\", 6.700\" Rod)",
+                         "note":  "+.030\" overbore with 4.500\" stroker crank and 6.700\" rods (bottom-wall clearancing required).",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4.5,
+                         "rodLengthIn":  6.7
+                     },
+                     {
+                         "id":  "lima-460-557",
+                         "label":  "557 Sonic-Tested Max Stock (4.440\" × 4.500\", 6.700\" Rod)",
+                         "note":  "+.080\" overbore (4.440\") paired with 4.500\" stroker crank and 6.700\" rods.",
+                         "overboreIn":  0.08,
+                         "strokeIn":  4.5,
+                         "rodLengthIn":  6.7
+                     }
+                 ]
+}

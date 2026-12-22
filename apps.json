@@ -5,11 +5,20 @@
     "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
     "href": "./engine-cid-calculator/",
     "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator",
-    "icon": "./engine-cid-calculator/engine-cid-calculator.ico",
+    "icon": "./engine-cid-calculator/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator/icons/engine-cid-calculator-512x512.png"
+    },
     "category": "Engineering",
     "tags": ["V8", "Displacement", "Automotive", "Calculator"],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "version": "v2.0.0"
   },
   {
     "id": "parametric-part-studio",
@@ -17,10 +26,19 @@
     "description": "Generate 3D-printable fittings, adapters, and modular parts with live inspection and STL export.",
     "href": "./parametric-part-studio/",
     "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/parametric-part-studio",
-    "icon": "./parametric-part-studio/parametric-part-studio.ico",
+    "icon": "./parametric-part-studio/icons/parametric-parts-studio-48x48.ico",
+    "icons": {
+      "16": "./parametric-part-studio/icons/parametric-parts-studio-16x16.png",
+      "32": "./parametric-part-studio/icons/parametric-parts-studio-32x32.png",
+      "48": "./parametric-part-studio/icons/parametric-parts-studio-48x48.ico",
+      "180": "./parametric-part-studio/icons/parametric-parts-studio-180x180.png",
+      "192": "./parametric-part-studio/icons/parametric-parts-studio-192x192.png",
+      "512": "./parametric-part-studio/icons/parametric-parts-studio-512x512.png"
+    },
     "category": "3D & Parts",
     "tags": ["3D Printing", "CAD", "Parametric", "STL Export"],
     "featured": true,
-    "status": "inactive"
+    "status": "inactive",
+    "version": "v1.0.0"
   }
 ]
