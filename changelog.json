@@ -20,7 +20,8 @@
           "Polished mobile and foldable layouts (Galaxy Z Fold 6 Closed/Open and iPhone 14 Pro Portrait/Landscape): un-stuck header on <= 1100px, converted presets bar to a single-row horizontally scrollable strip on mobile/short landscape, tightened responsive canvas heights, made CAD driveline geometry and labels scale proportionally on narrow screens without clipping, and left preview-devices.json enabled for testing.",
           "Added Export CSV (selected comparison or all saved slots, unit-aware), Export JSON backup, and Import JSON restore for Saved Build Slots.",
           "Added touch-friendly tap-to-pin/dismiss joint fix tooltips (with larger 30px hit targets, live updates while pinned, close button, and Escape support) and switched the canvas legend prompt automatically to \"Tap any joint X for fix details\" on touch and mobile viewports.",
-          "Disabled the PC Display Size Preview dropdown (preview-devices.json set to enabled: false) for release."
+          "Disabled the PC Display Size Preview dropdown (preview-devices.json set to enabled: false) for release.",
+          "Fixed the empty disabled PC Display Size Preview dropdown remaining visible in the DAC V0 header when hidden (.device-preview-wrap had display: inline-flex overriding the HTML hidden attribute; added [hidden] / .device-preview-wrap[hidden] display: none !important) and bumped DAC V0 to v0.6.3."
         ]
       },
       {

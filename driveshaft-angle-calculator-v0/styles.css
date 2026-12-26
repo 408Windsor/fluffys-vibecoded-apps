@@ -164,6 +164,11 @@ html, body {
   align-items: center;
 }
 
+.device-preview-wrap[hidden],
+[hidden] {
+  display: none !important;
+}
+
 .device-preview-select {
   padding: 6px 9px;
   border-radius: var(--radius-sm);
