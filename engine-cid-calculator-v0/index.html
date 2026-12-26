@@ -1,0 +1,4782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ford Engine CID &amp; Stroker Calculator V0</title>
+    <link rel="icon" href="./icons/engine-cid-calculator-48x48.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/engine-cid-calculator-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/engine-cid-calculator-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/engine-cid-calculator-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/engine-cid-calculator-180x180.png" />
+    <meta
+      name="description"
+      content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
+    />
+    <meta property="og:title" content="Ford Engine CID &amp; Stroker Calculator V0" />
+    <meta
+      property="og:description"
+      content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Crect x='9' y='6' width='14' height='15' rx='1.5' fill='%231e293b' stroke='%2360a5fa' stroke-width='2'/%3E%3Crect x='11' y='13' width='10' height='6' rx='1' fill='%23475569' stroke='%23cbd5e1' stroke-width='1'/%3E%3Cline x1='16' y1='19' x2='16' y2='27' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared-menu.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('lecid_v0_theme');
+          var isDark =
+            saved === 'dark'
+              ? true
+              : saved === 'light'
+                ? false
+                : window.matchMedia &&
+                  window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --font-display: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --slate-50: #f8fafc;
+        --slate-100: #f1f5f9;
+        --slate-200: #e2e8f0;
+        --slate-300: #cbd5e1;
+        --slate-400: #94a3b8;
+        --slate-500: #64748b;
+        --slate-600: #475569;
+        --slate-700: #334155;
+        --slate-800: #1e293b;
+        --slate-900: #0f172a;
+        --slate-950: #020617;
+
+        --blue-50: #eff6ff;
+        --blue-300: #93c5fd;
+        --blue-400: #60a5fa;
+        --blue-600: #2563eb;
+        --blue-700: #1d4ed8;
+        --blue-800: #1e40af;
+        --blue-950: #172554;
+
+        --emerald-400: #34d399;
+        --emerald-600: #059669;
+        --emerald-700: #047857;
+
+        --amber-400: #fbbf24;
+        --amber-700: #b45309;
+
+        --rose-50: #fff1f2;
+        --rose-200: #fecdd3;
+        --rose-400: #fb7185;
+        --rose-600: #e11d48;
+        --rose-700: #be123c;
+        --rose-800: #9f1239;
+        --rose-950: #4c0519;
+
+        /* Semantic surface tokens (Light mode defaults) */
+        --bg-page: var(--slate-50);
+        --bg-surface: #ffffff;
+        --bg-subtle: var(--slate-50);
+        --bg-muted: var(--slate-100);
+        --bg-input: #ffffff;
+        --bg-note: var(--slate-50);
+        --bg-table-head: var(--slate-50);
+        --bg-row-hover: rgba(248, 250, 252, 0.8);
+        --bg-active-unit: #ffffff;
+        --bg-copy-btn: var(--slate-900);
+        --bg-copy-btn-hover: var(--slate-800);
+        --text-copy-btn: #ffffff;
+        --text-copy-check: var(--emerald-400);
+
+        --border-default: var(--slate-200);
+        --border-strong: var(--slate-300);
+        --border-subtle: var(--slate-100);
+        --border-note: rgba(226, 232, 240, 0.8);
+
+        --text-primary: var(--slate-900);
+        --text-strong: var(--slate-900);
+        --text-secondary: var(--slate-700);
+        --text-body: var(--slate-600);
+        --text-muted: var(--slate-500);
+        --text-faint: var(--slate-400);
+        --text-accent: var(--blue-700);
+        --text-positive: var(--emerald-700);
+        --text-negative: var(--amber-700);
+
+        --hover-surface: var(--slate-50);
+        --hover-muted: var(--slate-200);
+        --hover-load-bg: var(--blue-50);
+        --hover-remove-bg: var(--rose-50);
+        --hover-remove-text: var(--rose-600);
+        --hover-clear-text: var(--rose-700);
+        --hover-clear-border: var(--rose-200);
+
+        --color-scheme: light;
+      }
+
+      html.dark {
+        --bg-page: var(--slate-950);
+        --bg-surface: var(--slate-900);
+        --bg-subtle: var(--slate-800);
+        --bg-muted: var(--slate-800);
+        --bg-input: var(--slate-950);
+        --bg-note: rgba(30, 41, 59, 0.6);
+        --bg-table-head: rgba(2, 6, 23, 0.6);
+        --bg-row-hover: rgba(30, 41, 59, 0.5);
+        --bg-active-unit: var(--slate-950);
+        --bg-copy-btn: var(--slate-100);
+        --bg-copy-btn-hover: #ffffff;
+        --text-copy-btn: var(--slate-900);
+        --text-copy-check: var(--emerald-600);
+
+        --border-default: var(--slate-800);
+        --border-strong: var(--slate-700);
+        --border-subtle: var(--slate-800);
+        --border-note: var(--slate-800);
+
+        --text-primary: var(--slate-100);
+        --text-strong: #ffffff;
+        --text-secondary: var(--slate-200);
+        --text-body: var(--slate-300);
+        --text-muted: var(--slate-400);
+        --text-faint: var(--slate-500);
+        --text-accent: var(--blue-400);
+        --text-positive: var(--emerald-400);
+        --text-negative: var(--amber-400);
+
+        --hover-surface: var(--slate-700);
+        --hover-muted: var(--slate-700);
+        --hover-load-bg: rgba(23, 37, 84, 0.6);
+        --hover-remove-bg: rgba(76, 5, 25, 0.5);
+        --hover-remove-text: var(--rose-400);
+        --hover-clear-text: var(--rose-400);
+        --hover-clear-border: var(--rose-800);
+
+        --color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: var(--color-scheme);
+        scroll-behavior: smooth;
+      }
+
+      .legacy-banner {
+        background: #fffbeb;
+        border-bottom: 1px solid #fde68a;
+        color: #78350f;
+        font-size: 0.82rem;
+      }
+      html.dark .legacy-banner {
+        background: rgba(120, 53, 15, 0.24);
+        border-bottom-color: rgba(217, 119, 6, 0.42);
+        color: #fde68a;
+      }
+      .legacy-banner-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+      .legacy-banner-text {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        line-height: 1.35;
+      }
+      .legacy-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: #f59e0b;
+        color: #1c1917;
+      }
+      html.dark .legacy-badge {
+        background: rgba(245, 158, 11, 0.22);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        color: #fcd34d;
+      }
+      .legacy-link-primary {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+        background: #b45309;
+        color: #ffffff;
+        border: 1px solid transparent;
+      }
+      .legacy-link-primary:hover { background: #92400e; }
+      html.dark .legacy-link-primary {
+        background: #d97706;
+        color: #0f172a;
+      }
+      html.dark .legacy-link-primary:hover { background: #f59e0b; }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--bg-page);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0.15s ease, color 0.15s ease;
+        line-height: 1.5;
+      }
+
+      h1, h2, h3, p {
+        margin: 0;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+      }
+
+      .font-mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1380px;
+        margin: 0 auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      /* Top Header */
+      .site-header {
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-default);
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .header-inner {
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .brand-link {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--text-strong);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .header-nav {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-body);
+      }
+
+      .header-nav a {
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.15s ease;
+      }
+
+      .header-nav a:hover {
+        color: var(--text-strong);
+      }
+
+      @media (min-width: 768px) {
+        .header-nav {
+          display: flex;
+        }
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.875rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-subtle);
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      html:not(.dark) .theme-toggle {
+        border-color: var(--slate-200);
+      }
+
+      .theme-toggle:hover {
+        background-color: var(--bg-muted);
+      }
+
+      html.dark .theme-toggle:hover {
+        background-color: var(--slate-700);
+      }
+
+      .theme-toggle:focus-visible,
+      .btn:focus-visible,
+      .unit-btn:focus-visible,
+      .preset-btn:focus-visible,
+      .stepper-btn:focus-visible,
+      .row-btn:focus-visible,
+      .clear-inline-btn:focus-visible {
+        outline: 2px solid var(--blue-600);
+        outline-offset: 2px;
+      }
+
+      .icon {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+
+      .icon-md {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      .icon-xs {
+        width: 0.75rem;
+        height: 0.75rem;
+      }
+
+      .icon-sun {
+        color: var(--amber-400);
+      }
+
+      .icon-moon {
+        color: var(--slate-600);
+      }
+
+      /* Main Workspace */
+      .main-content {
+        flex: 1;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .workspace-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        .col-setup {
+          grid-column: span 5 / span 5;
+        }
+
+        .col-calc {
+          grid-column: span 7 / span 7;
+        }
+      }
+
+      /* Cards */
+      .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-default);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .card-section {
+        padding: 1.5rem;
+      }
+
+      .card-section-bordered {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-default);
+      }
+
+      .stack-4 > * + * {
+        margin-top: 1rem;
+      }
+
+      .stack-5 > * + * {
+        margin-top: 1.25rem;
+      }
+
+      /* Typography Helpers */
+      .panel-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.75rem;
+        color: var(--text-primary);
+      }
+
+      .subsection-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        color: var(--text-primary);
+      }
+
+      .engine-hero-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.75rem;
+        letter-spacing: -0.025em;
+        color: var(--text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      @media (min-width: 640px) {
+        .engine-hero-title {
+          font-size: 1.5rem;
+          line-height: 2rem;
+        }
+      }
+
+      .helper-text {
+        font-size: 0.75rem;
+        line-height: 1rem;
+        color: var(--text-muted);
+        margin-top: 0.125rem;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.5rem;
+        row-gap: 0.25rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+      }
+
+      .meta-mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-body);
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.375rem;
+      }
+
+      html:not(.dark) .field-label {
+        color: var(--slate-700);
+      }
+
+      html.dark .field-label {
+        color: var(--slate-300);
+      }
+
+      .field-label-inline {
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1rem;
+        color: var(--text-secondary);
+      }
+
+      html.dark .field-label-inline {
+        color: var(--slate-300);
+      }
+
+      .field-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.375rem;
+      }
+
+      .factory-hint {
+        font-size: 0.6875rem;
+        line-height: 1rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+      }
+
+      .count-badge {
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--text-accent);
+      }
+
+      /* Form Controls */
+      .select-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-strong);
+        border-radius: 0.5rem;
+        color: var(--text-primary);
+        transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .select-input-lg {
+        padding: 0.625rem 0.875rem;
+      }
+
+      .select-input-mono {
+        padding: 0.5rem 0.875rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+
+      .select-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--blue-600);
+        border-color: var(--blue-600);
+        background-color: var(--bg-surface);
+      }
+
+      html.dark .select-input:focus {
+        background-color: var(--slate-800);
+      }
+
+      .two-col-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .two-col-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .swap-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .swap-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .swap-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+
+      .swap-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .swap-count {
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+      }
+
+      .swap-note {
+        font-size: 0.75rem;
+        line-height: 1.125rem;
+        color: var(--text-body);
+        background-color: var(--bg-note);
+        border: 1px solid var(--border-note);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+      }
+
+      html.dark .swap-note {
+        color: var(--slate-400);
+      }
+
+      /* Stepper Inputs */
+      .stepper-row {
+        display: flex;
+        align-items: stretch;
+      }
+
+      .stepper-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        font-family: var(--font-mono);
+        font-weight: 600;
+        background-color: var(--bg-muted);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-strong);
+        transition: background-color 0.15s ease;
+        user-select: none;
+      }
+
+      .stepper-btn:hover {
+        background-color: var(--hover-muted);
+      }
+
+      .stepper-btn-left {
+        border-right: 0;
+        border-top-left-radius: 0.5rem;
+        border-bottom-left-radius: 0.5rem;
+      }
+
+      .stepper-btn-right {
+        border-left: 0;
+        border-top-right-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+      }
+
+      .input-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .num-input {
+        width: 100%;
+        padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--text-primary);
+        background-color: var(--bg-input);
+        border: 1px solid var(--border-strong);
+        position: relative;
+      }
+
+      .num-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--blue-600);
+        border-color: var(--blue-600);
+        z-index: 10;
+      }
+
+      .num-input-overbore {
+        padding: 0.375rem 2.5rem 0.375rem 1.5rem;
+        font-weight: 400;
+        background-color: var(--bg-subtle);
+        border-radius: 0.5rem;
+      }
+
+      html.dark .num-input-overbore {
+        background-color: var(--slate-950);
+      }
+
+      .num-input-overbore:focus {
+        background-color: var(--bg-surface);
+      }
+
+      html.dark .num-input-overbore:focus {
+        background-color: var(--slate-950);
+      }
+
+      .input-prefix {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        color: var(--slate-400);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .input-suffix {
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        color: var(--text-faint);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn-secondary {
+        padding: 0.375rem 0.75rem;
+        background-color: var(--bg-surface);
+        border-color: var(--border-default);
+        color: var(--text-secondary);
+      }
+
+      html.dark .btn-secondary {
+        background-color: var(--slate-800);
+        border-color: var(--slate-700);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: var(--hover-surface);
+      }
+
+      .btn-secondary:disabled {
+        opacity: 0.45;
+      }
+
+      .btn-secondary-md {
+        padding: 0.5rem 0.875rem;
+      }
+
+      .btn-primary {
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        background-color: var(--blue-700);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--blue-800);
+      }
+
+      .btn-primary-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1rem;
+        background-color: var(--blue-700);
+        color: #ffffff;
+      }
+
+      .btn-primary-sm:hover:not(:disabled) {
+        background-color: var(--blue-800);
+      }
+
+      .btn-copy {
+        padding: 0.5rem 0.875rem;
+        font-weight: 600;
+        background-color: var(--bg-copy-btn);
+        color: var(--text-copy-btn);
+      }
+
+      .btn-copy:hover:not(:disabled) {
+        background-color: var(--bg-copy-btn-hover);
+      }
+
+      .btn-copy:disabled {
+        opacity: 0.4;
+      }
+
+      .btn-danger-outline {
+        padding: 0.5rem 0.875rem;
+        background-color: var(--bg-surface);
+        border-color: var(--border-default);
+        color: var(--text-secondary);
+      }
+
+      html.dark .btn-danger-outline {
+        background-color: var(--slate-800);
+        border-color: var(--slate-700);
+      }
+
+      .btn-danger-outline:hover:not(:disabled) {
+        background-color: var(--hover-surface);
+        color: var(--hover-clear-text);
+        border-color: var(--hover-clear-border);
+      }
+
+      .btn-danger-outline:disabled {
+        opacity: 0.4;
+      }
+
+      .clear-inline-btn {
+        padding: 0.375rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        border: 0;
+        border-radius: 0.375rem;
+        background-color: var(--bg-muted);
+        color: var(--text-body);
+        white-space: nowrap;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      html.dark .clear-inline-btn {
+        color: var(--slate-300);
+      }
+
+      .clear-inline-btn:hover {
+        background-color: var(--hover-muted);
+        color: var(--text-strong);
+      }
+
+      /* Panel Header Layouts */
+      .panel-header-flex {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .calc-header-flex {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .calc-header-flex {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .calc-header-left {
+        min-width: 0;
+      }
+
+      .calc-header-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      /* Unit Switcher */
+      .unit-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem;
+        background-color: var(--bg-muted);
+        border: 1px solid var(--border-default);
+        border-radius: 0.5rem;
+      }
+
+      html.dark .unit-switch {
+        border-color: var(--slate-700);
+      }
+
+      .unit-btn {
+        padding: 0.375rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1rem;
+        border: 0;
+        border-radius: 0.375rem;
+        background: transparent;
+        color: var(--text-body);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .unit-btn:hover {
+        color: var(--text-strong);
+      }
+
+      .unit-btn.is-active {
+        background-color: var(--bg-active-unit);
+        color: var(--text-strong);
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+
+      /* Hero Displacement Instrument Stage (Always dark instrument panel) */
+      .instrument-stage {
+        padding: 1.5rem;
+        background-color: var(--slate-900);
+        color: #ffffff;
+        border-bottom: 1px solid var(--slate-800);
+      }
+
+      html.dark .instrument-stage {
+        background-color: var(--slate-950);
+      }
+
+      .instrument-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .instrument-metrics,
+      .instrument-diagram {
+        min-width: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .instrument-grid {
+          grid-template-columns: minmax(0, 1fr) 232px;
+        }
+      }
+
+      .instrument-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--slate-400);
+      }
+
+      .displacement-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 1rem;
+        row-gap: 0.25rem;
+        margin-top: 0.25rem;
+      }
+
+      .displacement-primary {
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 2.5rem;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+
+      @media (min-width: 640px) {
+        .displacement-primary {
+          font-size: 3rem;
+          line-height: 1;
+        }
+      }
+
+      .displacement-unit {
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: var(--blue-400);
+        margin-left: 0.5rem;
+      }
+
+      .displacement-secondary {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        color: var(--slate-300);
+      }
+
+      .displacement-sep {
+        color: var(--slate-500);
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+      }
+
+      .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding-top: 1.25rem;
+        margin-top: 1.25rem;
+        border-top: 1px solid var(--slate-800);
+      }
+
+      .spec-grid > div {
+        min-width: 0;
+      }
+
+      @media (min-width: 640px) {
+        .spec-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .spec-label {
+        font-size: 0.75rem;
+        color: var(--slate-400);
+        white-space: nowrap;
+      }
+
+      .spec-value {
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-top: 0.125rem;
+        white-space: nowrap;
+      }
+
+      .spec-value-stock {
+        color: var(--slate-200);
+      }
+
+      .spec-value-pos {
+        color: var(--emerald-400);
+      }
+
+      .spec-value-neg {
+        color: var(--amber-400);
+      }
+
+      .spec-sub {
+        font-size: 0.6875rem;
+        line-height: 1rem;
+        color: var(--slate-400);
+      }
+
+      /* Cylinder Diagram Box */
+      .diagram-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        background-color: rgba(2, 6, 23, 0.6);
+        border: 1px solid var(--slate-800);
+        border-radius: 0.5rem;
+        padding: 0.875rem;
+      }
+
+      .diagram-head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.375rem;
+        font-size: 0.625rem;
+        line-height: 0.875rem;
+        color: var(--slate-400);
+        margin-bottom: 0.5rem;
+        white-space: nowrap;
+      }
+
+      .diagram-head-title {
+        font-weight: 500;
+        color: var(--slate-300);
+      }
+
+      .diagram-head-ratio {
+        color: var(--slate-300);
+      }
+
+      .diagram-svg {
+        width: 100%;
+        max-width: 220px;
+        height: 175px;
+        display: block;
+      }
+
+      .diagram-foot {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.6875rem;
+        color: var(--slate-400);
+        padding-top: 0.5rem;
+        border-top: 1px solid rgba(30, 41, 59, 0.8);
+      }
+
+      .diagram-foot-val {
+        color: var(--slate-200);
+      }
+
+      /* Overbore Section */
+      .overbore-header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .overbore-header {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .overbore-formula {
+        font-size: 0.7rem;
+        line-height: 1.125rem;
+        color: var(--text-body);
+      }
+
+      @media (min-width: 1024px) {
+        .overbore-formula {
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+      }
+
+      html.dark .overbore-formula {
+        color: var(--slate-400);
+      }
+
+      .overbore-formula strong {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .preset-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .preset-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .preset-grid {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+      }
+
+      .preset-btn {
+        padding: 0.5rem 0.625rem;
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        line-height: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-default);
+        background-color: var(--bg-surface);
+        color: var(--text-secondary);
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      html.dark .preset-btn {
+        background-color: var(--slate-800);
+        border-color: var(--slate-700);
+      }
+
+      .preset-btn:hover {
+        background-color: var(--hover-surface);
+        border-color: var(--border-strong);
+      }
+
+      html.dark .preset-btn:hover {
+        border-color: var(--slate-600);
+      }
+
+      .preset-btn.is-selected {
+        background-color: var(--blue-700);
+        border-color: var(--blue-700);
+        color: #ffffff;
+      }
+
+      .overbore-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      @media (min-width: 640px) {
+        .overbore-footer {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .custom-overbore-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+
+      @media (min-width: 640px) {
+        .custom-overbore-group {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .custom-overbore-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        flex-shrink: 0;
+      }
+
+      html.dark .custom-overbore-label {
+        color: var(--slate-300);
+      }
+
+      .custom-overbore-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: 240px;
+      }
+
+      /* Comparison Panel */
+      .comparison-toolbar {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-default);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .comparison-toolbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .comparison-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .comparison-count {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .comparison-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.625rem;
+        flex-shrink: 0;
+      }
+
+      .empty-state {
+        padding: 2.5rem;
+        text-align: center;
+      }
+
+      .empty-title {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      .empty-desc {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 0.25rem auto 0;
+        max-width: 28rem;
+      }
+
+      .empty-action {
+        margin-top: 1rem;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+        width: 100%;
+      }
+
+      .comparison-table {
+        width: 100%;
+        text-align: left;
+        border-collapse: collapse;
+      }
+
+      .comparison-table thead tr {
+        background-color: var(--bg-table-head);
+        border-bottom: 1px solid var(--border-default);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .comparison-table th {
+        padding: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .comparison-table th:first-child {
+        padding-left: 1.5rem;
+      }
+
+      .comparison-table th:last-child {
+        padding-right: 1.5rem;
+      }
+
+      .comparison-table tbody tr {
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.875rem;
+        transition: background-color 0.15s ease;
+      }
+
+      .comparison-table tbody tr:first-child {
+        border-top: 0;
+      }
+
+      .comparison-table tbody tr:hover {
+        background-color: var(--bg-row-hover);
+      }
+
+      .comparison-table td {
+        padding: 0.875rem 0.75rem;
+        vertical-align: middle;
+      }
+
+      .comparison-table td:first-child {
+        padding-left: 1.5rem;
+      }
+
+      .comparison-table td:last-child {
+        padding-right: 1.5rem;
+      }
+
+      .text-right {
+        text-align: right;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      .cell-index {
+        font-size: 0.75rem;
+        color: var(--text-faint);
+      }
+
+      .cell-engine {
+        min-width: 200px;
+      }
+
+      .cell-engine-name {
+        font-weight: 600;
+        line-height: 1.375;
+        color: var(--text-primary);
+      }
+
+      .cell-engine-sub {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .cell-setup {
+        min-width: 210px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      html.dark .cell-setup {
+        color: var(--slate-300);
+      }
+
+      .cell-num {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      html.dark .cell-num {
+        color: var(--slate-300);
+      }
+
+      .cell-num-muted {
+        font-size: 0.75rem;
+        color: var(--text-body);
+      }
+
+      html.dark .cell-num-muted {
+        color: var(--slate-400);
+      }
+
+      .cell-num-strong {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .cell-cid {
+        font-weight: 700;
+        color: var(--text-strong);
+      }
+
+      .delta-base {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .delta-pos {
+        color: var(--text-positive);
+        font-weight: 600;
+      }
+
+      .delta-neg {
+        color: var(--text-negative);
+        font-weight: 600;
+      }
+
+      .row-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+      }
+
+      .row-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        border: 0;
+        border-radius: 0.375rem;
+        background: transparent;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .row-btn-load {
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-accent);
+      }
+
+      .row-btn-load:hover {
+        background-color: var(--hover-load-bg);
+      }
+
+      .row-btn-remove {
+        padding: 0.375rem;
+        color: var(--slate-400);
+      }
+
+      .row-btn-remove:hover {
+        color: var(--hover-remove-text);
+        background-color: var(--hover-remove-bg);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-default);
+        background-color: var(--bg-surface);
+        margin-top: auto;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .footer-inner {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          text-align: left;
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .check-icon-copy {
+        color: var(--text-copy-check);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="app-shell">
+      <!-- Top Bar -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <button
+              id="appMenuToggle"
+              type="button"
+              class="fva-menu-btn"
+              aria-label="Open navigation menu"
+              title="Menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="18" x2="20" y2="18"></line>
+              </svg>
+            </button>
+            <a href="#calculator" class="brand-link">Ford CID Workbench</a>
+          </div>
+
+          <nav class="header-nav" aria-label="Primary">
+            <a href="#catalog">Engine Selection</a>
+            <a href="#calculator">CID Calculator</a>
+            <a href="#comparison" id="nav-comparison-link">Compare Builds (0)</a>
+          </nav>
+
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-toggle"
+            aria-label="Switch to dark mode"
+          >
+            <span id="theme-toggle-icon"></span>
+            <span id="theme-toggle-label">Dark Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Legacy Build Banner -->
+      <div class="legacy-banner" role="region" aria-label="Legacy version notice">
+        <div class="container legacy-banner-inner">
+          <div class="legacy-banner-text">
+            <span class="legacy-badge">Legacy</span>
+            <span>You are viewing <strong>Engine CID Calculator V0</strong> (archived build). Saved data is stored separately from V3.</span>
+          </div>
+          <a href="../engine-cid-calculator-v3/" class="legacy-link-primary">Open V3 &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="container main-content">
+        <div class="workspace-grid">
+          <!-- Left Column: Engine Selection + Base Bore & Stroke -->
+          <div class="col-setup">
+            <aside id="catalog" class="card">
+              <!-- Section 1: Cascading Engine Selection -->
+              <div class="card-section-bordered stack-4">
+                <div class="panel-header-flex">
+                  <div>
+                    <h2 class="panel-title">Engine Selection</h2>
+                    <p class="helper-text">Select Brand, Engine Type, and Engine model.</p>
+                  </div>
+                  <button
+                    type="button"
+                    id="reset-btn-left"
+                    class="btn btn-secondary"
+                    title="Reset calculator to selected engine factory defaults"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                    <span>Reset</span>
+                  </button>
+                </div>
+
+                <!-- Brand > Engine Type Dropdown Pair -->
+                <div class="two-col-grid">
+                  <div>
+                    <label for="engine-brand-select" class="field-label">Brand</label>
+                    <select id="engine-brand-select" class="select-input"></select>
+                  </div>
+
+                  <div>
+                    <label for="engine-type-select" class="field-label">Engine Type</label>
+                    <select id="engine-type-select" class="select-input"></select>
+                  </div>
+                </div>
+
+                <!-- Engine Model Dropdown -->
+                <div>
+                  <div class="field-header">
+                    <label for="engine-model-select" id="engine-model-label" class="field-label-inline">
+                      Engine (Ford &gt; All Types)
+                    </label>
+                    <span id="engine-count" class="count-badge" data-testid="engine-count">
+                      0 engines listed
+                    </span>
+                  </div>
+
+                  <select id="engine-model-select" class="select-input select-input-lg"></select>
+
+                  <p id="engine-config-summary" class="helper-text" style="margin-top: 0.5rem;"></p>
+                </div>
+              </div>
+
+              <!-- Section 2: Base Bore, Stroke & Cylinders -->
+              <div class="card-section stack-4">
+                <div>
+                  <h3 class="subsection-title">Base Bore &amp; Stroke</h3>
+                  <p class="helper-text">Fine-tune or enter custom bore, stroke, and cylinder values.</p>
+                </div>
+
+                <!-- Base Bore Input -->
+                <div>
+                  <div class="field-header">
+                    <label for="base-bore-input" id="base-bore-label" class="field-label-inline">
+                      Base Cylinder Bore (in)
+                    </label>
+                    <span id="factory-bore-hint" class="factory-hint"></span>
+                  </div>
+                  <div class="stepper-row">
+                    <button
+                      type="button"
+                      id="bore-dec-btn"
+                      class="stepper-btn stepper-btn-left"
+                      aria-label="Decrease bore"
+                    >
+                      −
+                    </button>
+                    <div class="input-wrap">
+                      <input
+                        id="base-bore-input"
+                        type="number"
+                        step="0.005"
+                        min="1.000"
+                        max="8.000"
+                        class="num-input"
+                      />
+                      <span id="bore-unit-suffix" class="input-suffix">in</span>
+                    </div>
+                    <button
+                      type="button"
+                      id="bore-inc-btn"
+                      class="stepper-btn stepper-btn-right"
+                      aria-label="Increase bore"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Crankshaft Stroke Input -->
+                <div>
+                  <div class="field-header">
+                    <label for="stroke-input" id="stroke-label" class="field-label-inline">
+                      Crankshaft Stroke (in)
+                    </label>
+                    <span id="factory-stroke-hint" class="factory-hint"></span>
+                  </div>
+                  <div class="stepper-row">
+                    <button
+                      type="button"
+                      id="stroke-dec-btn"
+                      class="stepper-btn stepper-btn-left"
+                      aria-label="Decrease stroke"
+                    >
+                      −
+                    </button>
+                    <div class="input-wrap">
+                      <input
+                        id="stroke-input"
+                        type="number"
+                        step="0.005"
+                        min="1.000"
+                        max="8.000"
+                        class="num-input"
+                      />
+                      <span id="stroke-unit-suffix" class="input-suffix">in</span>
+                    </div>
+                    <button
+                      type="button"
+                      id="stroke-inc-btn"
+                      class="stepper-btn stepper-btn-right"
+                      aria-label="Increase stroke"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Cylinders Selector -->
+                <div>
+                  <div class="field-header">
+                    <label for="cylinders-select" class="field-label-inline">Cylinders</label>
+                    <span id="factory-cyl-hint" class="factory-hint"></span>
+                  </div>
+                  <select id="cylinders-select" class="select-input select-input-mono">
+                    <option value="4">4 Cylinders</option>
+                    <option value="6">6 Cylinders</option>
+                    <option value="8">8 Cylinders (V8)</option>
+                    <option value="10">10 Cylinders (V10)</option>
+                    <option value="12">12 Cylinders (V12)</option>
+                  </select>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Right Column: Calculator Workspace -->
+          <div class="col-calc">
+            <section id="calculator">
+              <div class="card">
+                <!-- Selected Engine Header & Unit Switch -->
+                <div class="card-section-bordered calc-header-flex">
+                  <div class="calc-header-left">
+                    <h1 id="calc-engine-title" class="engine-hero-title"></h1>
+                    <div id="calc-engine-meta" class="meta-row"></div>
+                  </div>
+
+                  <div class="calc-header-controls">
+                    <div class="unit-switch" role="group" aria-label="Measurement units">
+                      <button
+                        type="button"
+                        id="unit-imperial-btn"
+                        class="unit-btn is-active"
+                        aria-pressed="true"
+                      >
+                        Imperial (in / CID)
+                      </button>
+                      <button
+                        type="button"
+                        id="unit-metric-btn"
+                        class="unit-btn"
+                        aria-pressed="false"
+                      >
+                        Metric (mm / cc)
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      id="reset-btn-right"
+                      class="btn btn-secondary btn-secondary-md"
+                      title="Reset calculator to selected engine factory defaults"
+                    >
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      <span>Reset</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Hero Displacement Instrument Stage -->
+                <div class="instrument-stage">
+                  <div class="instrument-grid">
+                    <div class="instrument-metrics">
+                      <div>
+                        <div class="instrument-label">Total Engine Displacement</div>
+                        <div class="displacement-row">
+                          <span
+                            id="primary-displacement"
+                            class="displacement-primary font-mono"
+                            data-testid="primary-displacement"
+                          ></span>
+                          <span id="secondary-displacement" class="displacement-secondary font-mono"></span>
+                        </div>
+                      </div>
+
+                      <!-- Calibrated Specification Grid -->
+                      <div class="spec-grid">
+                        <div>
+                          <div class="spec-label">Effective Bore</div>
+                          <div id="spec-eff-bore" class="spec-value font-mono"></div>
+                          <div id="spec-eff-bore-sub" class="spec-sub font-mono"></div>
+                        </div>
+
+                        <div>
+                          <div class="spec-label">Crank Stroke</div>
+                          <div id="spec-stroke" class="spec-value font-mono"></div>
+                          <div id="spec-stroke-sub" class="spec-sub font-mono"></div>
+                        </div>
+
+                        <div>
+                          <div class="spec-label">Single Cylinder</div>
+                          <div id="spec-single" class="spec-value font-mono"></div>
+                          <div id="spec-single-sub" class="spec-sub font-mono"></div>
+                        </div>
+
+                        <div>
+                          <div class="spec-label">vs Factory Stock</div>
+                          <div id="spec-delta" class="spec-value font-mono"></div>
+                          <div id="spec-delta-sub" class="spec-sub font-mono"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="instrument-diagram">
+                      <div class="diagram-box">
+                        <div class="diagram-head">
+                          <span class="diagram-head-title">Cylinder Geometry</span>
+                          <span id="diagram-ratio-label" class="diagram-head-ratio font-mono"></span>
+                        </div>
+                        <div id="diagram-svg-wrap" style="width: 100%; display: flex; justify-content: center;"></div>
+                        <div class="diagram-foot font-mono">
+                          <span>TDC → BDC Stroke</span>
+                          <span id="diagram-stroke-footer" class="diagram-foot-val"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Separated Crank Swap & Bore Swap Dropdowns -->
+                <div class="card-section-bordered swap-grid">
+                  <div class="swap-group">
+                    <div class="swap-header">
+                      <label for="crank-swap-select" class="subsection-title">Crankshaft Swap</label>
+                      <span id="crank-swap-count" class="swap-count"></span>
+                    </div>
+                    <select id="crank-swap-select" class="select-input select-input-lg"></select>
+                    <p id="crank-swap-note" class="swap-note"></p>
+                  </div>
+
+                  <div class="swap-group">
+                    <div class="swap-header">
+                      <label for="bore-swap-select" class="subsection-title">Bore Swap</label>
+                      <span id="bore-swap-count" class="swap-count"></span>
+                    </div>
+                    <select id="bore-swap-select" class="select-input select-input-lg"></select>
+                    <p id="bore-swap-note" class="swap-note"></p>
+                  </div>
+                </div>
+
+                <!-- Overbore Presets + Custom Overbore -->
+                <div class="card-section stack-5">
+                  <div class="overbore-header">
+                    <div>
+                      <h3 class="subsection-title">Cylinder Overbore</h3>
+                      <p class="helper-text">
+                        Select a standard machine-shop overbore or enter a custom oversize value.
+                      </p>
+                    </div>
+                    <div id="overbore-formula" class="overbore-formula font-mono"></div>
+                  </div>
+
+                  <div id="overbore-preset-grid" class="preset-grid"></div>
+
+                  <div class="overbore-footer">
+                    <div class="custom-overbore-group">
+                      <label
+                        for="custom-overbore-input"
+                        id="custom-overbore-label"
+                        class="custom-overbore-label"
+                      >
+                        Custom Overbore (in):
+                      </label>
+                      <div class="custom-overbore-controls">
+                        <div class="input-wrap">
+                          <span class="input-prefix">+</span>
+                          <input
+                            id="custom-overbore-input"
+                            type="number"
+                            step="0.005"
+                            min="0"
+                            max="0.500"
+                            class="num-input num-input-overbore"
+                          />
+                          <span id="overbore-unit-suffix" class="input-suffix">in</span>
+                        </div>
+                        <button
+                          type="button"
+                          id="clear-overbore-btn"
+                          class="clear-inline-btn hidden"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    </div>
+
+                    <button type="button" id="add-comparison-btn" class="btn btn-primary">
+                      <span id="add-btn-icon"></span>
+                      <span id="add-btn-label">Add Combination to Comparison</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Bottom Comparison Workbench -->
+        <section id="comparison" class="card">
+          <div class="comparison-toolbar">
+            <div>
+              <div class="comparison-title-row">
+                <h2 class="panel-title">Build Comparison</h2>
+                <span id="comparison-count" class="comparison-count font-mono">
+                  0 combinations saved
+                </span>
+              </div>
+              <p class="helper-text">
+                Compare stock engines, factory crank swaps, stroker kits, bore swaps, and overbore builds side by side.
+              </p>
+            </div>
+
+            <div class="comparison-actions">
+              <button
+                type="button"
+                id="copy-comparison-btn"
+                class="btn btn-copy"
+                disabled
+              >
+                <span id="copy-btn-icon"></span>
+                <span id="copy-btn-label">Save to Clipboard</span>
+              </button>
+
+              <button
+                type="button"
+                id="clear-comparison-btn"
+                class="btn btn-danger-outline"
+                disabled
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  <line x1="10" x2="10" y1="11" y2="17" />
+                  <line x1="14" x2="14" y1="11" y2="17" />
+                </svg>
+                <span>Clear Comparison</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="comparison-body"></div>
+        </section>
+      </main>
+
+      <!-- Quiet Footer -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <span>
+            Ford Engine CID &amp; Stroker Calculator · Modular, Triton, Coyote, Windsor &amp; Cleveland
+          </span>
+          <span class="font-mono">1 in = 25.4 mm · 1 CID = 16.387 cc</span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // =====================================================================
+        // CONSTANTS & STORAGE KEYS
+        // =====================================================================
+        var INCH_TO_MM = 25.4;
+        var CID_TO_CC = 16.387064;
+        var OVERBORE_PRESETS_IN = [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08];
+
+        var STORAGE_KEY_COMPARISON = 'lecid_v0_comparison_builds';
+        var STORAGE_KEY_UNIT = 'lecid_v0_unit';
+        var STORAGE_KEY_THEME = 'lecid_v0_theme';
+
+        var ENGINE_BRANDS = ['Ford'];
+        var ENGINE_FAMILIES = ['All', 'Modular', 'Triton', 'Coyote', 'Windsor', 'Cleveland'];
+        var SPECIFIC_FAMILIES = ['Modular', 'Triton', 'Coyote', 'Windsor', 'Cleveland'];
+
+        var CRANK_CATEGORY_ORDER = ['factory-crank-swap', 'stroker-crank'];
+        var CRANK_CATEGORY_LABELS = {
+          'factory-crank-swap': 'Factory Crank Swaps',
+          'stroker-crank': 'Aftermarket Stroker Cranks',
+        };
+
+        var BORE_CATEGORY_ORDER = ['oem-bore-swap', 'aftermarket-bore'];
+        var BORE_CATEGORY_LABELS = {
+          'oem-bore-swap': 'OEM Block Bore Swaps',
+          'aftermarket-bore': 'Aftermarket / Sleeved Bore Swaps',
+        };
+
+        // =====================================================================
+        // ENGINE DATASET
+        // =====================================================================
+        var FORD_ENGINES = [
+          // FORD MODULAR FAMILY
+          {
+            id: 'mod-46-2v',
+            brand: 'Ford',
+            name: '4.6L Modular V8 (2V / Romeo & Windsor)',
+            family: 'Modular',
+            years: '1991–2011',
+            configuration: '90° V8 SOHC (2-Valve)',
+            cylinders: 8,
+            boreIn: 3.552,
+            strokeIn: 3.543,
+            notes: '90.2 mm bore × 90.0 mm stroke. Cast-iron or aluminum block; 6-bolt (Romeo) or 8-bolt (Windsor) crank flange.',
+            crankSwaps: [
+              {
+                id: 'mod-46-2v-coyote-crank',
+                label: '5.0L Coyote Factory Crank Swap (3.650" / 92.7 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.650,
+                note: 'Uses 5.0L Coyote cross-plane crank stroke (92.7 mm) with custom Modular rod/piston stack.',
+              },
+              {
+                id: 'mod-46-2v-3750',
+                label: '3.750" Forged Stroker Crank (298 / 302 Mod)',
+                category: 'stroker-crank',
+                strokeIn: 3.750,
+                note: 'Classic Modular stroker crank yielding 298–302 CID with +.020" overbore.',
+              },
+              {
+                id: 'mod-46-2v-3800',
+                label: '3.800" Forged Stroker Crank',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Maximum common 4.6L deck stroker travel yielding ~305 CID at +.020" overbore.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'mod-46-2v-coyote-bore',
+                label: '3.630" Coyote Sleeved Bore (92.2 mm)',
+                category: 'oem-bore-swap',
+                boreIn: 3.630,
+                note: 'Resleeves 4.6L block to Gen 1/2 Coyote bore diameter.',
+              },
+              {
+                id: 'mod-46-2v-bigbore',
+                label: '3.700" Sleeved Big-Bore Block (305 / 324 Mod)',
+                category: 'aftermarket-bore',
+                boreIn: 3.700,
+                note: 'Darton wet-sleeved Teksid/WAP block opened to 3.700" (94.0 mm).',
+              },
+            ],
+          },
+          {
+            id: 'mod-46-3v',
+            brand: 'Ford',
+            name: '4.6L Modular V8 (3V S197)',
+            family: 'Modular',
+            years: '2005–2010',
+            configuration: '90° V8 SOHC (3-Valve VCT)',
+            cylinders: 8,
+            boreIn: 3.552,
+            strokeIn: 3.543,
+            notes: 'Aluminum block with variable camshaft timing; shares 90.2 mm × 90.0 mm Modular geometry.',
+            crankSwaps: [
+              {
+                id: 'mod-46-3v-coyote-crank',
+                label: '5.0L Coyote Factory Crank Swap (3.650" / 92.7 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.650,
+                note: 'Coyote stroke crank adapted to 4.6L 3V short block (~289–293 CID).',
+              },
+              {
+                id: 'mod-46-3v-3750',
+                label: '3.750" Forged Stroker Crank (298 / 302 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.750,
+                note: 'Most popular 3V Mustang stroker crank; brings displacement near 5.0L.',
+              },
+              {
+                id: 'mod-46-3v-3800',
+                label: '3.800" Forged Stroker Crank (305 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Long-stroke 4.6L 3V crank for high-torque naturally aspirated or boosted builds.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'mod-46-3v-bigbore',
+                label: '3.700" Sleeved Big-Bore Block (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.700,
+                note: 'Resleeved aluminum 3V block opened to 3.700" for 305–323 CID builds.',
+              },
+            ],
+          },
+          {
+            id: 'mod-46-4v',
+            brand: 'Ford',
+            name: '4.6L Modular V8 (4V Cobra / Mach 1)',
+            family: 'Modular',
+            years: '1993–2004',
+            configuration: '90° V8 DOHC (4-Valve)',
+            cylinders: 8,
+            boreIn: 3.552,
+            strokeIn: 3.543,
+            notes: 'Teksid / WAP aluminum or 03-04 Terminator cast-iron block; 8-bolt forged Cobra crank.',
+            crankSwaps: [
+              {
+                id: 'mod-46-4v-coyote-crank',
+                label: '5.0L Coyote Factory Crank Swap (3.650" / 92.7 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.650,
+                note: 'Coyote 92.7 mm stroke crank swap; requires custom piston pin height.',
+              },
+              {
+                id: 'mod-46-4v-predator-crank',
+                label: '5.2L Predator Factory Crank Swap (3.661" / 93.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.661,
+                note: 'GT500 Predator 93.0 mm forged crank stroke.',
+              },
+              {
+                id: 'mod-46-4v-3750',
+                label: '3.750" Forged Stroker Crank (298 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.750,
+                note: 'Common Terminator/Teksid 298–302 CID forged stroker rotating assembly.',
+              },
+              {
+                id: 'mod-46-4v-3800',
+                label: '3.800" Billet Stroker Crank (305 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: '305 CID stroker crank for 4V DOHC cylinder heads.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'mod-46-4v-3700-bore',
+                label: '3.700" Big-Bore Teksid Sleeves (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.700,
+                note: 'Unshrouds 4V intake/exhaust valves (305 CID stock stroke, 323 CID w/ 3.750" crank).',
+              },
+            ],
+          },
+          {
+            id: 'mod-54-4v',
+            brand: 'Ford',
+            name: '5.4L Modular V8 (4V Cobra R / Ford GT / GT500)',
+            family: 'Modular',
+            years: '2000–2012',
+            configuration: '90° V8 DOHC (Tall-Deck 10.079")',
+            cylinders: 8,
+            boreIn: 3.552,
+            strokeIn: 4.165,
+            notes: 'Tall-deck Modular block (105.8 mm stroke). Shared crank family across Cobra R, Ford GT, and 07–12 GT500.',
+            crankSwaps: [
+              {
+                id: 'mod-54-4v-46crank',
+                label: '4.6L Cobra Factory Crank Swap (3.543" / 90.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.543,
+                note: 'Destrokes tall-deck 5.4L block using a 4.6L 8-bolt forged crank and long rods for high RPM.',
+              },
+              {
+                id: 'mod-54-4v-4375',
+                label: '4.375" Billet Stroker Crank',
+                category: 'stroker-crank',
+                strokeIn: 4.375,
+                note: 'Long-stroke tall-deck billet crankshaft for max-displacement Modular builds.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'mod-54-4v-trinity-bore',
+                label: '5.8L Trinity PTWA Bore Spec (3.681" / 93.5 mm)',
+                category: 'oem-bore-swap',
+                boreIn: 3.681,
+                note: 'Matches 2013–14 GT500 5.8L bore (354.6 CID) via resleeving or Trinity block.',
+              },
+              {
+                id: 'mod-54-4v-bigbore',
+                label: '3.701" Darton Sleeved Big Bore (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.701,
+                note: '94.0 mm sleeved 5.4L aluminum block (358.5 CID with stock crank).',
+              },
+            ],
+          },
+          {
+            id: 'mod-58-trinity',
+            brand: 'Ford',
+            name: '5.8L Trinity V8 (Shelby GT500)',
+            family: 'Modular',
+            years: '2013–2014',
+            configuration: '90° V8 DOHC Supercharged (PTWA)',
+            cylinders: 8,
+            boreIn: 3.681,
+            strokeIn: 4.165,
+            notes: '93.5 mm PTWA plasma-transferred wire arc bore × 105.8 mm forged crank.',
+            crankSwaps: [
+              {
+                id: 'mod-58-coyote-crank',
+                label: '5.0L Coyote Factory Crank Destroker (3.650" / 92.7 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.650,
+                note: 'Destrokes Trinity block with 92.7 mm stroke for ultra-high-RPM supercharged builds (~311 CID).',
+              },
+              {
+                id: 'mod-58-46-crank',
+                label: '4.6L Cobra Factory Crank Destroker (3.543" / 90.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.543,
+                note: 'Short-stroke Modular crank in 5.8L bore (~302 CID).',
+              },
+              {
+                id: 'mod-58-4375',
+                label: '4.375" Stroker Crank (373 CID)',
+                category: 'stroker-crank',
+                strokeIn: 4.375,
+                note: 'Tall-deck billet stroker crank raising displacement to ~373 CID.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'mod-58-sleeved-3701',
+                label: '3.701" (94.0 mm) Sleeved Bore Conversion',
+                category: 'aftermarket-bore',
+                boreIn: 3.701,
+                note: 'Common iron-sleeve repair/upgrade for PTWA 5.8L blocks (~358.5 CID).',
+              },
+              {
+                id: 'mod-58-sleeved-3740',
+                label: '3.740" (95.0 mm) Darton Big-Bore Sleeves',
+                category: 'aftermarket-bore',
+                boreIn: 3.740,
+                note: 'Maximum 95.0 mm big-bore sleeve conversion (~366 CID stock stroke).',
+              },
+            ],
+          },
+          {
+            id: 'mod-52-voodoo',
+            brand: 'Ford',
+            name: '5.2L Voodoo / Predator V8 (GT350 / GT500)',
+            family: 'Modular',
+            years: '2016–2022',
+            configuration: '90° V8 DOHC (Flat-Plane / Cross-Plane)',
+            cylinders: 8,
+            boreIn: 3.701,
+            strokeIn: 3.661,
+            notes: '94.0 mm PTWA bore × 93.0 mm stroke. Voodoo uses flat-plane crank; Predator uses cross-plane forged crank.',
+            crankSwaps: [
+              {
+                id: 'mod-52-coyote-crank',
+                label: '5.0L Coyote Factory Crank Swap (3.650" / 92.7 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.650,
+                note: 'Cross-plane Coyote crank conversion in 5.2L block (314.1 CID / 5.15L).',
+              },
+              {
+                id: 'mod-52-46-crank',
+                label: '4.6L Modular Factory Crank Destroke (3.543" / 90.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.543,
+                note: 'Short-stroke Modular crank setup (~305 CID) for extreme RPM capability.',
+              },
+              {
+                id: 'mod-52-3800',
+                label: '3.800" Forged Stroker Crank (327 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Cross-plane stroker crank yielding ~327 CID in a 94.0 mm bore block.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'mod-52-3740-bore',
+                label: '3.740" (95.0 mm) Darton Sleeved Big Bore',
+                category: 'aftermarket-bore',
+                boreIn: 3.740,
+                note: 'Darton dry/wet big-bore sleeve kit for 5.2L aluminum blocks.',
+              },
+            ],
+          },
+
+          // FORD TRITON FAMILY
+          {
+            id: 'triton-46',
+            brand: 'Ford',
+            name: '4.6L Triton V8 (2V / 3V Truck)',
+            family: 'Triton',
+            years: '1997–2014',
+            configuration: '90° V8 SOHC Cast-Iron Block',
+            cylinders: 8,
+            boreIn: 3.552,
+            strokeIn: 3.543,
+            notes: 'F-150 / E-Series iron-block Modular truck engine; 90.2 mm bore × 90.0 mm stroke.',
+            crankSwaps: [
+              {
+                id: 'triton-46-coyote-crank',
+                label: '5.0L Coyote Factory Crank Swap (3.650" / 92.7 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.650,
+                note: 'Adapts Coyote 92.7 mm stroke crank into iron 4.6L Triton block (~289 CID).',
+              },
+              {
+                id: 'triton-46-3750',
+                label: '3.750" Forged Stroker Crank (298 / 302 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.750,
+                note: 'Turns 4.6L Triton into a torquey 298–302 CID truck motor.',
+              },
+              {
+                id: 'triton-46-3800',
+                label: '3.800" Stroker Crank (305 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Max stroke for standard-deck 4.6L Triton iron blocks.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'triton-46-bigbore',
+                label: '3.700" Sleeved Big-Bore Block (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.700,
+                note: 'Sleeved big-bore conversion yielding 305 CID at stock stroke.',
+              },
+            ],
+          },
+          {
+            id: 'triton-54',
+            brand: 'Ford',
+            name: '5.4L Triton V8 (2V / 3V Truck)',
+            family: 'Triton',
+            years: '1997–2016',
+            configuration: '90° V8 SOHC Tall-Deck Iron Block',
+            cylinders: 8,
+            boreIn: 3.552,
+            strokeIn: 4.165,
+            notes: 'F-150 / Expedition / Super Duty / Lightning tall-deck cast-iron block (90.2 mm × 105.8 mm).',
+            crankSwaps: [
+              {
+                id: 'triton-54-46-crank',
+                label: '4.6L Triton / Modular Factory Crank Swap (3.543")',
+                category: 'factory-crank-swap',
+                strokeIn: 3.543,
+                note: 'Destrokes 5.4L tall-deck block to 281 CID with long rods for improved rod/stroke ratio.',
+              },
+              {
+                id: 'triton-54-4375',
+                label: '4.375" Stroker Crank (347 CID)',
+                category: 'stroker-crank',
+                strokeIn: 4.375,
+                note: 'Long-stroke 5.4L Lightning / Harley truck stroker assembly (~351 CID w/ +.020" overbore).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'triton-54-trinity-bore',
+                label: '5.8L Trinity Bore Spec (3.681" / 93.5 mm)',
+                category: 'oem-bore-swap',
+                boreIn: 3.681,
+                note: 'Matches 5.8L GT500 bore diameter (~354.6 CID).',
+              },
+              {
+                id: 'triton-54-bigbore',
+                label: '3.700" Sleeved Big-Bore Iron Block (358 CID)',
+                category: 'aftermarket-bore',
+                boreIn: 3.700,
+                note: 'Resleeved 5.4L block opening cylinder bore to 3.700".',
+              },
+            ],
+          },
+          {
+            id: 'triton-68-v10',
+            brand: 'Ford',
+            name: '6.8L Triton V10 (2V / 3V Super Duty)',
+            family: 'Triton',
+            years: '1997–2021',
+            configuration: '90° V10 SOHC (Split-Pin Crank)',
+            cylinders: 10,
+            boreIn: 3.552,
+            strokeIn: 4.165,
+            notes: '10-cylinder extension of the 5.4L Triton architecture; shares 90.2 mm bore and 105.8 mm stroke.',
+            crankSwaps: [
+              {
+                id: 'triton-68-46-stroke',
+                label: '3.543" Destroker Crank Spec (4.6L Stroke Equivalent)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.543,
+                note: 'Short-stroke V10 geometry (~351 CID / 5.75L) for high-RPM custom builds.',
+              },
+              {
+                id: 'triton-68-4375',
+                label: '4.375" Custom Billet Stroker Crank (434 CID)',
+                category: 'stroker-crank',
+                strokeIn: 4.375,
+                note: 'Custom billet 10-cylinder stroker crank (~7.1L / 434–438 CID).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'triton-68-bigbore',
+                label: '3.700" Sleeved Big Bore (448 CID)',
+                category: 'aftermarket-bore',
+                boreIn: 3.700,
+                note: 'Resleeved 10-cylinder block increasing displacement to ~7.34L (448 CID).',
+              },
+            ],
+          },
+
+          // FORD COYOTE FAMILY
+          {
+            id: 'coyote-gen1-2',
+            brand: 'Ford',
+            name: '5.0L Coyote Gen 1 & Gen 2',
+            family: 'Coyote',
+            years: '2011–2017',
+            configuration: '90° V8 DOHC Ti-VCT (Iron Sleeves)',
+            cylinders: 8,
+            boreIn: 3.630,
+            strokeIn: 3.650,
+            notes: '92.2 mm cast-in-place iron sleeve bore × 92.7 mm stroke. 302.2 CID (4,952 cc).',
+            crankSwaps: [
+              {
+                id: 'coyote-g1-voodoo',
+                label: '5.2L Predator / Voodoo Factory Crank (3.661" / 93.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.661,
+                note: 'Drop-in 5.2L cross-plane Predator crank swap adding 0.3 mm stroke.',
+              },
+              {
+                id: 'coyote-g1-46crank',
+                label: '4.6L Modular Factory Crank Swap (3.543" / 90.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.543,
+                note: 'Destrokes Coyote to 293.3 CID for high-RPM class racing.',
+              },
+              {
+                id: 'coyote-g1-3800',
+                label: '3.800" Forged Stroker Crank',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Raises displacement to 314.6 CID on stock bore or 327.0 CID with 3.701" sleeves.',
+              },
+              {
+                id: 'coyote-g1-3900',
+                label: '3.900" Max Billet Stroker Crank',
+                category: 'stroker-crank',
+                strokeIn: 3.900,
+                note: 'Max-stroke Coyote crank (335.6 CID w/ 3.701" sleeves, 342.8 CID w/ 3.740" sleeves).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'coyote-g1-gen3bore',
+                label: '3.661" Gen 3 / Gen 4 Coyote Bore (93.0 mm)',
+                category: 'oem-bore-swap',
+                boreIn: 3.661,
+                note: '93.0 mm bore upgrade matching Gen 3/Gen 4 Coyote displacement (307.4 CID).',
+              },
+              {
+                id: 'coyote-g1-52bore',
+                label: '3.701" 5.2L / Darton Sleeved Bore (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.701,
+                note: 'Darton 94.0 mm sleeve kit (314.1 CID stock stroke).',
+              },
+              {
+                id: 'coyote-g1-3740bore',
+                label: '3.740" Darton Big-Bore Sleeves (95.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.740,
+                note: 'Maximum 95.0 mm big-bore sleeve conversion for Coyote blocks.',
+              },
+            ],
+          },
+          {
+            id: 'coyote-roadrunner',
+            brand: 'Ford',
+            name: '5.0L Roadrunner (Boss 302)',
+            family: 'Coyote',
+            years: '2012–2013',
+            configuration: '90° V8 DOHC Ti-VCT (Forged Internals)',
+            cylinders: 8,
+            boreIn: 3.630,
+            strokeIn: 3.650,
+            notes: 'High-RPM Boss 302 variant of Gen 1 Coyote with CNC-ported heads, forged pistons, and 7,500 RPM valvetrain.',
+            crankSwaps: [
+              {
+                id: 'roadrunner-predator',
+                label: '5.2L Predator Factory Crank Swap (3.661" / 93.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.661,
+                note: 'Upgrades to forged 5.2L GT500 crank (93.0 mm stroke).',
+              },
+              {
+                id: 'roadrunner-3800',
+                label: '3.800" Forged Stroker Crank (315 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Stroker crank yielding 314.6 CID with standard 3.630" Boss 302 bore.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'roadrunner-sleeved-52',
+                label: '3.701" 5.2L Sleeved Bore (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.701,
+                note: 'Sleeved 94.0 mm bore yielding 314.1 CID with factory 3.650" stroke.',
+              },
+            ],
+          },
+          {
+            id: 'coyote-gen3-4',
+            brand: 'Ford',
+            name: '5.0L Coyote Gen 3 & Gen 4 (PTWA)',
+            family: 'Coyote',
+            years: '2018–Present',
+            configuration: '90° V8 DOHC Dual-Fuel (PTWA)',
+            cylinders: 8,
+            boreIn: 3.661,
+            strokeIn: 3.650,
+            notes: '93.0 mm plasma-transferred wire arc (PTWA) cylinder liner × 92.7 mm stroke. True 307.4 CID (5,038 cc).',
+            crankSwaps: [
+              {
+                id: 'coyote-g3-predator',
+                label: '5.2L Predator / Voodoo Factory Crank (3.661" / 93.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.661,
+                note: 'Predator 93.0 mm stroke forged crank swap (308.3 CID).',
+              },
+              {
+                id: 'coyote-g3-3800',
+                label: '3.800" Forged Stroker Crank (320 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Gen 3/4 3.800" crank raising displacement to 320 CID (5.24L).',
+              },
+              {
+                id: 'coyote-g3-3900',
+                label: '3.900" Billet Stroker Crank (328–336 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.900,
+                note: 'Max-stroke Coyote crank (335.6 CID when paired with 3.701" sleeves).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'coyote-g3-52bore',
+                label: '3.701" 5.2L Darton Sleeved Bore (94.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.701,
+                note: 'Common iron-sleeve conversion for high-boost Gen 3/4 builds (314.1 CID).',
+              },
+              {
+                id: 'coyote-g3-3740bore',
+                label: '3.740" Big-Bore Sleeved Block (95.0 mm)',
+                category: 'aftermarket-bore',
+                boreIn: 3.740,
+                note: 'Maximum 95.0 mm big-bore sleeve conversion.',
+              },
+            ],
+          },
+          {
+            id: 'coyote-aluminator-52',
+            brand: 'Ford',
+            name: '5.2L Aluminator XS / Sleeved Coyote',
+            family: 'Coyote',
+            years: '2017–Present',
+            configuration: '90° V8 DOHC Cross-Plane (94 mm Bore)',
+            cylinders: 8,
+            boreIn: 3.701,
+            strokeIn: 3.650,
+            notes: '94.0 mm bore × 92.7 mm Coyote stroke (314.1 CID / 5.15L) with cross-plane crankshaft.',
+            crankSwaps: [
+              {
+                id: 'alum-52-predator',
+                label: '5.2L Predator Factory Crank (3.661" / 93.0 mm)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.661,
+                note: 'Matches 5.2L Predator/Voodoo 93.0 mm stroke (315.1 CID / 5,163 cc).',
+              },
+              {
+                id: 'alum-52-3800',
+                label: '3.800" Forged Stroker Crank (327 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.800,
+                note: 'Produces 327.0 CID (5.36L) in the 3.701" sleeved Coyote block.',
+              },
+              {
+                id: 'alum-52-3900',
+                label: '3.900" Max Billet Stroker Crank (336 CID)',
+                category: 'stroker-crank',
+                strokeIn: 3.900,
+                note: 'Produces 335.6 CID (342.8 CID with 3.740" sleeves).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'alum-52-3740',
+                label: '3.740" (95.0 mm) Big-Bore Sleeves',
+                category: 'aftermarket-bore',
+                boreIn: 3.740,
+                note: 'Maximum street/strip 95.0 mm Coyote cylinder sleeves.',
+              },
+            ],
+          },
+
+          // FORD WINDSOR FAMILY
+          {
+            id: 'win-221',
+            brand: 'Ford',
+            name: '221 Windsor V8',
+            family: 'Windsor',
+            years: '1962–1963',
+            configuration: '90° V8 OHV (8.206" Deck)',
+            cylinders: 8,
+            boreIn: 3.500,
+            strokeIn: 2.870,
+            notes: 'Original Fairlane thin-wall small-block Ford. Shares 2.870" stroke crank with the 260 and 289.',
+            crankSwaps: [
+              {
+                id: 'win-221-302crank',
+                label: '302W Factory Crank Swap (3.000" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.000,
+                note: 'Direct main journal fit (2.249"); increases 221 to ~231 CID.',
+              },
+              {
+                id: 'win-221-351crank',
+                label: '351W Factory Crank Swap (3.500" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: 'Requires turning 351W 3.000" mains down to 2.249" and custom pistons (~269 CID).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-221-260bore',
+                label: '3.800" 260 Windsor Block Bore',
+                category: 'oem-bore-swap',
+                boreIn: 3.800,
+                note: 'Steps up to 260W factory bore diameter.',
+              },
+            ],
+          },
+          {
+            id: 'win-255',
+            brand: 'Ford',
+            name: '255 Windsor V8',
+            family: 'Windsor',
+            years: '1980–1982',
+            configuration: '90° V8 OHV (8.206" Deck)',
+            cylinders: 8,
+            boreIn: 3.680,
+            strokeIn: 3.000,
+            notes: 'Small-bore economy 302 derivative sharing the 3.000" stroke crankshaft.',
+            crankSwaps: [
+              {
+                id: 'win-255-289crank',
+                label: '289W Factory Crank Swap (2.870" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 2.870,
+                note: 'Drops straight into 255 block (~244 CID).',
+              },
+              {
+                id: 'win-255-351crank',
+                label: '351W Factory Crank Swap (3.500" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: '351W crank with mains ground to 2.249" (~298 CID).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-255-302bore',
+                label: '4.000" 302 Windsor Block Bore',
+                category: 'oem-bore-swap',
+                boreIn: 4.000,
+                note: 'Standard 302W/289W 4.000" bore block.',
+              },
+            ],
+          },
+          {
+            id: 'win-260',
+            brand: 'Ford',
+            name: '260 Windsor V8',
+            family: 'Windsor',
+            years: '1962–1964',
+            configuration: '90° V8 OHV (8.206" Deck)',
+            cylinders: 8,
+            boreIn: 3.800,
+            strokeIn: 2.870,
+            notes: 'Early Mustang/Falcon/Sunbeam Tiger V8; 3.800" bore × 2.870" stroke.',
+            crankSwaps: [
+              {
+                id: 'win-260-302crank',
+                label: '302W Factory Crank Swap (3.000" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.000,
+                note: 'Drops 302W crank into 260 block for ~272 CID.',
+              },
+              {
+                id: 'win-260-3250',
+                label: '3.250" Stroker Crank',
+                category: 'stroker-crank',
+                strokeIn: 3.250,
+                note: 'Yields ~295 CID with 3.800" bore.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-260-4000',
+                label: '4.000" 289/302 Windsor Block Bore',
+                category: 'oem-bore-swap',
+                boreIn: 4.000,
+                note: 'Standard 289/302 4.000" bore block.',
+              },
+            ],
+          },
+          {
+            id: 'win-289',
+            brand: 'Ford',
+            name: '289 Windsor V8 (Standard / HiPo K-Code)',
+            family: 'Windsor',
+            years: '1963–1968',
+            configuration: '90° V8 OHV (8.206" Deck)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 2.870,
+            notes: '4.000" bore × 2.870" stroke. Identical bore to 302W/351W; shorter 2.870" stroke loves high RPM.',
+            crankSwaps: [
+              {
+                id: 'win-289-302crank',
+                label: '302W Factory Crank Swap (3.000" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.000,
+                note: 'Direct drop-in crank swap turning a 289 block into a 302 CID engine.',
+              },
+              {
+                id: 'win-289-351crank',
+                label: '351W Factory Crank Swap (3.500" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: '351W crank machined to 2.249" mains with custom piston compression height (352 CID).',
+              },
+              {
+                id: 'win-289-3250',
+                label: '3.250" Stroker Crank (331 at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.250,
+                note: 'Classic 331 stroker rotating assembly when paired with +.030" overbore.',
+              },
+              {
+                id: 'win-289-3400',
+                label: '3.400" Stroker Crank (347 at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.400,
+                note: 'Popular 347 stroker kit; requires minor bottom-of-cylinder clearancing.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-289-4125-bore',
+                label: '4.125" Dart SHP / Boss Big-Bore Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Aftermarket Siamese-bore 8.2" deck block opened to 4.125".',
+              },
+            ],
+          },
+          {
+            id: 'win-302',
+            brand: 'Ford',
+            name: '302 Windsor / 5.0L HO V8',
+            family: 'Windsor',
+            years: '1968–2001',
+            configuration: '90° V8 OHV (8.206" Deck)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 3.000,
+            notes: 'Iconic 4.000" × 3.000" small-block Ford. Huge aftermarket and factory crank swap interchangeability.',
+            crankSwaps: [
+              {
+                id: 'win-302-289crank',
+                label: '289W Factory Crank Swap (2.870" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 2.870,
+                note: 'Direct drop-in swap using 289 rods/pistons for a rev-happy 289 CID.',
+              },
+              {
+                id: 'win-302-351crank',
+                label: '351W Factory Crank Swap (3.500" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: '351W crank with 3.000" mains turned down to 2.249" for 302 block (352–357 CID).',
+              },
+              {
+                id: 'win-302-3250',
+                label: '3.250" Stroker Crank (331 at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.250,
+                note: 'Favorable rod ratio and clean oil-ring pin placement (331.7 CID at +.030").',
+              },
+              {
+                id: 'win-302-3400',
+                label: '3.400" Stroker Crank (347 at +.030" / 363 w/ 4.125" Bore)',
+                category: 'stroker-crank',
+                strokeIn: 3.400,
+                note: 'The benchmark 8.2" deck street/strip stroker (347.0 CID at +.030", 363.5 CID at 4.125" bore).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-302-4125-bore',
+                label: '4.125" Dart SHP / Boss Big-Bore Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Aftermarket Siamese-bore 8.2" deck block (321 CID stock stroke, 363 CID w/ 3.400" crank).',
+              },
+              {
+                id: 'win-302-4155-bore',
+                label: '4.155" Dart Iron Eagle / Max Big Bore',
+                category: 'aftermarket-bore',
+                boreIn: 4.155,
+                note: 'Max-bored aftermarket 8.2" deck block (369 CID w/ 3.400" crank).',
+              },
+            ],
+          },
+          {
+            id: 'win-boss-302',
+            brand: 'Ford',
+            name: 'Boss 302 (1969–1970 Trans-Am)',
+            family: 'Windsor',
+            years: '1969–1970',
+            configuration: '90° V8 OHV (4-Bolt Main / Clevor Heads)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 3.000,
+            notes: '4-bolt main 302 block paired with Cleveland canted-valve cylinder heads and forged crank.',
+            crankSwaps: [
+              {
+                id: 'win-boss-289crank',
+                label: '289 HiPo Factory Crank Swap (2.870" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 2.870,
+                note: 'Destrokes Boss block to 289 CID for vintage Trans-Am RPM rules.',
+              },
+              {
+                id: 'win-boss-351crank',
+                label: '351W / 351C Factory Crank Swap (3.500" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: 'Turned-main 3.500" factory crank yielding 352+ CID.',
+              },
+              {
+                id: 'win-boss-3250',
+                label: '3.250" Stroker Crank (331 Boss at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.250,
+                note: '331 CID stroker feeding high-flow Boss/Cleveland heads.',
+              },
+              {
+                id: 'win-boss-3400',
+                label: '3.400" Stroker Crank (347 / 363 Boss)',
+                category: 'stroker-crank',
+                strokeIn: 3.400,
+                note: '347 CID stroker at +.030", or 363 CID with 4.125" Ford Performance Boss block.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-boss-4125-bore',
+                label: '4.125" Ford Performance Boss 302 Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Modern Boss 302 Siamese-bore block (363.5 CID w/ 3.400" crank).',
+              },
+            ],
+          },
+          {
+            id: 'win-351',
+            brand: 'Ford',
+            name: '351 Windsor (351W) V8',
+            family: 'Windsor',
+            years: '1969–1997',
+            configuration: '90° V8 OHV (9.503" Tall Deck)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 3.500,
+            notes: '9.503" tall-deck small-block Ford with 3.000" mains. Supports massive stroker combinations.',
+            crankSwaps: [
+              {
+                id: 'win-351-302crank',
+                label: '302W Factory Crank Destroker (3.000" Stroke, Bearing Spacers)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.000,
+                note: 'Installs 302W crank in 351W block using main bearing spacers for a tall-deck 302.',
+              },
+              {
+                id: 'win-351-3850',
+                label: '3.850" Stroker Crank (393W at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.850,
+                note: 'Uses stock-length 5.956" rods and 302 pistons for an affordable 393 CID build.',
+              },
+              {
+                id: 'win-351-4000',
+                label: '4.000" Stroker Crank (408W at +.030" / 427W at 4.125")',
+                category: 'stroker-crank',
+                strokeIn: 4.000,
+                note: 'The legendary 408W stroker (or 427W when paired with 4.125" big-bore block).',
+              },
+              {
+                id: 'win-351-4100',
+                label: '4.100" Stroker Crank (418W at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.100,
+                note: 'Yields 418.4 CID at +.030" overbore.',
+              },
+              {
+                id: 'win-351-4250',
+                label: '4.250" Max Stroker Crank (454W w/ 4.125" Bore)',
+                category: 'stroker-crank',
+                strokeIn: 4.250,
+                note: 'Extreme 9.5" deck small-block stroker travel (454.4 CID w/ 4.125" bore).',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'win-351-4125-bore',
+                label: '4.125" Dart / World 9.5" Big-Bore Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Aftermarket 9.5" deck block (427.7 CID w/ 4.000" crank, 454.4 CID w/ 4.250" crank).',
+              },
+              {
+                id: 'win-351-4155-bore',
+                label: '4.155" Dart Iron Eagle Big-Bore Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.155,
+                note: 'Max 9.5" deck aftermarket bore (433.9 CID w/ 4.000" crank, 461.0 CID w/ 4.250" crank).',
+              },
+            ],
+          },
+
+          // FORD CLEVELAND (335 SERIES) FAMILY
+          {
+            id: 'clev-302c',
+            brand: 'Ford',
+            name: '302 Cleveland (Australian 302C)',
+            family: 'Cleveland',
+            years: '1972–1982',
+            configuration: '90° V8 OHV (9.206" Deck)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 3.000,
+            notes: 'Australian 335-series small-stroke Cleveland; 2.749" mains and closed-chamber 2V heads.',
+            crankSwaps: [
+              {
+                id: 'clev-302c-351crank',
+                label: '351C Factory Crank Swap (3.500" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: 'Direct drop-in 351C crank swap turning a 302C into a 351 Cleveland.',
+              },
+              {
+                id: 'clev-302c-400crank',
+                label: '400M Factory Crank Swap (4.000" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 4.000,
+                note: '400 crank mains turned from 3.000" to 2.749" for 402+ CID in the 9.206" deck block.',
+              },
+              {
+                id: 'clev-302c-3400',
+                label: '3.400" Stroker Crank (347C at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.400,
+                note: 'High-revving 347 CID Cleveland stroker.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'clev-302c-4125-bore',
+                label: '4.125" Aftermarket Cleveland Big-Bore Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Aftermarket Siamese-bore Cleveland block.',
+              },
+            ],
+          },
+          {
+            id: 'clev-351c',
+            brand: 'Ford',
+            name: '351 Cleveland (351C 2V / 4V / Boss)',
+            family: 'Cleveland',
+            years: '1970–1974',
+            configuration: '90° V8 OHV (9.206" Deck, 2.749" Mains)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 3.500,
+            notes: 'Canted-valve 335-series powerhouse. 4.000" bore × 3.500" stroke with 2.749" main journals.',
+            crankSwaps: [
+              {
+                id: 'clev-351c-302crank',
+                label: '302C AU Factory Crank Swap (3.000" Stroke)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.000,
+                note: 'Direct 2.749" main fitment; creates a high-RPM 302 CID Cleveland.',
+              },
+              {
+                id: 'clev-351c-400crank',
+                label: '400M Factory Crank Swap (4.000" Stroke, Turned Mains)',
+                category: 'factory-crank-swap',
+                strokeIn: 4.000,
+                note: 'Classic budget Cleveland stroker: turn 400M 3.000" mains down to 2.749" (402–408 CID).',
+              },
+              {
+                id: 'clev-351c-3850',
+                label: '3.850" Stroker Crank (393C at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 3.850,
+                note: 'Scat/Eagle 3.850" Cleveland stroker crank (392.9 CID at +.030").',
+              },
+              {
+                id: 'clev-351c-4000',
+                label: '4.000" Forged Stroker Crank (408C at +.030" / 427C w/ 4.125")',
+                category: 'stroker-crank',
+                strokeIn: 4.000,
+                note: 'Popular 408 CID Cleveland stroker assembly (427.7 CID w/ 4.125" bore).',
+              },
+              {
+                id: 'clev-351c-4100',
+                label: '4.100" Stroker Crank (418C at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.100,
+                note: 'Long-stroke Cleveland crank yielding 418.4 CID at +.030".',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'clev-351c-bigbore',
+                label: '4.125" Arrow / Todd / Dart Cleveland Big-Bore Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Aftermarket Cleveland-architecture 4.125" block (427.7 CID w/ 4.000" stroke).',
+              },
+            ],
+          },
+          {
+            id: 'clev-351m',
+            brand: 'Ford',
+            name: '351 Modified (351M)',
+            family: 'Cleveland',
+            years: '1975–1982',
+            configuration: '90° V8 OHV (10.297" Tall Deck)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 3.500,
+            notes: 'Tall-deck 335-series block with 3.000" mains and 400 bellhousing pattern. Essentially a destroked 400.',
+            crankSwaps: [
+              {
+                id: 'clev-351m-400crank',
+                label: '400 Factory Crank Swap (4.000" Stroke — Direct Drop-In)',
+                category: 'factory-crank-swap',
+                strokeIn: 4.000,
+                note: 'Direct bolt-in factory upgrade using a 400 crank & pistons (402.1 CID stock bore, 408.2 at +.030").',
+              },
+              {
+                id: 'clev-351m-4100',
+                label: '4.100" Stroker Crank (418 CID at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.100,
+                note: 'Tall-deck 351M/400 stroker kit.',
+              },
+              {
+                id: 'clev-351m-4250',
+                label: '4.250" Stroker Crank (434 CID at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.250,
+                note: 'Takes advantage of the 10.297" tall deck for 434+ CID torque.',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'clev-351m-4125-bore',
+                label: '4.125" Big-Bore Sleeve / Aftermarket Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Opened 4.125" bore yielding 427.7 CID w/ 4.000" crank or 454.4 CID w/ 4.250" crank.',
+              },
+            ],
+          },
+          {
+            id: 'clev-400',
+            brand: 'Ford',
+            name: '400 Cleveland / Modified (400M)',
+            family: 'Cleveland',
+            years: '1971–1982',
+            configuration: '90° V8 OHV (10.297" Tall Deck)',
+            cylinders: 8,
+            boreIn: 4.000,
+            strokeIn: 4.000,
+            notes: 'Square 4.000" × 4.000" 335-series tall-deck V8 (402.1 CID actual). Shares block with 351M.',
+            crankSwaps: [
+              {
+                id: 'clev-400-351mcrank',
+                label: '351M Factory Crank Swap (3.500" Stroke — Direct Drop-In)',
+                category: 'factory-crank-swap',
+                strokeIn: 3.500,
+                note: 'Direct bolt-in factory crank conversion turning a 400 into a 351M.',
+              },
+              {
+                id: 'clev-400-4100',
+                label: '4.100" Forged Stroker Crank (418 CID at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.100,
+                note: 'Modest stroke bump with lightweight aftermarket pistons.',
+              },
+              {
+                id: 'clev-400-4250',
+                label: '4.250" Forged Stroker Crank (434 CID at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.250,
+                note: '433.7 CID at +.030" overbore; huge low-end torque.',
+              },
+              {
+                id: 'clev-400-4375',
+                label: '4.375" Billet Stroker Crank (446 CID at +.030")',
+                category: 'stroker-crank',
+                strokeIn: 4.375,
+                note: 'Extreme tall-deck 335-series stroker (446.5 CID at +.030").',
+              },
+            ],
+            boreSwaps: [
+              {
+                id: 'clev-400-4125-bore',
+                label: '4.125" Big-Bore Sleeve / Aftermarket Block',
+                category: 'aftermarket-bore',
+                boreIn: 4.125,
+                note: 'Opened 4.125" bore yielding 427.7 CID w/ stock 4.000" stroke.',
+              },
+            ],
+          },
+        ];
+
+        // =====================================================================
+        // INLINE SVG ICONS
+        // =====================================================================
+        var ICONS = {
+          sun: '<svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+          moon: '<svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+          plus: '<svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+          plusSm: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+          check: '<svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+          checkCopy: '<svg class="icon check-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+          clipboard: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+          arrowUpRight: '<svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+          x: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        };
+
+        // =====================================================================
+        // PURE CALCULATION & FORMATTING HELPERS
+        // =====================================================================
+        function inToMm(inches) {
+          return inches * INCH_TO_MM;
+        }
+
+        function mmToIn(mm) {
+          return mm / INCH_TO_MM;
+        }
+
+        function calculateDisplacement(baseBoreIn, overboreIn, strokeIn, cylinders, stockEngine) {
+          var safeBaseBore = Math.max(0.5, Number.isFinite(baseBoreIn) ? baseBoreIn : 0.5);
+          var safeOverbore = Math.max(0, Number.isFinite(overboreIn) ? overboreIn : 0);
+          var safeStroke = Math.max(0.5, Number.isFinite(strokeIn) ? strokeIn : 0.5);
+          var safeCylinders = Math.max(1, Math.round(Number.isFinite(cylinders) ? cylinders : 8));
+
+          var effectiveBoreIn = safeBaseBore + safeOverbore;
+          var radiusIn = effectiveBoreIn / 2;
+          var singleCylinderCid = Math.PI * radiusIn * radiusIn * safeStroke;
+          var cid = singleCylinderCid * safeCylinders;
+          var cc = cid * CID_TO_CC;
+          var liters = cc / 1000;
+          var singleCylinderCc = singleCylinderCid * CID_TO_CC;
+
+          var boreStrokeRatio = effectiveBoreIn / safeStroke;
+          var geometryType = 'Square';
+          if (boreStrokeRatio > 1.015) {
+            geometryType = 'Oversquare';
+          } else if (boreStrokeRatio < 0.985) {
+            geometryType = 'Undersquare';
+          }
+
+          var stockCid = cid;
+          if (stockEngine) {
+            var stockRadius = stockEngine.boreIn / 2;
+            stockCid =
+              Math.PI * stockRadius * stockRadius * stockEngine.strokeIn * stockEngine.cylinders;
+          }
+
+          var deltaCid = cid - stockCid;
+          var deltaPercent = stockCid > 0 ? (deltaCid / stockCid) * 100 : 0;
+
+          return {
+            effectiveBoreIn: effectiveBoreIn,
+            strokeIn: safeStroke,
+            overboreIn: safeOverbore,
+            cid: cid,
+            cc: cc,
+            liters: liters,
+            singleCylinderCid: singleCylinderCid,
+            singleCylinderCc: singleCylinderCc,
+            boreStrokeRatio: boreStrokeRatio,
+            geometryType: geometryType,
+            stockCid: stockCid,
+            deltaCid: deltaCid,
+            deltaPercent: deltaPercent,
+          };
+        }
+
+        function formatLength(inches, unit, decimals) {
+          if (unit === 'imperial') {
+            return inches.toFixed(decimals !== undefined ? decimals : 3) + '"';
+          }
+          return inToMm(inches).toFixed(decimals !== undefined ? decimals : 2) + ' mm';
+        }
+
+        function formatOverbore(inches, unit) {
+          if (inches === 0) {
+            return unit === 'imperial' ? 'Stock (.000")' : 'Stock (0.00 mm)';
+          }
+          if (unit === 'imperial') {
+            return '+' + inches.toFixed(3).replace(/^0/, '') + '"';
+          }
+          return '+' + inToMm(inches).toFixed(2) + ' mm';
+        }
+
+        function formatComparisonClipboardText(builds, unit) {
+          if (builds.length === 0) return '';
+
+          var baselineCid = builds[0].cid;
+          var lines = [
+            'FORD ENGINE DISPLACEMENT COMPARISON (' + (unit === 'imperial' ? 'IMPERIAL' : 'METRIC') + ')',
+            'Generated: ' + new Date().toLocaleString(),
+            '='.repeat(78),
+          ];
+
+          builds.forEach(function (build, index) {
+            var deltaBase = build.cid - baselineCid;
+            var deltaSign = deltaBase >= 0 ? '+' : '';
+            var baseBoreStr = formatLength(build.baseBoreIn, unit);
+            var overboreStr = formatOverbore(build.overboreIn, unit);
+            var effBoreStr = formatLength(build.effectiveBoreIn, unit);
+            var strokeStr = formatLength(build.strokeIn, unit);
+
+            lines.push(
+              index + 1 + '. ' + build.engineName + ' [' + build.family + '] — ' + build.swapLabel,
+              '   Cylinders: ' +
+                build.cylinders +
+                ' | Base Bore: ' +
+                baseBoreStr +
+                ' | Overbore: ' +
+                overboreStr +
+                ' | Eff. Bore: ' +
+                effBoreStr +
+                ' | Stroke: ' +
+                strokeStr,
+              '   Displacement: ' +
+                build.cid.toFixed(2) +
+                ' CID (' +
+                build.liters.toFixed(2) +
+                ' L / ' +
+                Math.round(build.cc).toLocaleString() +
+                ' cc) | B/S Ratio: ' +
+                build.boreStrokeRatio.toFixed(3),
+              index === 0
+                ? '   Baseline Build'
+                : '   vs #1 Baseline: ' +
+                    deltaSign +
+                    deltaBase.toFixed(2) +
+                    ' CID (' +
+                    deltaSign +
+                    ((deltaBase / baselineCid) * 100).toFixed(1) +
+                    '%)',
+              '-'.repeat(78)
+            );
+          });
+
+          return lines.join('\n');
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function findEngineById(id) {
+          for (var i = 0; i < FORD_ENGINES.length; i++) {
+            if (FORD_ENGINES[i].id === id) return FORD_ENGINES[i];
+          }
+          return DEFAULT_ENGINE;
+        }
+
+        function findSwap(list, id) {
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].id === id) return list[i];
+          }
+          return null;
+        }
+
+        function toDisplayLen(inches, unit, decImp, decMet) {
+          return unit === 'imperial'
+            ? inches.toFixed(decImp !== undefined ? decImp : 3)
+            : inToMm(inches).toFixed(decMet !== undefined ? decMet : 2);
+        }
+
+        // =====================================================================
+        // APPLICATION STATE
+        // =====================================================================
+        var DEFAULT_ENGINE =
+          FORD_ENGINES.find(function (e) {
+            return e.id === 'win-302';
+          }) || FORD_ENGINES[0];
+
+        function loadInitialTheme() {
+          try {
+            var saved = localStorage.getItem(STORAGE_KEY_THEME);
+            if (saved === 'dark') return true;
+            if (saved === 'light') return false;
+            return !!(
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            );
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function loadInitialUnit() {
+          try {
+            return localStorage.getItem(STORAGE_KEY_UNIT) === 'metric' ? 'metric' : 'imperial';
+          } catch (e) {
+            return 'imperial';
+          }
+        }
+
+        function loadInitialComparison() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY_COMPARISON);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        var state = {
+          isDark: loadInitialTheme(),
+          unit: loadInitialUnit(),
+          selectedBrand: DEFAULT_ENGINE.brand,
+          selectedType: 'All',
+          selectedEngineId: DEFAULT_ENGINE.id,
+          baseBoreIn: DEFAULT_ENGINE.boreIn,
+          overboreIn: 0,
+          strokeIn: DEFAULT_ENGINE.strokeIn,
+          cylinders: DEFAULT_ENGINE.cylinders,
+          activeCrankSwapId: 'stock',
+          activeBoreSwapId: 'stock',
+          comparisonBuilds: loadInitialComparison(),
+          addedFeedbackTimer: null,
+          addedFeedback: false,
+          copyTimer: null,
+          copyStatus: 'idle', // 'idle' | 'copied' | 'error'
+        };
+
+        // =====================================================================
+        // DOM REFERENCES
+        // =====================================================================
+        var dom = {
+          navComparisonLink: document.getElementById('nav-comparison-link'),
+          themeToggleBtn: document.getElementById('theme-toggle-btn'),
+          themeToggleIcon: document.getElementById('theme-toggle-icon'),
+          themeToggleLabel: document.getElementById('theme-toggle-label'),
+
+          resetBtnLeft: document.getElementById('reset-btn-left'),
+          resetBtnRight: document.getElementById('reset-btn-right'),
+
+          brandSelect: document.getElementById('engine-brand-select'),
+          typeSelect: document.getElementById('engine-type-select'),
+          modelLabel: document.getElementById('engine-model-label'),
+          engineCount: document.getElementById('engine-count'),
+          modelSelect: document.getElementById('engine-model-select'),
+          engineConfigSummary: document.getElementById('engine-config-summary'),
+
+          baseBoreLabel: document.getElementById('base-bore-label'),
+          factoryBoreHint: document.getElementById('factory-bore-hint'),
+          boreDecBtn: document.getElementById('bore-dec-btn'),
+          boreIncBtn: document.getElementById('bore-inc-btn'),
+          baseBoreInput: document.getElementById('base-bore-input'),
+          boreUnitSuffix: document.getElementById('bore-unit-suffix'),
+
+          strokeLabel: document.getElementById('stroke-label'),
+          factoryStrokeHint: document.getElementById('factory-stroke-hint'),
+          strokeDecBtn: document.getElementById('stroke-dec-btn'),
+          strokeIncBtn: document.getElementById('stroke-inc-btn'),
+          strokeInput: document.getElementById('stroke-input'),
+          strokeUnitSuffix: document.getElementById('stroke-unit-suffix'),
+
+          factoryCylHint: document.getElementById('factory-cyl-hint'),
+          cylindersSelect: document.getElementById('cylinders-select'),
+
+          calcEngineTitle: document.getElementById('calc-engine-title'),
+          calcEngineMeta: document.getElementById('calc-engine-meta'),
+          unitImperialBtn: document.getElementById('unit-imperial-btn'),
+          unitMetricBtn: document.getElementById('unit-metric-btn'),
+
+          primaryDisplacement: document.getElementById('primary-displacement'),
+          secondaryDisplacement: document.getElementById('secondary-displacement'),
+          specEffBore: document.getElementById('spec-eff-bore'),
+          specEffBoreSub: document.getElementById('spec-eff-bore-sub'),
+          specStroke: document.getElementById('spec-stroke'),
+          specStrokeSub: document.getElementById('spec-stroke-sub'),
+          specSingle: document.getElementById('spec-single'),
+          specSingleSub: document.getElementById('spec-single-sub'),
+          specDelta: document.getElementById('spec-delta'),
+          specDeltaSub: document.getElementById('spec-delta-sub'),
+
+          diagramRatioLabel: document.getElementById('diagram-ratio-label'),
+          diagramSvgWrap: document.getElementById('diagram-svg-wrap'),
+          diagramStrokeFooter: document.getElementById('diagram-stroke-footer'),
+
+          crankSwapCount: document.getElementById('crank-swap-count'),
+          crankSwapSelect: document.getElementById('crank-swap-select'),
+          crankSwapNote: document.getElementById('crank-swap-note'),
+
+          boreSwapCount: document.getElementById('bore-swap-count'),
+          boreSwapSelect: document.getElementById('bore-swap-select'),
+          boreSwapNote: document.getElementById('bore-swap-note'),
+
+          overboreFormula: document.getElementById('overbore-formula'),
+          overborePresetGrid: document.getElementById('overbore-preset-grid'),
+          customOverboreLabel: document.getElementById('custom-overbore-label'),
+          customOverboreInput: document.getElementById('custom-overbore-input'),
+          overboreUnitSuffix: document.getElementById('overbore-unit-suffix'),
+          clearOverboreBtn: document.getElementById('clear-overbore-btn'),
+          addComparisonBtn: document.getElementById('add-comparison-btn'),
+          addBtnIcon: document.getElementById('add-btn-icon'),
+          addBtnLabel: document.getElementById('add-btn-label'),
+
+          comparisonCount: document.getElementById('comparison-count'),
+          copyComparisonBtn: document.getElementById('copy-comparison-btn'),
+          copyBtnIcon: document.getElementById('copy-btn-icon'),
+          copyBtnLabel: document.getElementById('copy-btn-label'),
+          clearComparisonBtn: document.getElementById('clear-comparison-btn'),
+          comparisonBody: document.getElementById('comparison-body'),
+        };
+
+        // =====================================================================
+        // PERSISTENCE
+        // =====================================================================
+        function persistTheme() {
+          document.documentElement.classList.toggle('dark', state.isDark);
+          try {
+            localStorage.setItem(STORAGE_KEY_THEME, state.isDark ? 'dark' : 'light');
+          } catch (e) {
+            // Ignore storage errors
+          }
+        }
+
+        function persistUnit() {
+          try {
+            localStorage.setItem(STORAGE_KEY_UNIT, state.unit);
+          } catch (e) {
+            // Ignore storage errors
+          }
+        }
+
+        function persistComparison() {
+          try {
+            localStorage.setItem(STORAGE_KEY_COMPARISON, JSON.stringify(state.comparisonBuilds));
+          } catch (e) {
+            // Ignore storage errors
+          }
+        }
+
+        // =====================================================================
+        // DERIVED HELPERS
+        // =====================================================================
+        function getSelectedEngine() {
+          return findEngineById(state.selectedEngineId);
+        }
+
+        function getFilteredEngines() {
+          return FORD_ENGINES.filter(function (engine) {
+            if (engine.brand !== state.selectedBrand) return false;
+            if (state.selectedType !== 'All' && engine.family !== state.selectedType) return false;
+            return true;
+          });
+        }
+
+        function getMetrics() {
+          return calculateDisplacement(
+            state.baseBoreIn,
+            state.overboreIn,
+            state.strokeIn,
+            state.cylinders,
+            getSelectedEngine()
+          );
+        }
+
+        function isModifiedFromDefault(engine) {
+          return (
+            Math.abs(state.baseBoreIn - engine.boreIn) > 0.0005 ||
+            Math.abs(state.overboreIn) > 0.0005 ||
+            Math.abs(state.strokeIn - engine.strokeIn) > 0.0005 ||
+            state.cylinders !== engine.cylinders ||
+            state.activeCrankSwapId !== 'stock' ||
+            state.activeBoreSwapId !== 'stock'
+          );
+        }
+
+        function formatEngineOption(engine) {
+          var stock = calculateDisplacement(engine.boreIn, 0, engine.strokeIn, engine.cylinders);
+          var disp =
+            state.unit === 'imperial'
+              ? stock.cid.toFixed(1) + ' CID'
+              : Math.round(stock.cc).toLocaleString() + ' cc';
+          return engine.name + ' — ' + disp;
+        }
+
+        function resolveSwapLabel(engine) {
+          var parts = [];
+
+          var crankSwap = findSwap(engine.crankSwaps, state.activeCrankSwapId);
+          if (crankSwap) {
+            parts.push(crankSwap.label);
+          } else if (state.activeCrankSwapId === 'custom') {
+            parts.push('Custom Stroke (' + state.strokeIn.toFixed(3) + '")');
+          }
+
+          var boreSwap = findSwap(engine.boreSwaps, state.activeBoreSwapId);
+          if (boreSwap) {
+            parts.push(boreSwap.label);
+          } else if (state.activeBoreSwapId === 'custom') {
+            parts.push('Custom Bore (' + state.baseBoreIn.toFixed(3) + '")');
+          }
+
+          if (state.cylinders !== engine.cylinders) {
+            parts.push(state.cylinders + '-Cyl');
+          }
+
+          return parts.length === 0 ? 'Factory Stock' : parts.join(' + ');
+        }
+
+        // =====================================================================
+        // RENDER FUNCTIONS
+        // =====================================================================
+        function populateStaticSelects() {
+          dom.brandSelect.innerHTML = ENGINE_BRANDS.map(function (brand) {
+            return '<option value="' + escapeHtml(brand) + '">' + escapeHtml(brand) + '</option>';
+          }).join('');
+
+          dom.typeSelect.innerHTML = ENGINE_FAMILIES.map(function (family) {
+            var label = family === 'All' ? 'All Engine Types' : family + ' Family';
+            return '<option value="' + escapeHtml(family) + '">' + escapeHtml(label) + '</option>';
+          }).join('');
+        }
+
+        function renderHeader() {
+          dom.navComparisonLink.textContent =
+            'Compare Builds (' + state.comparisonBuilds.length + ')';
+
+          dom.themeToggleBtn.setAttribute(
+            'aria-label',
+            state.isDark ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+          dom.themeToggleIcon.innerHTML = state.isDark ? ICONS.sun : ICONS.moon;
+          dom.themeToggleLabel.textContent = state.isDark ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function renderEngineSelectors(engine) {
+          var filtered = getFilteredEngines();
+          dom.brandSelect.value = state.selectedBrand;
+          dom.typeSelect.value = state.selectedType;
+
+          dom.modelLabel.textContent =
+            'Engine (' +
+            state.selectedBrand +
+            ' > ' +
+            (state.selectedType === 'All' ? 'All Types' : state.selectedType) +
+            ')';
+          dom.engineCount.textContent =
+            filtered.length + ' ' + (filtered.length === 1 ? 'engine' : 'engines') + ' listed';
+
+          var optionsHtml = '';
+          if (state.selectedType === 'All') {
+            SPECIFIC_FAMILIES.forEach(function (family) {
+              var groupItems = filtered.filter(function (e) {
+                return e.family === family;
+              });
+              if (groupItems.length === 0) return;
+              optionsHtml +=
+                '<optgroup label="' + escapeHtml(state.selectedBrand + ' > ' + family) + '">';
+              groupItems.forEach(function (item) {
+                optionsHtml +=
+                  '<option value="' +
+                  escapeHtml(item.id) +
+                  '">' +
+                  escapeHtml(formatEngineOption(item)) +
+                  '</option>';
+              });
+              optionsHtml += '</optgroup>';
+            });
+          } else {
+            filtered.forEach(function (item) {
+              optionsHtml +=
+                '<option value="' +
+                escapeHtml(item.id) +
+                '">' +
+                escapeHtml(formatEngineOption(item)) +
+                '</option>';
+            });
+          }
+
+          dom.modelSelect.innerHTML = optionsHtml;
+          dom.modelSelect.value = engine.id;
+          dom.engineConfigSummary.textContent = engine.configuration + ' · ' + engine.years;
+        }
+
+        function renderBaseInputs(engine) {
+          var isImp = state.unit === 'imperial';
+          var unitSuffix = isImp ? 'in' : 'mm';
+
+          dom.baseBoreLabel.textContent = 'Base Cylinder Bore (' + unitSuffix + ')';
+          dom.factoryBoreHint.textContent = 'Factory: ' + formatLength(engine.boreIn, state.unit);
+          dom.boreUnitSuffix.textContent = unitSuffix;
+          dom.baseBoreInput.step = isImp ? '0.005' : '0.1';
+          dom.baseBoreInput.min = isImp ? '1.000' : '25';
+          dom.baseBoreInput.max = isImp ? '8.000' : '200';
+          if (document.activeElement !== dom.baseBoreInput) {
+            dom.baseBoreInput.value = toDisplayLen(state.baseBoreIn, state.unit, 3, 2);
+          }
+
+          dom.strokeLabel.textContent = 'Crankshaft Stroke (' + unitSuffix + ')';
+          dom.factoryStrokeHint.textContent =
+            'Factory: ' + formatLength(engine.strokeIn, state.unit);
+          dom.strokeUnitSuffix.textContent = unitSuffix;
+          dom.strokeInput.step = isImp ? '0.005' : '0.1';
+          dom.strokeInput.min = isImp ? '1.000' : '25';
+          dom.strokeInput.max = isImp ? '8.000' : '200';
+          if (document.activeElement !== dom.strokeInput) {
+            dom.strokeInput.value = toDisplayLen(state.strokeIn, state.unit, 3, 2);
+          }
+
+          dom.factoryCylHint.textContent = 'Factory: ' + engine.cylinders + ' cyl';
+          dom.cylindersSelect.value = String(state.cylinders);
+
+          var modified = isModifiedFromDefault(engine);
+          dom.resetBtnLeft.disabled = !modified;
+          dom.resetBtnRight.disabled = !modified;
+        }
+
+        function renderCalcHeader(engine) {
+          dom.calcEngineTitle.textContent = engine.name;
+          dom.calcEngineMeta.innerHTML =
+            '<span>' +
+            escapeHtml(engine.brand) +
+            '</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span>' +
+            escapeHtml(engine.family) +
+            ' Family</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span>' +
+            escapeHtml(engine.years) +
+            '</span>' +
+            '<span aria-hidden="true">·</span>' +
+            '<span class="meta-mono">Stock ' +
+            escapeHtml(formatLength(engine.boreIn, state.unit)) +
+            ' × ' +
+            escapeHtml(formatLength(engine.strokeIn, state.unit)) +
+            '</span>';
+
+          var isImp = state.unit === 'imperial';
+          dom.unitImperialBtn.classList.toggle('is-active', isImp);
+          dom.unitImperialBtn.setAttribute('aria-pressed', isImp ? 'true' : 'false');
+          dom.unitMetricBtn.classList.toggle('is-active', !isImp);
+          dom.unitMetricBtn.setAttribute('aria-pressed', !isImp ? 'true' : 'false');
+        }
+
+        function renderCylinderDiagram(metrics) {
+          var effectiveBoreIn = state.baseBoreIn + state.overboreIn;
+          var maxDim = Math.max(effectiveBoreIn, state.strokeIn, 4.6);
+          var scale = 96 / maxDim;
+
+          var borePx = Math.max(44, Math.min(108, effectiveBoreIn * scale));
+          var baseBorePx = Math.max(44, Math.min(108, state.baseBoreIn * scale));
+          var strokePx = Math.max(42, Math.min(108, state.strokeIn * scale));
+
+          var cx = 110;
+          var topY = 34;
+          var bottomY = topY + strokePx + 24;
+          var pistonHeight = 20;
+          var pistonTopY = topY + strokePx * 0.65;
+
+          var boreText = formatLength(effectiveBoreIn, state.unit);
+          var strokeText = formatLength(state.strokeIn, state.unit);
+
+          dom.diagramRatioLabel.textContent =
+            metrics.boreStrokeRatio.toFixed(3) + ' · ' + metrics.geometryType;
+          dom.diagramStrokeFooter.textContent = strokeText;
+
+          var dashedLines = '';
+          if (state.overboreIn > 0.0005) {
+            dashedLines =
+              '<line x1="' +
+              (cx - baseBorePx / 2).toFixed(2) +
+              '" y1="' +
+              topY +
+              '" x2="' +
+              (cx - baseBorePx / 2).toFixed(2) +
+              '" y2="' +
+              (topY + strokePx).toFixed(2) +
+              '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>' +
+              '<line x1="' +
+              (cx + baseBorePx / 2).toFixed(2) +
+              '" y1="' +
+              topY +
+              '" x2="' +
+              (cx + baseBorePx / 2).toFixed(2) +
+              '" y2="' +
+              (topY + strokePx).toFixed(2) +
+              '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>';
+          }
+
+          var ariaLabel =
+            'Cylinder cross-section showing ' + boreText + ' bore and ' + strokeText + ' stroke';
+
+          dom.diagramSvgWrap.innerHTML =
+            '<svg viewBox="0 0 220 185" class="diagram-svg" role="img" aria-label="' +
+            escapeHtml(ariaLabel) +
+            '">' +
+            '<rect x="' +
+            (cx - borePx / 2 - 8).toFixed(2) +
+            '" y="' +
+            (topY - 6) +
+            '" width="' +
+            (borePx + 16).toFixed(2) +
+            '" height="' +
+            (strokePx + 34).toFixed(2) +
+            '" rx="2" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+            '<rect x="' +
+            (cx - borePx / 2).toFixed(2) +
+            '" y="' +
+            topY +
+            '" width="' +
+            borePx.toFixed(2) +
+            '" height="' +
+            strokePx.toFixed(2) +
+            '" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>' +
+            dashedLines +
+            '<rect x="' +
+            (cx - borePx / 2 + 2).toFixed(2) +
+            '" y="' +
+            pistonTopY.toFixed(2) +
+            '" width="' +
+            (borePx - 4).toFixed(2) +
+            '" height="' +
+            pistonHeight +
+            '" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>' +
+            '<line x1="' +
+            (cx - borePx / 2 + 2).toFixed(2) +
+            '" y1="' +
+            (pistonTopY + 5).toFixed(2) +
+            '" x2="' +
+            (cx + borePx / 2 - 2).toFixed(2) +
+            '" y2="' +
+            (pistonTopY + 5).toFixed(2) +
+            '" stroke="#94a3b8" stroke-width="1"/>' +
+            '<line x1="' +
+            (cx - borePx / 2 + 2).toFixed(2) +
+            '" y1="' +
+            (pistonTopY + 9).toFixed(2) +
+            '" x2="' +
+            (cx + borePx / 2 - 2).toFixed(2) +
+            '" y2="' +
+            (pistonTopY + 9).toFixed(2) +
+            '" stroke="#94a3b8" stroke-width="1"/>' +
+            '<circle cx="' +
+            cx +
+            '" cy="' +
+            (pistonTopY + 14).toFixed(2) +
+            '" r="3.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>' +
+            '<line x1="' +
+            cx +
+            '" y1="' +
+            (pistonTopY + 17.5).toFixed(2) +
+            '" x2="' +
+            cx +
+            '" y2="' +
+            (bottomY + 4).toFixed(2) +
+            '" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="' +
+            (cx - borePx / 2).toFixed(2) +
+            '" y1="' +
+            (topY - 14) +
+            '" x2="' +
+            (cx + borePx / 2).toFixed(2) +
+            '" y2="' +
+            (topY - 14) +
+            '" stroke="#93c5fd" stroke-width="1"/>' +
+            '<line x1="' +
+            (cx - borePx / 2).toFixed(2) +
+            '" y1="' +
+            (topY - 18) +
+            '" x2="' +
+            (cx - borePx / 2).toFixed(2) +
+            '" y2="' +
+            (topY - 10) +
+            '" stroke="#93c5fd" stroke-width="1"/>' +
+            '<line x1="' +
+            (cx + borePx / 2).toFixed(2) +
+            '" y1="' +
+            (topY - 18) +
+            '" x2="' +
+            (cx + borePx / 2).toFixed(2) +
+            '" y2="' +
+            (topY - 10) +
+            '" stroke="#93c5fd" stroke-width="1"/>' +
+            '<text x="' +
+            cx +
+            '" y="13" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Bore ' +
+            escapeHtml(boreText) +
+            '</text>' +
+            '<line x1="' +
+            (cx + borePx / 2 + 16).toFixed(2) +
+            '" y1="' +
+            topY +
+            '" x2="' +
+            (cx + borePx / 2 + 16).toFixed(2) +
+            '" y2="' +
+            (topY + strokePx).toFixed(2) +
+            '" stroke="#cbd5e1" stroke-width="1"/>' +
+            '<line x1="' +
+            (cx + borePx / 2 + 12).toFixed(2) +
+            '" y1="' +
+            topY +
+            '" x2="' +
+            (cx + borePx / 2 + 20).toFixed(2) +
+            '" y2="' +
+            topY +
+            '" stroke="#cbd5e1" stroke-width="1"/>' +
+            '<line x1="' +
+            (cx + borePx / 2 + 12).toFixed(2) +
+            '" y1="' +
+            (topY + strokePx).toFixed(2) +
+            '" x2="' +
+            (cx + borePx / 2 + 20).toFixed(2) +
+            '" y2="' +
+            (topY + strokePx).toFixed(2) +
+            '" stroke="#cbd5e1" stroke-width="1"/>' +
+            '<text x="' +
+            (cx + borePx / 2 + 22).toFixed(2) +
+            '" y="' +
+            (topY + strokePx / 2 + 3).toFixed(2) +
+            '" text-anchor="start" fill="#cbd5e1" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">' +
+            escapeHtml(strokeText) +
+            '</text>' +
+            '</svg>';
+        }
+
+        function renderInstrumentMetrics(metrics) {
+          var isImp = state.unit === 'imperial';
+
+          if (isImp) {
+            dom.primaryDisplacement.innerHTML =
+              metrics.cid.toFixed(2) + '<span class="displacement-unit">CID</span>';
+            dom.secondaryDisplacement.innerHTML =
+              metrics.liters.toFixed(3) +
+              ' L<span class="displacement-sep">·</span>' +
+              Math.round(metrics.cc).toLocaleString() +
+              ' cc';
+          } else {
+            dom.primaryDisplacement.innerHTML =
+              Math.round(metrics.cc).toLocaleString() + '<span class="displacement-unit">cc</span>';
+            dom.secondaryDisplacement.innerHTML =
+              metrics.liters.toFixed(3) +
+              ' L<span class="displacement-sep">·</span>' +
+              metrics.cid.toFixed(2) +
+              ' CID';
+          }
+
+          dom.specEffBore.textContent = formatLength(metrics.effectiveBoreIn, state.unit);
+          dom.specEffBoreSub.textContent =
+            state.overboreIn > 0.0005
+              ? formatOverbore(state.overboreIn, state.unit)
+              : 'Standard bore';
+
+          dom.specStroke.textContent = formatLength(metrics.strokeIn, state.unit);
+          dom.specStrokeSub.textContent = state.cylinders + ' cylinders';
+
+          if (isImp) {
+            dom.specSingle.textContent = metrics.singleCylinderCid.toFixed(2) + ' CID';
+            dom.specSingleSub.textContent = metrics.singleCylinderCc.toFixed(0) + ' cc';
+          } else {
+            dom.specSingle.textContent = metrics.singleCylinderCc.toFixed(1) + ' cc';
+            dom.specSingleSub.textContent = metrics.singleCylinderCid.toFixed(2) + ' CID';
+          }
+
+          dom.specDelta.classList.remove('spec-value-stock', 'spec-value-pos', 'spec-value-neg');
+          if (Math.abs(metrics.deltaCid) < 0.05) {
+            dom.specDelta.classList.add('spec-value-stock');
+            dom.specDelta.textContent = 'Stock Spec';
+            dom.specDeltaSub.textContent = metrics.stockCid.toFixed(1) + ' CID base';
+          } else {
+            var sign = metrics.deltaCid > 0 ? '+' : '';
+            dom.specDelta.classList.add(metrics.deltaCid > 0 ? 'spec-value-pos' : 'spec-value-neg');
+            dom.specDelta.textContent =
+              sign +
+              (isImp
+                ? metrics.deltaCid.toFixed(2) + ' CID'
+                : Math.round(metrics.deltaCid * CID_TO_CC).toLocaleString() + ' cc');
+            dom.specDeltaSub.textContent = sign + metrics.deltaPercent.toFixed(1) + '%';
+          }
+
+          renderCylinderDiagram(metrics);
+        }
+
+        function renderSwapControls(engine) {
+          // Crank swap dropdown
+          dom.crankSwapCount.textContent = engine.crankSwaps.length + ' options';
+          var crankHtml =
+            '<option value="stock">Factory Stock Crankshaft (' +
+            escapeHtml(formatLength(engine.strokeIn, state.unit)) +
+            ')</option>';
+
+          CRANK_CATEGORY_ORDER.forEach(function (cat) {
+            var items = engine.crankSwaps.filter(function (s) {
+              return s.category === cat;
+            });
+            if (items.length === 0) return;
+            crankHtml += '<optgroup label="' + escapeHtml(CRANK_CATEGORY_LABELS[cat]) + '">';
+            items.forEach(function (swap) {
+              crankHtml +=
+                '<option value="' +
+                escapeHtml(swap.id) +
+                '">' +
+                escapeHtml(swap.label) +
+                '</option>';
+            });
+            crankHtml += '</optgroup>';
+          });
+
+          if (state.activeCrankSwapId === 'custom') {
+            crankHtml +=
+              '<option value="custom">Custom Stroke (' +
+              escapeHtml(formatLength(state.strokeIn, state.unit)) +
+              ')</option>';
+          }
+
+          dom.crankSwapSelect.innerHTML = crankHtml;
+          dom.crankSwapSelect.value = state.activeCrankSwapId;
+
+          var activeCrankSwap = findSwap(engine.crankSwaps, state.activeCrankSwapId);
+          dom.crankSwapNote.textContent = activeCrankSwap
+            ? activeCrankSwap.note
+            : state.activeCrankSwapId === 'custom'
+              ? 'Custom crankshaft stroke entered directly in Base Bore & Stroke.'
+              : 'Factory ' + formatLength(engine.strokeIn, state.unit) + ' crankshaft stroke.';
+
+          // Bore swap dropdown
+          dom.boreSwapCount.textContent = engine.boreSwaps.length + ' options';
+          var boreHtml =
+            '<option value="stock">Factory Stock Block Bore (' +
+            escapeHtml(formatLength(engine.boreIn, state.unit)) +
+            ')</option>';
+
+          BORE_CATEGORY_ORDER.forEach(function (cat) {
+            var items = engine.boreSwaps.filter(function (s) {
+              return s.category === cat;
+            });
+            if (items.length === 0) return;
+            boreHtml += '<optgroup label="' + escapeHtml(BORE_CATEGORY_LABELS[cat]) + '">';
+            items.forEach(function (swap) {
+              boreHtml +=
+                '<option value="' +
+                escapeHtml(swap.id) +
+                '">' +
+                escapeHtml(swap.label) +
+                '</option>';
+            });
+            boreHtml += '</optgroup>';
+          });
+
+          if (state.activeBoreSwapId === 'custom') {
+            boreHtml +=
+              '<option value="custom">Custom Base Bore (' +
+              escapeHtml(formatLength(state.baseBoreIn, state.unit)) +
+              ')</option>';
+          }
+
+          dom.boreSwapSelect.innerHTML = boreHtml;
+          dom.boreSwapSelect.value = state.activeBoreSwapId;
+
+          var activeBoreSwap = findSwap(engine.boreSwaps, state.activeBoreSwapId);
+          dom.boreSwapNote.textContent = activeBoreSwap
+            ? activeBoreSwap.note
+            : state.activeBoreSwapId === 'custom'
+              ? 'Custom base bore entered directly in Base Bore & Stroke.'
+              : 'Factory ' + formatLength(engine.boreIn, state.unit) + ' cylinder block bore.';
+        }
+
+        function renderOverboreControls(metrics) {
+          var isImp = state.unit === 'imperial';
+          var unitSuffix = isImp ? 'in' : 'mm';
+
+          dom.overboreFormula.innerHTML =
+            'Effective Bore = ' +
+            escapeHtml(formatLength(state.baseBoreIn, state.unit)) +
+            ' + ' +
+            escapeHtml(formatOverbore(state.overboreIn, state.unit)) +
+            ' = <strong>' +
+            escapeHtml(formatLength(metrics.effectiveBoreIn, state.unit)) +
+            '</strong>';
+
+          var presetsHtml = '';
+          OVERBORE_PRESETS_IN.forEach(function (preset) {
+            var isSelected = Math.abs(state.overboreIn - preset) < 0.0005;
+            var label =
+              preset === 0
+                ? 'Stock'
+                : isImp
+                  ? '+' + preset.toFixed(3).replace(/^0/, '')
+                  : '+' + inToMm(preset).toFixed(2) + ' mm';
+            presetsHtml +=
+              '<button type="button" class="preset-btn' +
+              (isSelected ? ' is-selected' : '') +
+              '" data-overbore="' +
+              preset +
+              '" aria-pressed="' +
+              (isSelected ? 'true' : 'false') +
+              '">' +
+              escapeHtml(label) +
+              '</button>';
+          });
+          dom.overborePresetGrid.innerHTML = presetsHtml;
+
+          dom.customOverboreLabel.textContent = 'Custom Overbore (' + unitSuffix + '):';
+          dom.overboreUnitSuffix.textContent = unitSuffix;
+          dom.customOverboreInput.step = isImp ? '0.005' : '0.1';
+          dom.customOverboreInput.max = isImp ? '0.500' : '12.7';
+          if (document.activeElement !== dom.customOverboreInput) {
+            dom.customOverboreInput.value = toDisplayLen(state.overboreIn, state.unit, 3, 2);
+          }
+
+          dom.clearOverboreBtn.classList.toggle('hidden', !(state.overboreIn > 0));
+
+          if (state.addedFeedback) {
+            dom.addBtnIcon.innerHTML = ICONS.check;
+            dom.addBtnLabel.textContent = 'Added to Comparison';
+          } else {
+            dom.addBtnIcon.innerHTML = ICONS.plus;
+            dom.addBtnLabel.textContent = 'Add Combination to Comparison';
+          }
+        }
+
+        function renderComparisonPanel() {
+          var builds = state.comparisonBuilds;
+          var count = builds.length;
+          var isImp = state.unit === 'imperial';
+
+          dom.comparisonCount.textContent =
+            count + ' ' + (count === 1 ? 'combination' : 'combinations') + ' saved';
+          dom.copyComparisonBtn.disabled = count === 0;
+          dom.clearComparisonBtn.disabled = count === 0;
+
+          if (state.copyStatus === 'copied') {
+            dom.copyBtnIcon.innerHTML = ICONS.checkCopy;
+            dom.copyBtnLabel.textContent = 'Copied to Clipboard';
+          } else if (state.copyStatus === 'error') {
+            dom.copyBtnIcon.innerHTML = ICONS.clipboard;
+            dom.copyBtnLabel.textContent = 'Copy Failed';
+          } else {
+            dom.copyBtnIcon.innerHTML = ICONS.clipboard;
+            dom.copyBtnLabel.textContent = 'Save to Clipboard';
+          }
+
+          if (count === 0) {
+            dom.comparisonBody.innerHTML =
+              '<div class="empty-state">' +
+              '<p class="empty-title">No engine combinations queued for comparison yet</p>' +
+              '<p class="empty-desc">Configure any bore, stroke, overbore, or crank/bore swap in the calculator above and click Add Combination to Comparison to evaluate setups side by side.</p>' +
+              '<button type="button" id="empty-add-current-btn" class="btn btn-primary-sm empty-action">' +
+              ICONS.plusSm +
+              '<span>Add Current Configuration</span>' +
+              '</button>' +
+              '</div>';
+            var emptyBtn = document.getElementById('empty-add-current-btn');
+            if (emptyBtn) {
+              emptyBtn.addEventListener('click', handleAddToComparison);
+            }
+            return;
+          }
+
+          var baselineCid = builds[0].cid;
+          var rowsHtml = '';
+
+          builds.forEach(function (build, idx) {
+            var deltaCid = build.cid - baselineCid;
+            var deltaPct = baselineCid > 0 ? (deltaCid / baselineCid) * 100 : 0;
+            var deltaHtml = '';
+
+            if (idx === 0) {
+              deltaHtml = '<span class="delta-base">Baseline</span>';
+            } else if (Math.abs(deltaCid) < 0.05) {
+              deltaHtml = '<span class="delta-base">0.00 CID</span>';
+            } else {
+              var sign = deltaCid > 0 ? '+' : '';
+              var valStr = isImp
+                ? deltaCid.toFixed(2) + ' CID'
+                : Math.round(deltaCid * CID_TO_CC).toLocaleString() + ' cc';
+              deltaHtml =
+                '<span class="' +
+                (deltaCid > 0 ? 'delta-pos' : 'delta-neg') +
+                '">' +
+                sign +
+                valStr +
+                ' (' +
+                sign +
+                deltaPct.toFixed(1) +
+                '%)</span>';
+            }
+
+            rowsHtml +=
+              '<tr>' +
+              '<td class="cell-index font-mono">' +
+              (idx + 1) +
+              '</td>' +
+              '<td class="cell-engine">' +
+              '<div class="cell-engine-name">' +
+              escapeHtml(build.engineName) +
+              '</div>' +
+              '<div class="cell-engine-sub">' +
+              escapeHtml((build.brand || 'Ford') + ' · ' + build.family + ' · ' + build.cylinders + ' cyl') +
+              '</div>' +
+              '</td>' +
+              '<td class="cell-setup">' +
+              escapeHtml(build.swapLabel) +
+              '</td>' +
+              '<td class="text-right font-mono cell-num nowrap">' +
+              escapeHtml(formatLength(build.baseBoreIn, state.unit)) +
+              '</td>' +
+              '<td class="text-right font-mono cell-num-muted nowrap">' +
+              escapeHtml(formatOverbore(build.overboreIn, state.unit)) +
+              '</td>' +
+              '<td class="text-right font-mono cell-num-strong nowrap">' +
+              escapeHtml(formatLength(build.effectiveBoreIn, state.unit)) +
+              '</td>' +
+              '<td class="text-right font-mono cell-num nowrap">' +
+              escapeHtml(formatLength(build.strokeIn, state.unit)) +
+              '</td>' +
+              '<td class="text-right font-mono cell-cid nowrap">' +
+              build.cid.toFixed(2) +
+              '</td>' +
+              '<td class="text-right font-mono cell-num-muted nowrap">' +
+              build.liters.toFixed(2) +
+              ' L · ' +
+              Math.round(build.cc).toLocaleString() +
+              ' cc</td>' +
+              '<td class="text-right font-mono cell-num-muted nowrap">' +
+              build.boreStrokeRatio.toFixed(3) +
+              '</td>' +
+              '<td class="text-right font-mono nowrap" style="font-size: 0.75rem;">' +
+              deltaHtml +
+              '</td>' +
+              '<td class="text-right nowrap">' +
+              '<div class="row-actions">' +
+              '<button type="button" class="row-btn row-btn-load" data-load-id="' +
+              escapeHtml(build.id) +
+              '" title="Load this configuration back into the calculator">' +
+              '<span>Load</span>' +
+              ICONS.arrowUpRight +
+              '</button>' +
+              '<button type="button" class="row-btn row-btn-remove" data-remove-id="' +
+              escapeHtml(build.id) +
+              '" aria-label="Remove ' +
+              escapeHtml(build.engineName) +
+              ' from comparison">' +
+              ICONS.x +
+              '</button>' +
+              '</div>' +
+              '</td>' +
+              '</tr>';
+          });
+
+          dom.comparisonBody.innerHTML =
+            '<div class="table-scroll">' +
+            '<table class="comparison-table">' +
+            '<thead><tr>' +
+            '<th>#</th>' +
+            '<th>Engine / Family</th>' +
+            '<th>Crank &amp; Bore Setup</th>' +
+            '<th class="text-right">Base Bore</th>' +
+            '<th class="text-right">Overbore</th>' +
+            '<th class="text-right">Eff. Bore</th>' +
+            '<th class="text-right">Stroke</th>' +
+            '<th class="text-right">CID</th>' +
+            '<th class="text-right">L / cc</th>' +
+            '<th class="text-right">B/S Ratio</th>' +
+            '<th class="text-right">vs #1 Baseline</th>' +
+            '<th class="text-right">Actions</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+            rowsHtml +
+            '</tbody>' +
+            '</table>' +
+            '</div>';
+        }
+
+        function renderAll() {
+          var engine = getSelectedEngine();
+          var metrics = getMetrics();
+          renderHeader();
+          renderEngineSelectors(engine);
+          renderBaseInputs(engine);
+          renderCalcHeader(engine);
+          renderInstrumentMetrics(metrics);
+          renderSwapControls(engine);
+          renderOverboreControls(metrics);
+          renderComparisonPanel();
+        }
+
+        // =====================================================================
+        // EVENT HANDLERS
+        // =====================================================================
+        function selectEngine(engine) {
+          state.selectedEngineId = engine.id;
+          state.selectedBrand = engine.brand;
+          if (state.selectedType !== 'All' && engine.family !== state.selectedType) {
+            state.selectedType = engine.family;
+          }
+          state.baseBoreIn = engine.boreIn;
+          state.overboreIn = 0;
+          state.strokeIn = engine.strokeIn;
+          state.cylinders = engine.cylinders;
+          state.activeCrankSwapId = 'stock';
+          state.activeBoreSwapId = 'stock';
+          renderAll();
+        }
+
+        function handleBaseBoreChange(valIn) {
+          var engine = getSelectedEngine();
+          state.baseBoreIn = valIn;
+          if (Math.abs(valIn - engine.boreIn) < 0.0005) {
+            state.activeBoreSwapId = 'stock';
+          } else {
+            var matched = engine.boreSwaps.find(function (s) {
+              return Math.abs(s.boreIn - valIn) < 0.0005;
+            });
+            state.activeBoreSwapId = matched ? matched.id : 'custom';
+          }
+          var metrics = getMetrics();
+          renderBaseInputs(engine);
+          renderInstrumentMetrics(metrics);
+          renderSwapControls(engine);
+          renderOverboreControls(metrics);
+        }
+
+        function handleStrokeChange(valIn) {
+          var engine = getSelectedEngine();
+          state.strokeIn = valIn;
+          if (Math.abs(valIn - engine.strokeIn) < 0.0005) {
+            state.activeCrankSwapId = 'stock';
+          } else {
+            var matched = engine.crankSwaps.find(function (s) {
+              return Math.abs(s.strokeIn - valIn) < 0.0005;
+            });
+            state.activeCrankSwapId = matched ? matched.id : 'custom';
+          }
+          var metrics = getMetrics();
+          renderBaseInputs(engine);
+          renderInstrumentMetrics(metrics);
+          renderSwapControls(engine);
+          renderOverboreControls(metrics);
+        }
+
+        function handleOverboreChange(valIn) {
+          var engine = getSelectedEngine();
+          state.overboreIn = valIn;
+          var metrics = getMetrics();
+          renderBaseInputs(engine);
+          renderInstrumentMetrics(metrics);
+          renderOverboreControls(metrics);
+        }
+
+        function handleReset() {
+          var engine = getSelectedEngine();
+          state.baseBoreIn = engine.boreIn;
+          state.overboreIn = 0;
+          state.strokeIn = engine.strokeIn;
+          state.cylinders = engine.cylinders;
+          state.activeCrankSwapId = 'stock';
+          state.activeBoreSwapId = 'stock';
+          renderAll();
+        }
+
+        function stepDimension(currentIn, deltaImp, deltaMet, minIn, maxIn, setter) {
+          var nextIn =
+            state.unit === 'imperial'
+              ? currentIn + deltaImp
+              : mmToIn(inToMm(currentIn) + deltaMet);
+          var clamped = Math.max(minIn, Math.min(maxIn, nextIn));
+          setter(Number(clamped.toFixed(5)));
+        }
+
+        function handleAddToComparison() {
+          var engine = getSelectedEngine();
+          var metrics = getMetrics();
+          var newBuild = {
+            id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            engineId: engine.id,
+            engineName: engine.name,
+            brand: engine.brand,
+            family: engine.family,
+            swapLabel: resolveSwapLabel(engine),
+            cylinders: state.cylinders,
+            baseBoreIn: state.baseBoreIn,
+            overboreIn: state.overboreIn,
+            effectiveBoreIn: metrics.effectiveBoreIn,
+            strokeIn: state.strokeIn,
+            cid: metrics.cid,
+            cc: metrics.cc,
+            liters: metrics.liters,
+            boreStrokeRatio: metrics.boreStrokeRatio,
+            deltaVsStockCid: metrics.deltaCid,
+            createdAt: Date.now(),
+          };
+          state.comparisonBuilds.push(newBuild);
+          persistComparison();
+
+          state.addedFeedback = true;
+          if (state.addedFeedbackTimer) {
+            window.clearTimeout(state.addedFeedbackTimer);
+          }
+          state.addedFeedbackTimer = window.setTimeout(function () {
+            state.addedFeedback = false;
+            renderOverboreControls(getMetrics());
+          }, 1600);
+
+          renderHeader();
+          renderOverboreControls(metrics);
+          renderComparisonPanel();
+        }
+
+        function handleLoadBuild(buildId) {
+          var build = state.comparisonBuilds.find(function (b) {
+            return b.id === buildId;
+          });
+          if (!build) return;
+
+          var engine = FORD_ENGINES.find(function (e) {
+            return e.id === build.engineId;
+          });
+          var targetEngine = engine || getSelectedEngine();
+
+          if (engine) {
+            state.selectedEngineId = engine.id;
+            state.selectedBrand = engine.brand;
+            if (state.selectedType !== 'All' && engine.family !== state.selectedType) {
+              state.selectedType = engine.family;
+            }
+          }
+
+          state.baseBoreIn = build.baseBoreIn;
+          state.overboreIn = build.overboreIn;
+          state.strokeIn = build.strokeIn;
+          state.cylinders = build.cylinders;
+
+          if (Math.abs(build.strokeIn - targetEngine.strokeIn) < 0.0005) {
+            state.activeCrankSwapId = 'stock';
+          } else {
+            var matchedCrank = targetEngine.crankSwaps.find(function (s) {
+              return Math.abs(s.strokeIn - build.strokeIn) < 0.0005;
+            });
+            state.activeCrankSwapId = matchedCrank ? matchedCrank.id : 'custom';
+          }
+
+          if (Math.abs(build.baseBoreIn - targetEngine.boreIn) < 0.0005) {
+            state.activeBoreSwapId = 'stock';
+          } else {
+            var matchedBore = targetEngine.boreSwaps.find(function (s) {
+              return Math.abs(s.boreIn - build.baseBoreIn) < 0.0005;
+            });
+            state.activeBoreSwapId = matchedBore ? matchedBore.id : 'custom';
+          }
+
+          renderAll();
+          var calcEl = document.getElementById('calculator');
+          if (calcEl && calcEl.scrollIntoView) {
+            calcEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+
+        function handleRemoveBuild(buildId) {
+          state.comparisonBuilds = state.comparisonBuilds.filter(function (b) {
+            return b.id !== buildId;
+          });
+          persistComparison();
+          renderHeader();
+          renderComparisonPanel();
+        }
+
+        function handleClearComparison() {
+          state.comparisonBuilds = [];
+          persistComparison();
+          renderHeader();
+          renderComparisonPanel();
+        }
+
+        function fallbackCopyText(text) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (!ok) {
+            throw new Error('execCommand copy failed');
+          }
+        }
+
+        function setCopyStatus(status, timeoutMs) {
+          state.copyStatus = status;
+          if (state.copyTimer) {
+            window.clearTimeout(state.copyTimer);
+          }
+          renderComparisonPanel();
+          if (timeoutMs > 0) {
+            state.copyTimer = window.setTimeout(function () {
+              state.copyStatus = 'idle';
+              renderComparisonPanel();
+            }, timeoutMs);
+          }
+        }
+
+        function handleCopyComparison() {
+          if (state.comparisonBuilds.length === 0) return;
+          var text = formatComparisonClipboardText(state.comparisonBuilds, state.unit);
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                setCopyStatus('copied', 2400);
+              })
+              .catch(function () {
+                try {
+                  fallbackCopyText(text);
+                  setCopyStatus('copied', 2400);
+                } catch (e) {
+                  setCopyStatus('error', 3000);
+                }
+              });
+          } else {
+            try {
+              fallbackCopyText(text);
+              setCopyStatus('copied', 2400);
+            } catch (e) {
+              setCopyStatus('error', 3000);
+            }
+          }
+        }
+
+        // =====================================================================
+        // BIND EVENTS
+        // =====================================================================
+        function bindEvents() {
+          dom.themeToggleBtn.addEventListener('click', function () {
+            state.isDark = !state.isDark;
+            persistTheme();
+            renderHeader();
+          });
+
+          dom.resetBtnLeft.addEventListener('click', handleReset);
+          dom.resetBtnRight.addEventListener('click', handleReset);
+
+          dom.brandSelect.addEventListener('change', function (e) {
+            state.selectedBrand = e.target.value;
+            var firstMatch = FORD_ENGINES.find(function (eng) {
+              return (
+                eng.brand === state.selectedBrand &&
+                (state.selectedType === 'All' || eng.family === state.selectedType)
+              );
+            });
+            if (firstMatch && firstMatch.id !== state.selectedEngineId) {
+              selectEngine(firstMatch);
+            } else {
+              renderEngineSelectors(getSelectedEngine());
+            }
+          });
+
+          dom.typeSelect.addEventListener('change', function (e) {
+            var nextType = e.target.value;
+            state.selectedType = nextType;
+            var current = getSelectedEngine();
+            if (nextType !== 'All' && current.family !== nextType) {
+              var firstMatch = FORD_ENGINES.find(function (eng) {
+                return eng.brand === state.selectedBrand && eng.family === nextType;
+              });
+              if (firstMatch) {
+                selectEngine(firstMatch);
+                return;
+              }
+            }
+            renderEngineSelectors(current);
+          });
+
+          dom.modelSelect.addEventListener('change', function (e) {
+            var found = FORD_ENGINES.find(function (eng) {
+              return eng.id === e.target.value;
+            });
+            if (found) {
+              selectEngine(found);
+            }
+          });
+
+          dom.boreDecBtn.addEventListener('click', function () {
+            stepDimension(state.baseBoreIn, -0.01, -0.25, 0.5, 10, handleBaseBoreChange);
+          });
+          dom.boreIncBtn.addEventListener('click', function () {
+            stepDimension(state.baseBoreIn, 0.01, 0.25, 0.5, 10, handleBaseBoreChange);
+          });
+          dom.baseBoreInput.addEventListener('input', function (e) {
+            var parsed = parseFloat(e.target.value);
+            if (!Number.isNaN(parsed) && parsed > 0) {
+              var inches = state.unit === 'imperial' ? parsed : mmToIn(parsed);
+              if (inches >= 0.5 && inches <= 10) {
+                handleBaseBoreChange(inches);
+              }
+            }
+          });
+          dom.baseBoreInput.addEventListener('blur', function () {
+            dom.baseBoreInput.value = toDisplayLen(state.baseBoreIn, state.unit, 3, 2);
+          });
+
+          dom.strokeDecBtn.addEventListener('click', function () {
+            stepDimension(state.strokeIn, -0.025, -0.5, 0.5, 10, handleStrokeChange);
+          });
+          dom.strokeIncBtn.addEventListener('click', function () {
+            stepDimension(state.strokeIn, 0.025, 0.5, 0.5, 10, handleStrokeChange);
+          });
+          dom.strokeInput.addEventListener('input', function (e) {
+            var parsed = parseFloat(e.target.value);
+            if (!Number.isNaN(parsed) && parsed > 0) {
+              var inches = state.unit === 'imperial' ? parsed : mmToIn(parsed);
+              if (inches >= 0.5 && inches <= 10) {
+                handleStrokeChange(inches);
+              }
+            }
+          });
+          dom.strokeInput.addEventListener('blur', function () {
+            dom.strokeInput.value = toDisplayLen(state.strokeIn, state.unit, 3, 2);
+          });
+
+          dom.cylindersSelect.addEventListener('change', function (e) {
+            state.cylinders = Number(e.target.value);
+            var engine = getSelectedEngine();
+            var metrics = getMetrics();
+            renderBaseInputs(engine);
+            renderInstrumentMetrics(metrics);
+          });
+
+          dom.unitImperialBtn.addEventListener('click', function () {
+            if (state.unit !== 'imperial') {
+              state.unit = 'imperial';
+              persistUnit();
+              renderAll();
+            }
+          });
+          dom.unitMetricBtn.addEventListener('click', function () {
+            if (state.unit !== 'metric') {
+              state.unit = 'metric';
+              persistUnit();
+              renderAll();
+            }
+          });
+
+          dom.crankSwapSelect.addEventListener('change', function (e) {
+            var swapId = e.target.value;
+            var engine = getSelectedEngine();
+            if (swapId === 'stock') {
+              state.strokeIn = engine.strokeIn;
+              state.activeCrankSwapId = 'stock';
+            } else {
+              var swap = findSwap(engine.crankSwaps, swapId);
+              if (!swap) return;
+              state.strokeIn = swap.strokeIn;
+              state.activeCrankSwapId = swap.id;
+            }
+            var metrics = getMetrics();
+            renderBaseInputs(engine);
+            renderInstrumentMetrics(metrics);
+            renderSwapControls(engine);
+          });
+
+          dom.boreSwapSelect.addEventListener('change', function (e) {
+            var swapId = e.target.value;
+            var engine = getSelectedEngine();
+            if (swapId === 'stock') {
+              state.baseBoreIn = engine.boreIn;
+              state.activeBoreSwapId = 'stock';
+            } else {
+              var swap = findSwap(engine.boreSwaps, swapId);
+              if (!swap) return;
+              state.baseBoreIn = swap.boreIn;
+              state.activeBoreSwapId = swap.id;
+            }
+            var metrics = getMetrics();
+            renderBaseInputs(engine);
+            renderInstrumentMetrics(metrics);
+            renderSwapControls(engine);
+            renderOverboreControls(metrics);
+          });
+
+          dom.overborePresetGrid.addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-overbore]');
+            if (!btn) return;
+            var val = parseFloat(btn.getAttribute('data-overbore'));
+            if (!Number.isNaN(val)) {
+              handleOverboreChange(val);
+            }
+          });
+
+          dom.customOverboreInput.addEventListener('input', function (e) {
+            var raw = e.target.value;
+            if (raw.trim() === '' || raw === '.') {
+              handleOverboreChange(0);
+              return;
+            }
+            var parsed = parseFloat(raw);
+            if (!Number.isNaN(parsed) && parsed >= 0) {
+              var inches = state.unit === 'imperial' ? parsed : mmToIn(parsed);
+              if (inches <= 1.0) {
+                handleOverboreChange(inches);
+              }
+            }
+          });
+          dom.customOverboreInput.addEventListener('blur', function () {
+            dom.customOverboreInput.value = toDisplayLen(state.overboreIn, state.unit, 3, 2);
+          });
+
+          dom.clearOverboreBtn.addEventListener('click', function () {
+            handleOverboreChange(0);
+          });
+
+          dom.addComparisonBtn.addEventListener('click', handleAddToComparison);
+          dom.copyComparisonBtn.addEventListener('click', handleCopyComparison);
+          dom.clearComparisonBtn.addEventListener('click', handleClearComparison);
+
+          dom.comparisonBody.addEventListener('click', function (e) {
+            var loadBtn = e.target.closest('button[data-load-id]');
+            if (loadBtn) {
+              handleLoadBuild(loadBtn.getAttribute('data-load-id'));
+              return;
+            }
+            var removeBtn = e.target.closest('button[data-remove-id]');
+            if (removeBtn) {
+              handleRemoveBuild(removeBtn.getAttribute('data-remove-id'));
+            }
+          });
+        }
+
+        // =====================================================================
+        // INITIALIZE
+        // =====================================================================
+        persistTheme();
+        populateStaticSelects();
+        bindEvents();
+        renderAll();
+      })();
+    </script>
+    <script src="../shared-menu.js" data-base=".." data-skip-theme="true" defer></script>
+  </body>
+</html>

@@ -1,5 +1,123 @@
 [
   {
+    "id": "2026-12-25",
+    "date": "2026-12-25",
+    "sections": [
+      {
+        "title": "Driveshaft Angle Calculator",
+        "items": [
+          "Converted Driveshaft Angle Calculator to static HTML, CSS, and JS for GitHub Pages.",
+          "Added hub integration (shared sidebar menu via shared-menu.css / shared-menu.js with data-base=\"..\", light/dark theme toggle synced to localStorage['fva-theme'], and theme-aware CAD canvas rendering with MutationObserver).",
+          "Added multi-size favicons, apple-touch-icon, description, and Open Graph metadata referencing driveshaft-angle-calculator-v0/icons/.",
+          "Added localStorage persistence (driveshaft_calc_v0_state_v1), shareable URL-hash presets, Copy Summary (with HTTP clipboard fallback), Print setup sheet (@media print), Reset button, Escape-to-close on the guide modal, and toast feedback notifications.",
+          "Added Saved Build Slots with localStorage persistence (driveshaft_calc_v0_slots_v1), Load/Update/Delete confirmations, and side-by-side comparison table highlighting best cancellation error and highest safe whip speed.",
+          "Added Imperial / Metric unit toggle (in / MPH vs. mm / km/h) converting inputs, readouts, Fix Advisor shims, summaries, and saved-slot comparisons while keeping canonical internal math.",
+          "Fixed Print-then-Cancel CAD canvas distortion using ResizeObserver, print media-query listener, matched rect sizing, and delayed post-afterprint redraws.",
+          "Ported ECID V3 PC Display Size Preview dropdown and overlay (preview-devices.json enabled for testing).",
+          "Added interactive hover tooltips on all CAD joint X markers and badges showing why a joint is flagged and the exact fix action needed.",
+          "Added researched Stock SN95/Foxbody (4-Link OEM, now default preset: 3.0° trans down, 1.5° shaft down, 2.5° pinion up, 3.0\" x 0.065\" steel, 45.5\" C-to-C, 3.27 gear, 25.7\" tire, rubber bushings) and Classic Leaf-Sprung Street (OEM: 3.0°/1.5°/3.0°, 2.75\" x 0.065\" steel, 50.5\" C-to-C, 3.08 gear, 26\" tire) presets.",
+          "Added per-control Reset buttons (↺) returning individual groups to the active preset/scenario default, and improved Static Ghost Overlay visibility with a higher-contrast STATIC tag plus live explanatory status hint.",
+          "Polished mobile and foldable layouts (Galaxy Z Fold 6 Closed/Open and iPhone 14 Pro Portrait/Landscape): un-stuck header on <= 1100px, converted presets bar to a single-row horizontally scrollable strip on mobile/short landscape, tightened responsive canvas heights, made CAD driveline geometry and labels scale proportionally on narrow screens without clipping, and left preview-devices.json enabled for testing.",
+          "Added Export CSV (selected comparison or all saved slots, unit-aware), Export JSON backup, and Import JSON restore for Saved Build Slots.",
+          "Added touch-friendly tap-to-pin/dismiss joint fix tooltips (with larger 30px hit targets, live updates while pinned, close button, and Escape support) and switched the canvas legend prompt automatically to \"Tap any joint X for fix details\" on touch and mobile viewports.",
+          "Disabled the PC Display Size Preview dropdown (preview-devices.json set to enabled: false) for release."
+        ]
+      },
+      {
+        "title": "Engine CID Calculator",
+        "items": [
+          "Updated ECID V3 mobile-only collapsing (<= 768px) to collapse the 4 entire top-level section cards (Engine Selection, Calculator & Swaps, Rod & Piston Kinematics, and Build Comparison, alongside Power Estimator) with compact active-engine/CID summaries while leaving inner sub-sections open inside each card (first 3 cards open by default, Build Comparison and Power Estimator collapsed; persisted in localStorage['ecid_v3_mobile_sections']; desktop and tablet stay fully expanded).",
+          "Renamed ECID V3 localStorage keys from legacy ford_cid_* to ecid_v3_* (ecid_v3_comparison_builds, ecid_v3_comparison_page_names, ecid_v3_comparison_page_baselines, ecid_v3_unit, ecid_v3_mobile_sections) and removed the legacy ford_cid_theme_v1 fallback (no migration)."
+        ]
+      },
+      {
+        "title": "Website Hub",
+        "items": [
+          "Added Driveshaft Angle Calculator (driveshaft-angle-calculator-v0/, v0.6.2) as an active featured app in apps.json with multi-size icon paths.",
+          "Made apps.json the single master source for app versions across the sidebar menu (including Legacy Apps) and in-app badges: shared-menu.js now matches menu.json entries to apps.json by appId/id or href directory and auto-updates any [data-fva-version] badges; removed duplicate version fields from menu.json Legacy Apps entries.",
+          "Increased homepage app card version badge size, weight, padding, and contrast (.meta-version: 0.85rem, font-weight 600, var(--text-body)) for better readability."
+        ]
+      },
+      {
+        "title": "Parametric Part Studio",
+        "items": [
+          "Wired the header version badge (.pps-badge) with data-fva-version=\"parametric-part-studio\" so it automatically stays synced with apps.json."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23",
+    "date": "2026-12-23",
+    "sections": [
+      {
+        "title": "Engine CID Calculator",
+        "items": [
+          "Added cross-page build comparison (Compare Selected) in ECID V3: click Compare on any saved build across any pages (e.g., #1 on Page 1 and #10 on Page 2) and open the Compare Selected tab to inspect only those builds side by side with recalculated high/low highlights, deltas against the first selected build, source page tags, and Clear Selection.",
+          "Added Set Baseline promotion inside Compare Selected view, scoped Save to Clipboard and Export CSV to the selected builds when Compare Selected is active (preserving original build numbers and delta baseline header), and locked comparison build columns to uniform Page 1 widths using table-layout: fixed and a dynamic colgroup so partial pages and selected views never stretch unevenly.",
+          "Increased ECID V3 HARD_MAX_COMPARISON_BUILDS from 32 to 38 and added the JSON-configurable PC Display Size Preview dropdown and overlay (preview-devices.json with enabled: true) to ECID V3 for quick testing on phone and foldable screen sizes.",
+          "Enabled Set Baseline on every comparison page in ECID V3 (persisted per page in localStorage['ford_cid_comparison_page_baselines_v1']) so each page can choose its own baseline build for delta calculations independently, updating column tags, delta row headers, and page-delete shifts cleanly.",
+          "Completed Power Estimator overhaul & engine expansion in ECID V3: hid Boost Pressure when Naturally Aspirated, added Intercooled toggle and Aluminum/Cast Iron Head Material selector, calibrated Fuel Knock & Compatibility math (base NA 87+(CR-9)*2.5, 0.45 vs 0.85 AKI/psi boost, head/delivery modifiers, W/M +5.5 pts max, Safe >= 0 / Borderline -2..0 / Knock Risk < -2), removed Nitrous from the Aspiration dropdown into its own stackable N2O panel (usable with NA/Turbo/Supercharged), replaced standalone Meth/Nitro Mix with a Methanol/Nitromethane blend panel (presets + custom slider), added Diesel/Biodiesel fuels with Cetane & Compression Ignition display, split Build/Cam & Head Tier into modular Head/Breathing + Cam Profile dropdowns (and Diesel Tune/Fueling tiers in Diesel mode), fixed per-engine factory default Fuel Delivery / Aspiration / Fuel Type / Intercooled / Head Material (including all 7 Power Strokes defaulting to Turbo + DI + ULSD + Intercooled), and added 23 Ford I4, I6, and V6 engine presets (103 total engines across 17 families).",
+          "Added Quick Build Recipes in presets.json for all 23 new Ford I4, I6, and V6 engines, added a Heads / Cooling / Fuel comparison row plus Head Material, Intercooled, Fuel Type, and Nitrous (HP) columns to Clipboard and CSV exports in ECID V3, and fixed missing pinHeightIn, deckSwaps, and boreSwaps.boreIn normalization for all 23 new I4/I6/V6 engine entries in data.js so selecting any of them renders cleanly without console errors.",
+          "Added a Build / Cam row to the ECID V3 Comparison Table (showing Head/Breathing + Cam Profile, or Diesel Tune / Fueling tier for Diesel builds) next to Heads / Cooling / Fuel, and split the grouped Inline-4 (I4), Inline-6 (I6), and V6 engines into their proper Ford engine families (Pinto / EAO, Lima, Duratec, EcoBoost, Thriftpower Six, Big Six, Cologne, Vulcan, Essex, and Cyclone — 24 total families).",
+          "Expanded the Duratec and EcoBoost families in ECID V3 with 8 new engine presets and Quick Build Recipes (111 total engines): 1.5L, 1.6L, 2.0L, and 2.5L Duratec I4, plus 1.0L EcoBoost I3 (Fox), 1.5L EcoBoost I3 (Dragon), 1.5L EcoBoost I4 (Sigma), and 1.6L EcoBoost I4 (Sigma).",
+          "Added Ford Zetec (1.8L, 2.0L, 2.0L SVT Focus) and Duratec V6 (2.5L, 2.5L SVT Contour, 3.0L Noble M400) families (117 total engines across 26 families), expanded crank swaps, bore swaps, and Quick Build Recipes across all newly added engine families (EXTRA_SWAPS + 2+ recipes per engine), and recalibrated Fuel Knock & Compatibility math (base NA 87+(CR-9.5)*2.2, 0.35 AKI/psi intercooled vs 0.85 non-intercooled, Cast Iron +2.0, Direct Injection -3.0) so factory turbo/DI engines like the 2.3L Lima Turbo SVO (91.0 AKI) and 2.3L EcoBoost (90.3 AKI) recommend realistic pump fuel instead of 100 Octane.",
+          "Merged Duratec V6 into the Duratec engine family (25 total families, Duratec now includes 8 I4/V6 engines starting 1994) and updated default fuel on high-CR (>= 10.5:1) NA presets (1.5L/1.6L/2.0L Duratec and 3.5L/3.7L Cyclone) from 87 AKI to 91 AKI so they default to Safe at full timing.",
+          "Updated the 14 remaining borderline/knock-risk 87 AKI NA engine presets (12 switched to 89 AKI, plus 240 Big Six and 4.0L Cologne switched to 91 AKI) so factory stock presets default to Safe at full timing.",
+          "Updated the final 12 high-compression factory presets (Boss 302, 427/428 FE, 429, Voodoo, Aluminator -> 93 AKI; 406/427 LR/MR/HR/TP/SOHC -> 100 Oct) so all presets default to Safe or Compression Ignition, and added the complete Australian Ford Barra inline-6 Engine Family (Barra 182, 190, 195, 240T, 245T, 270T, 310T, 325T — 125 total engines across 26 families) with Spool/Nitto billet stroker & destroke crank swaps, Atomic/Bullet 93-95 mm big-bore swaps, aftermarket block deck heights (Atomic iron, Bullet billet std/tall-deck), and 16 Quick Build Recipes.",
+          "Added the dedicated LPG Barra variants (Barra E-Gas \"Green Top\" at 10.7:1 CR and Barra EcoLPi liquid-injection at 12.0:1 CR) inside the Barra family with full swaps and 4 Quick Build Recipes (127 total engines across 26 families, 10 Barra variants).",
+          "Added LPG / Autogas Propane (~106 Oct, 1.25x flow) to FUEL_TYPES in calculations.js (appended at the end to preserve existing URL-hash fuel indices) and switched Barra E-Gas and Barra EcoLPi to default to LPG.",
+          "Excluded LPG (isLpg: true) from gasoline/alcohol minSafeFuel recommendations unless LPG is already selected, so 105.1-106.0 AKI gasoline builds recommend E90/E98 instead of LPG / Propane.",
+          "Grouped LPG / Autogas Propane into its own Alternative Fuels (LPG) optgroup inside the ECID V3 Fuel Type dropdown.",
+          "Added 73 more Quick Build Recipes across 72 engines (2 for FE 390 and 1 each for every 2-recipe engine) so all 127 Ford engines in ECID V3 now have at least 3-4 curated recipes."
+        ]
+      },
+      {
+        "title": "Website Hub",
+        "items": [
+          "Updated all references from engine-cid-calculator/ to engine-cid-calculator-v3/ across apps.json (href, sourceUrl, and icon paths), downloads.json (icon paths), and README.md.",
+          "Copied all files and icons from engine-cid-calculator-v3/ into engine-cid-calculator-v2/ as the baseline snapshot for Legacy Engine CID Calculator V2.",
+          "Isolated localStorage keys (and V2's preset schema) across LECID V0 (lecid_v0_*), LECID V1 (lecid_v1_*), and LECID V2 (lecid_v2_*, keeping shared fva-theme without V3's legacy fallback) so none of them overwrite ECID V3 data.",
+          "Added a data-driven Legacy Apps section to the sidebar menu above Changelog (via section grouping, responsive icons, and active-page highlighting in shared-menu.js and menu.json) listing Engine CID Calculator V0, V1, and V2.",
+          "Made the Legacy Apps sidebar section collapsible (default collapsed, persists in localStorage, auto-expands when viewing a legacy build) and added amber Legacy banners inside LECID V0, V1, and V2 linking back to the hub (V0/V1) and directly to ECID V3.",
+          "Added the shared navigation sidebar menu (#appMenuToggle, shared-menu.css, shared-menu.js with data-skip-theme=\"true\") to LECID V0 and V1 so all versions have sidebar navigation while keeping their isolated theme storage.",
+          "Removed the Back to Hub button from V0 and V1 Legacy banners so V0, V1, and V2 share the same compact banner layout, and added version pill badges (V0/V1/V2) plus hover tooltips to menu.json Legacy Apps entries in shared-menu.js and shared-menu.css.",
+          "Added version pill badges and hover tooltips from apps.json to the active Apps entries in shared-menu.js so the entire sidebar shares one consistent style, and widened .fva-sidebar to min(340px, 88vw) in shared-menu.css to prevent label truncation.",
+          "Updated the Legacy Apps version pills in menu.json from V0/V1/V2 to semantic versions (v0.2.0, v1.3.4, v2.5.0) matching apps.json."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-22",
+    "date": "2026-12-22",
+    "sections": [
+      {
+        "title": "Parametric Part Studio",
+        "items": [
+          "Integrated Online3DViewer's MIT-licensed export engine locally under vendor/o3dv/ (zero-build, 100% offline) with a new Export 3D Model modal supporting STL (Binary/ASCII), GLB, glTF 2.0 (+ .bin), OBJ (+ .mtl), PLY (Binary/ASCII), OFF, and BIM JSON.",
+          "Added Z-Up / Y-Up orientation (right-handed +90° X rotation for Z-Up preserving watertight outward winding), mm / in / m unit scaling, PBR material export, multi-file reference renaming, and live filename / triangle-count preview.",
+          "Merged exported sub-meshes into a single body named after the exported filename (preserving per-triangle materials/colors) across GLB, glTF, OBJ, BIM, STL, PLY, and OFF, and automatically bundled companion files (.obj + .mtl, .gltf + .bin) into a single zero-dependency .zip download.",
+          "Updated the Export 3D Model modal attribution text to \"Powered by Online3DViewer's export engine (MIT License).\" with a centered blue clickable link to https://3dviewer.net/.",
+          "Improved mobile/iPhone viewer layout: defaulted the Controls bar to collapsed on narrow screens, rebuilt the expanded Controls bar into clean 2×2 wrapped grids so nothing clips off-screen, sized the viewport with dynamic dvh units and a compact gizmo/HUD, respected safe-area insets, added a bottom-right fullscreen viewer toggle (CSS full-screen that works on iOS Safari), and fixed touch sliders interrupting drags by guarding active slider drags against iOS focus loss and adding touch-action/larger thumbs.",
+          "Separated the Controls bar into compact Material, Tools, and Shading tabs on mobile (portrait <= 768px and short landscape phones <= 520px height) while keeping all three sections visible together on desktops, laptops, and tablets, and unified all sliders to match the Split Angle slider style (amber progress fill, light neutral track, and slate/ringed thumb).",
+          "Fixed mobile landscape layout bugs: single-row compact header, full-height landscape viewport, 1×4 compact Material/Tools rows, safe-area inset margins preventing right-edge clipping, and hiding the fullscreen icon while Controls are expanded.",
+          "Fixed landscape fullscreen clipping and camera centering on iOS (replaced 100vw/100vh with inset-based fixed sizing, added safe-area offsets, and synced WebGL resize on orientationchange/visualViewport), and added a JSON-configurable PC Display Preview dropdown (preview-devices.json) supporting Desktop 1920×1080, iPhone 14 Pro Portrait/Landscape, and Galaxy Z Fold 6 Closed/Open with Rotate and one-flag release disable.",
+          "Fixed header crowding and overlap on Galaxy Z Fold 6 (Closed 368×904 and Open 707×823) and narrow desktop widths (~1024–1180px): restored the v1.0.0 version badge across all screen sizes (inline on desktop, landscape phones, and Fold 6 Open with tightened button spacing; neatly stacked beneath the title on narrow cover screens <= 640px), switched mobile header columns to minmax(0, 1fr) auto with ellipsis-safe titles, tightened <= 400px cover-screen spacing/font/button sizes, and adjusted the <= 1180px header grid so tabs and action buttons never collide.",
+          "Fixed the Export 3D Model modal being cropped on short landscape phones (e.g., iPhone 14 Pro 852×393) by adding dvh max-height, pinned header/footer, internal body scrolling, and compact landscape spacing, and scoped mobile icon-only button rules to .pps-header-actions so the full \"Download\" button label displays across every screen size.",
+          "Fixed sliders (e.g., Thread Length) leaving the model stuck without Edge Split after dragging by adding window-level release listeners and a 160ms trailing upgrade commit back to full-resolution Edge Split normals while keeping smooth drag performance; added a \"Surface Shading\" toggle (\"Smooth\" default vs \"Crisp Edges\") in the Export 3D Model modal so users can choose smooth or split-normal exports regardless of viewport shading, and ensured Smooth exports always rebuild continuous un-split normals.",
+          "Moved the Display Units (in / mm) switcher out of the Part Generator header and inside each collapsible part menu (Thread-to-Hose-Barb, AN Hex Flare Cap, and Inverted Flare → AN) for cleaner grouping.",
+          "Added 6 new parametric AN fittings under \"AN & Flare Fittings\": Reusable AN Swivel Hose End (multi-body: 3 separate non-fused parts — Hose Socket, Nipple/Cutter/Tube, and Swivel B-Nut — with all 8 bend angles 0°–180°, print clearance, Assembled/Exploded/Print Plate layouts, and multi-body or per-part export), AN Y-Block Fitting, AN Tee Fitting (AN824), AN Cross Fitting (AN827), AN Distribution Block (ORB/NPT fuel/oil log manifold), and AN Hose Finisher Clamp (with optional 3D-print flex slot).",
+          "Rebuilt AN Distribution Block, AN Y-Block, AN Tee (AN824), and AN Cross (AN827) with real open perforated port holes, internal UNF/NPT threads, and true analytical hollow intersecting bores (no plugged walls or fake black disks): redesigned Y-Block as a 60° symmetric billet pentagon matching reference specs, redesigned Tee & Cross to default to authentic forged AN824 (raised T-pad) / AN827 (raised circular pad) geometry with open saddle intersections, and added the new multi-body AN Swivel Parallel Y-Block (2 separate parts: Swivel B-Nut & parallel dual-AN Y-Block body).",
+          "Replaced staircase saddle clipping on AN824 Tee and AN827 Cross with exact critical-angle analytical saddle seams, added watertight tapered annular shoulder caps sealing every hub barrel flush into its male AN thread shank, embedded forged embossed pads cleanly inside the barrel, and redesigned both Y-Blocks (60° Billet Y-Block and Swivel Parallel Y-Block) with smooth multi-segment rounded billet bevels, rounded shield/lower-shoulder profiles, snug parallel port spacing, and machined swivel neck groove collars matching reference photos.",
+          "Rounded the outer corner vertices on both Y-Blocks (added reusable makeRoundedPolygonShape helper) to eliminate sharp miter ridges, removed the tiny inlet-collar rim speck on the 60° Billet Y-Block front face, and widened/aligned the Swivel Parallel Y-Block bottom landing so the cylindrical swivel neck exits cleanly with zero crescent pokethrough.",
+          "Rebuilt both Y-Blocks (60° Billet AN Y-Block and AN Swivel Parallel Y-Block) as true hollow open-channel assemblies (front/back rounded cap plates placed strictly outside the bore Z-plane plus solid left/right/center divider wings leaving real unobstructed fluid channels between all 3 ports), mounted male AN ports flush on flat faces with watertight tapered shoulder caps (eliminating protruding boss rims and collar gaps), and kept smooth rounded billet corners.",
+          "Removed the AN Y-Block Fitting, AN Swivel Parallel Y-Block, and AN Hose Finisher Clamp from Parametric Part Studio (part registry, inspector panels, serializer, state handlers, unused specs/helpers, and standalone CAD modules)."
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-21",
     "date": "2026-12-21",
     "sections": [
@@ -13,10 +131,26 @@
         ]
       },
       {
+        "title": "Parametric Part Studio",
+        "items": [
+          "Ported Parametric Part Studio v1 to zero-build static HTML, CSS, and ES modules with locally vendored Three.js 0.187.0 (100% offline, GitHub Pages compatible).",
+          "Included all three parametric part generators (Thread-to-Hose-Barb Adapter, AN Hex Flare Cap, and Inverted Flare to AN Adapter with 0°–180° bends, swivel collar, and mock-up envelope mode), Clearance/Tolerance presets, and Edge Finish (chamfer/fillet + 3D edge picking).",
+          "Included interactive 3D studio viewport (RoomEnvironment lighting, Cutaway, Wireframe, Shade Smooth/Edge Split, Material Finishes, camera presets, Measure tool with caliper/angle/cylinder detection), searchable Engineering Reference Data Tables, JSON preset import/export, binary STL export, shared sidebar menu, unified Light/Dark theme, and multi-size favicons.",
+          "Polished studio UI for 1920×1080 displays: switched Part Generator to a categorized dropdown, centered \"3D Studio\" / \"Data Tables\" tabs with underline indicator in the header, added sliders beneath every adjustable numeric input, made all inspector categories collapsible, added a Hide/Show Selected Edges toggle in Edge Finish, enlarged the inspector & controls, and improved Light Mode 3D viewport background/grid contrast.",
+          "Redesigned the bottom Viewport Bar into a collapsible 3-row floating bar (Hide Controls / Show Viewport Bar toggle, camera presets + reset + material swatches, tool toggles, and Shade Smooth / Edge Split / Split Angle controls), added an interactive Blender-style top-right 3D orientation gizmo (click to align, drag to orbit, full hover backdrop ring, negative-axis hover labels, and Blender-style tooltip placed below the gizmo), and redesigned Data Tables into clean single-table tabs with series filter, search, Download Dictionary JSON, and Load actions jumping straight into 3D Studio.",
+          "Moved Clearance / Tolerance above the part parameters, made each part section (such as Thread-to-Hose-Barb) collapsible while keeping Reset accessible, and eliminated slider drag lag by caching shared PBR materials, pausing shadow-map auto-updates during drags, using lightweight preview tessellation while dragging (full high-res + Edge Split on release), switching to demand-driven viewport rendering, removing heavy backdrop-filter blurs over the WebGL canvas, and optimizing edge-split normal updates.",
+          "Renamed Show Viewport Bar to Show Controls, removed the redundant camera preset buttons and reset icon from the bottom Controls bar, preserved the Hide/Show Selected Edges toggle state when entering and exiting Edges pick mode (now hidden by default), fixed the hex corner fillet geometry to produce smooth tangent rounded corners instead of flat-face notches, fixed a missing generateShoulderChamfer import that broke Barb-to-Hex Shoulder chamfering, isolated Barb-to-Hex Shoulder sizing from unrelated edge finishes, tightened Through-Bore slider bounds to the physical bore range, and aligned inline per-field reset icons flush at the right edge next to the spinner arrows.",
+          "Fixed smooth shading getting stuck on low-poly drag preview after releasing sliders, raised radial cylinder resolution to 72 segments with welded 0/2π seams, closed all helical thread meshes into watertight manifolds, and fixed the mirrored Y/Z winding bug in binary STL export using a right-handed +90° X rotation.",
+          "Eliminated hex face starburst streaks and UV-seam creases by removing polar-UV anisotropy/radial bump distortion, matching inscribed-circle lathe chamfer radii across hex collars, and raising hex radial resolution to 120 segments.",
+          "Removed the Shade Smooth toggle from the bottom Controls bar and kept smooth shading permanently enabled (including on imported JSON presets)."
+        ]
+      },
+      {
         "title": "Website",
         "items": [
+          "Activated Parametric Part Studio on the home page and sidebar menu (apps.json).",
           "Separated changelog.json and the Changelog modal into grouped sections (such as Engine CID Calculator and Website) so updates are clearly organized by what they apply to.",
-          "Added multi-size app icon support via an optional icons map in apps.json with responsive srcset/sizes rendering on home page cards and in the sidebar menu, plus multi-size favicons and apple-touch-icon links."
+          "Added multi-size app icon support via an optional icons map in apps.json and downloads.json with responsive srcset/sizes rendering on home cards, sidebar, and downloads modal, plus multi-size favicons and apple-touch-icon links."
         ]
       }
     ]

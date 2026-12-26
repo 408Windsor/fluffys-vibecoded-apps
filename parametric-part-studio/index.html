@@ -1,11 +1,378 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parametric Part Studio</title>
-<!--     <link rel="icon" href="./icons/parametric-part-studio.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script type="module" src="./app.js"></script> -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parametric Part Studio — Parametric CAD Part Generator</title>
+  <link rel="icon" href="./icons/parametric-parts-studio-48x48.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/parametric-parts-studio-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/parametric-parts-studio-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/parametric-parts-studio-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/parametric-parts-studio-180x180.png" />
+  <meta
+    name="description"
+    content="Parametric CAD part generator for thread-to-hose-barb fittings, AN 37-degree flare caps, and SAE 45-degree inverted flare to AN adapters (0°–180° bends, swivel collars, and binary STL export)."
+  />
+  <meta property="og:title" content="Parametric Part Studio — Parametric CAD Part Generator" />
+  <meta
+    property="og:description"
+    content="Parametric CAD part generator for thread-to-hose-barb fittings, AN 37-degree flare caps, and SAE 45-degree inverted flare to AN adapters."
+  />
+  <meta property="og:type" content="website" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/examples/jsm/controls/OrbitControls.js": "./vendor/three/controls/OrbitControls.js",
+        "three/examples/jsm/environments/RoomEnvironment.js": "./vendor/three/environments/RoomEnvironment.js"
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fva-theme") || localStorage.getItem("pps-studio-theme") || localStorage.getItem("sc-fitting-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="../shared-menu.css" />
 </head>
+<body>
+  <div class="pps-shell">
+    <!-- Top Studio Header (3-column: Brand | Centered Tabs | Actions) -->
+    <header class="pps-header">
+      <div class="pps-header-left">
+        <button
+          id="appMenuToggle"
+          class="pps-icon-btn"
+          type="button"
+          aria-label="Open menu"
+          title="Menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="pps-brand">
+          <h1 class="pps-title">Parametric Part Studio</h1>
+          <span class="pps-badge" data-fva-version="parametric-part-studio">v1.0.0</span>
+        </div>
+      </div>
+
+      <nav class="pps-header-center" aria-label="Workspace view">
+        <button id="tabStudioBtn" type="button" class="pps-underline-tab is-active">3D Studio</button>
+        <button id="tabTablesBtn" type="button" class="pps-underline-tab">Data Tables</button>
+      </nav>
+
+      <div class="pps-header-actions">
+        <div id="devicePreviewWrap" class="pps-device-preview-wrap is-hidden" title="Preview display size (controlled by preview-devices.json)">
+          <select id="devicePreviewSelect" class="pps-select pps-device-select" aria-label="Preview display size"></select>
+        </div>
+        <button
+          id="themeToggle"
+          class="pps-icon-btn"
+          type="button"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+        <button id="importJsonBtn" type="button" class="pps-btn pps-btn-outline" title="Load part preset JSON">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Load JSON</span>
+        </button>
+        <button id="exportJsonBtn" type="button" class="pps-btn pps-btn-outline" title="Export part preset JSON">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+        <button id="exportBtn" type="button" class="pps-btn pps-btn-primary" title="Export 3D model (STL, GLB, glTF, OBJ, PLY, OFF, BIM)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Notice Banner -->
+    <div id="noticeBanner" class="pps-notice is-hidden" role="status">
+      <span id="noticeText"></span>
+      <button id="noticeCloseBtn" type="button" aria-label="Dismiss notice">×</button>
+    </div>
+
+    <!-- 3D Studio Workspace -->
+    <main id="studioView" class="pps-studio">
+      <!-- Left Inspector Panel -->
+      <aside class="pps-inspector">
+        <!-- Part Generator Dropdown -->
+        <section class="pps-part-switcher" aria-label="Part generator">
+          <label for="partSelect" class="pps-section-eyebrow">Part Generator</label>
+          <select id="partSelect" class="pps-select pps-select-lg"></select>
+        </section>
+
+        <!-- Dynamic Collapsible Part Parameters -->
+        <div id="inspectorBody" class="pps-inspector-body"></div>
+      </aside>
+
+      <!-- Right 3D CAD Viewport -->
+      <section class="pps-viewport-wrap" aria-label="3D CAD Viewport">
+        <div id="viewportCanvas" class="pps-viewport-canvas"></div>
+
+        <!-- Top-Left Title & Telemetry -->
+        <div class="pps-hud-tl">
+          <div id="hudPartTitle" class="pps-hud-title"></div>
+          <div id="hudTelemetry" class="pps-hud-telemetry"></div>
+        </div>
+
+        <!-- Top-Right Blender-Style Orientation Gizmo -->
+        <div class="pps-gizmo-wrap">
+          <canvas id="viewportGizmo" width="224" height="224" aria-label="3D orientation gizmo"></canvas>
+          <div id="gizmoTooltip" class="pps-gizmo-tooltip is-hidden" aria-hidden="true"></div>
+        </div>
+
+        <!-- Active Mode Pill (Measure / Pick Edges) -->
+        <div id="activeModeBar" class="pps-mode-bar is-hidden"></div>
+
+        <!-- Measure Readout Overlay -->
+        <div id="measureReadout" class="pps-measure-card is-hidden"></div>
+
+        <!-- Context Lost Fallback -->
+        <div id="contextLostBanner" class="pps-context-lost is-hidden">
+          WebGL context was lost. Try refreshing the page to restore the 3D viewport.
+        </div>
+
+        <!-- Bottom-Right Fullscreen Toggle -->
+        <button
+          id="fullscreenBtn"
+          type="button"
+          class="pps-fullscreen-btn"
+          aria-label="Toggle fullscreen viewer"
+          aria-pressed="false"
+          title="Fullscreen viewer"
+        >
+          <svg class="icon-fs-enter" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg class="icon-fs-exit" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+
+        <!-- Bottom Floating Viewport Bar (Show/Hide toggle pill + 3-row studio bar) -->
+        <div id="studioDock" class="pps-dock-container">
+          <button id="dockCollapseBtn" type="button" class="pps-dock-pill" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <span id="dockCollapseLabel">Hide Controls</span>
+          </button>
+
+          <div id="dockBody" class="pps-dock-panel">
+            <!-- Segmented Controls Tabs (compact on both mobile & desktop) -->
+            <div class="pps-dock-tabs" role="tablist" aria-label="Viewport control categories">
+              <button type="button" class="pps-dock-tab is-active" data-dock-tab="material" role="tab" aria-selected="true">Material</button>
+              <button type="button" class="pps-dock-tab" data-dock-tab="tools" role="tab" aria-selected="false">Tools</button>
+              <button type="button" class="pps-dock-tab" data-dock-tab="shading" role="tab" aria-selected="false">Shading</button>
+            </div>
+
+            <!-- Panel: Material Finishes -->
+            <div class="pps-dock-row pps-dock-row-center" data-dock-panel="material">
+              <div id="finishSwatches" class="pps-swatch-row"></div>
+            </div>
+
+            <!-- Panel: Tools + Hint -->
+            <div class="pps-dock-row pps-dock-row-center pps-dock-row-tools is-hidden" data-dock-panel="tools">
+              <button id="measureBtn" type="button" class="pps-bar-tool-btn" title="Measure distances, caliper steps, angles &amp; diameters">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
+                  <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"></path>
+                </svg>
+                <span>Measure</span>
+              </button>
+              <button id="edgePickBtn" type="button" class="pps-bar-tool-btn" title="Pick edges in 3D for chamfer/fillet finish">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 5 4 4"></path>
+                  <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"></path>
+                  <path d="m8 6 2-2"></path>
+                  <path d="m2 22 5.5-1.5L21.17 6.83a2.82 2.82 0 0 0-4-4L3.5 16.5Z"></path>
+                </svg>
+                <span>Edges</span>
+              </button>
+              <button id="cutawayBtn" type="button" class="pps-bar-tool-btn" title="270° cutaway section view">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <path d="M8.12 8.12 12 12"></path>
+                  <path d="M20 4 8.12 15.88"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M14.8 14.8 20 20"></path>
+                </svg>
+                <span>Cutaway Section</span>
+              </button>
+              <button id="wireframeBtn" type="button" class="pps-bar-tool-btn" title="Toggle wireframe mesh">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path>
+                </svg>
+                <span>Mesh</span>
+              </button>
+            </div>
+
+            <!-- Panel: Edge Split / Split Angle / Reset to 30° -->
+            <div class="pps-dock-row pps-dock-row-center pps-dock-row-shading is-hidden" data-dock-panel="shading">
+              <button id="edgeSplitBtn" type="button" class="pps-shading-btn is-split">Edge Split</button>
+              <div class="pps-split-angle">
+                <span class="pps-dock-label">Split Angle</span>
+                <input id="splitAngleRange" class="pps-range" type="range" min="0" max="180" step="1" value="30" style="--pct:16.67%;" />
+                <input id="splitAngleInput" class="pps-split-num" type="number" min="0" max="180" step="1" value="30" aria-label="Split angle degrees" />
+                <span class="pps-dock-label">°</span>
+              </div>
+              <button id="resetSplitBtn" type="button" class="pps-reset-split-btn">Reset to 30°</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Data Tables Workspace -->
+    <main id="tablesView" class="pps-tables is-hidden"></main>
+  </div>
+
+  <!-- PC Display Size Preview Overlay (loaded from preview-devices.json) -->
+  <div id="devicePreviewOverlay" class="pps-preview-overlay is-hidden" role="dialog" aria-modal="true" aria-label="Display size preview">
+    <div class="pps-preview-bar">
+      <div class="pps-preview-bar-left">
+        <span class="pps-preview-eyebrow">Display Preview</span>
+        <select id="devicePreviewOverlaySelect" class="pps-select pps-device-select" aria-label="Switch preview display size"></select>
+        <span id="devicePreviewDims" class="pps-mono pps-preview-dims"></span>
+      </div>
+      <div class="pps-preview-bar-right">
+        <button id="devicePreviewRotateBtn" type="button" class="pps-btn pps-btn-outline pps-btn-sm" title="Rotate width and height">Rotate ⇄</button>
+        <button id="devicePreviewCloseBtn" type="button" class="pps-btn pps-btn-primary pps-btn-sm" title="Exit display preview">Exit Preview</button>
+      </div>
+    </div>
+    <div id="devicePreviewStage" class="pps-preview-stage">
+      <div id="devicePreviewFrameBox" class="pps-preview-frame-box">
+        <iframe id="devicePreviewFrame" class="pps-preview-iframe" title="Parametric Part Studio device preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online3DViewer Export Modal -->
+  <div id="exportModal" class="pps-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="pps-modal">
+      <div class="pps-modal-head">
+        <h2 id="exportModalTitle">Export 3D Model</h2>
+        <button id="exportModalClose" type="button" class="pps-modal-close" aria-label="Close export dialog">×</button>
+      </div>
+      <div class="pps-modal-body">
+        <div class="pps-field">
+          <label class="pps-label" for="exportFormatSelect">File Format</label>
+          <select id="exportFormatSelect" class="pps-select"></select>
+          <div id="exportFormatDesc" class="pps-hint"></div>
+        </div>
+
+        <div class="pps-export-grid">
+          <div class="pps-field">
+            <span class="pps-label">Up Axis</span>
+            <div class="pps-seg pps-seg-full" role="group" aria-label="Export up axis">
+              <button type="button" class="pps-seg-btn is-active" data-export-up="z">Z-Up (CAD)</button>
+              <button type="button" class="pps-seg-btn" data-export-up="y">Y-Up (Web)</button>
+            </div>
+          </div>
+          <div class="pps-field">
+            <span class="pps-label">Units / Scale</span>
+            <div class="pps-seg pps-seg-full" role="group" aria-label="Export scale units">
+              <button type="button" class="pps-seg-btn is-active" data-export-unit="mm">mm</button>
+              <button type="button" class="pps-seg-btn" data-export-unit="in">in</button>
+              <button type="button" class="pps-seg-btn" data-export-unit="m">m</button>
+            </div>
+          </div>
+          <div class="pps-field pps-export-normals-field">
+            <span class="pps-label">Surface Shading</span>
+            <div class="pps-seg pps-seg-full" role="group" aria-label="Export surface shading">
+              <button type="button" class="pps-seg-btn is-active" data-export-normals="smooth">Smooth</button>
+              <button type="button" class="pps-seg-btn" data-export-normals="crisp">Crisp Edges</button>
+            </div>
+            <div id="exportNormalsDesc" class="pps-hint"></div>
+          </div>
+        </div>
+
+        <div id="exportBodySelectWrap" class="pps-field is-hidden">
+          <label class="pps-label" for="exportBodySelect">Bodies to Export</label>
+          <select id="exportBodySelect" class="pps-select">
+            <option value="all">All Separate Bodies (3 parts)</option>
+          </select>
+        </div>
+
+        <div id="exportCutawayNote" class="pps-warn-box is-hidden">
+          Full solid part will be exported (Cutaway Section / Mesh wireframe view is ignored).
+        </div>
+
+        <div class="pps-export-summary">
+          <div class="pps-export-summary-row">
+            <span class="pps-stat-k">Output File(s)</span>
+            <span id="exportFilePreview" class="pps-mono pps-export-files"></span>
+          </div>
+          <div class="pps-export-summary-row">
+            <span class="pps-stat-k">Geometry</span>
+            <span id="exportGeomStats" class="pps-mono"></span>
+          </div>
+        </div>
+
+        <div class="pps-export-credit">
+          <div>Powered by Online3DViewer's export engine (MIT License).</div>
+          <a href="https://3dviewer.net/" target="_blank" rel="noopener noreferrer" class="pps-export-credit-link">https://3dviewer.net/</a>
+        </div>
+      </div>
+      <div class="pps-modal-foot">
+        <button id="exportCancelBtn" type="button" class="pps-btn pps-btn-outline">Cancel</button>
+        <button id="exportConfirmBtn" type="button" class="pps-btn pps-btn-primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="../shared-menu.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engine CID &amp; Stroker Calculator</title>
+  <title>Engine CID &amp; Stroker Calculator V2</title>
   <link rel="icon" href="./icons/engine-cid-calculator-48x48.ico?v=3" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="./icons/engine-cid-calculator-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/engine-cid-calculator-32x32.png" />
@@ -13,7 +13,7 @@
     name="description"
     content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
   />
-  <meta property="og:title" content="Engine CID &amp; Stroker Calculator" />
+  <meta property="og:title" content="Engine CID &amp; Stroker Calculator V2" />
   <meta
     property="og:description"
     content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
@@ -22,7 +22,7 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("fva-theme") || localStorage.getItem("ford_cid_theme_v1");
+        var saved = localStorage.getItem("fva-theme");
         var theme = saved === "light" || saved === "dark"
           ? saved
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -88,6 +88,14 @@
   <main class="main-container">
     <div class="app-page-head">
       <h1 class="app-hero-title"><a id="brandHomeLink" href="#calculator">Engine CID Calculator</a></h1>
+    </div>
+
+    <div class="legacy-banner" role="region" aria-label="Legacy version notice">
+      <div class="legacy-banner-text">
+        <span class="legacy-badge">Legacy</span>
+        <span>You are viewing <strong>Engine CID Calculator V2</strong> (archived build). Saved data and presets are stored separately from V3.</span>
+      </div>
+      <a href="../engine-cid-calculator-v3/" class="legacy-link-primary">Open V3 &rarr;</a>
     </div>
     <div class="workspace-grid">
       <!-- Left Column: Engine Setup -->

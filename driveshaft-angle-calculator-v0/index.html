@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Driveshaft &amp; Pinion Angle Calculator — Motorsport Chassis Edition</title>
+  <link rel="icon" href="./icons/driveshaft-angle-calculator-48x48.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/driveshaft-angle-calculator-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/driveshaft-angle-calculator-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/driveshaft-angle-calculator-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/driveshaft-angle-calculator-180x180.png" />
+  <meta
+    name="description"
+    content="Analyze driveshaft working angles, pinion preload, axle wrap, critical speed whip, and crossmember shim specs for street, track, drag, IRS, and solid-axle builds."
+  />
+  <meta property="og:title" content="Car Driveshaft &amp; Pinion Angle Calculator — Motorsport Chassis Edition" />
+  <meta
+    property="og:description"
+    content="Interactive CAD driveline analyzer with 1-piece, hybrid CV, and 2-piece geometry, dynamic squat/wrap simulation, Spicer RPM limits, critical speed whip gauge, saved build comparison, and suspension-specific fix advisor."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icons/driveshaft-angle-calculator-512x512.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fva-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="../shared-menu.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & CAR PRESETS BAR
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <button
+          id="appMenuToggle"
+          type="button"
+          class="fva-menu-btn no-print"
+          aria-label="Open navigation menu"
+          title="Menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
+            <circle cx="7.5" cy="17.5" r="2.5"></circle>
+            <circle cx="16.5" cy="17.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Car Driveshaft &amp; Pinion Angle Calculator</h1>
+          <p>Street &bull; Track &bull; Drag &bull; Muscle &bull; IRS &amp; Solid-Axle Chassis Engineering</p>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <!-- PC Display Size Preview Dropdown (configured via preview-devices.json) -->
+        <div id="devicePreviewWrap" class="device-preview-wrap" hidden title="Preview display size (controlled by preview-devices.json)">
+          <select id="devicePreviewSelect" class="device-preview-select" aria-label="Preview display size"></select>
+        </div>
+
+        <!-- Imperial / Metric Toggle -->
+        <div class="segmented" role="group" aria-label="Measurement Units">
+          <button type="button" id="unitImperialBtn" class="active" title="Imperial (in, MPH)">in</button>
+          <button type="button" id="unitMetricBtn" title="Metric (mm, km/h)">mm</button>
+        </div>
+
+        <button class="btn" id="btnCopySummary" type="button" title="Copy setup summary and shim specs to clipboard">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy Summary</span>
+        </button>
+        <button class="btn" id="btnShareLink" type="button" title="Copy a shareable link to this exact setup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span>Share</span>
+        </button>
+        <button class="btn" id="btnPrintSummary" type="button" title="Print setup sheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Print</span>
+        </button>
+        <button class="btn" id="btnResetState" type="button" title="Reset to default Stock SN95/Foxbody preset and clear saved state">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span>Reset</span>
+        </button>
+        <button class="btn btn-cyan" id="btnOpenGuide" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Inclinometer Guide</span>
+        </button>
+        <button
+          id="themeToggle"
+          class="fva-menu-btn fva-theme-btn"
+          type="button"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          <svg class="fva-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <line x1="12" y1="2.5" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="21.5"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="2.5" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="21.5" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="fva-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="presets-bar no-print">
+      <span class="presets-label">Car Presets:</span>
+      <button class="preset-chip active" data-preset="sn95_stock" type="button">Stock SN95/Foxbody (4-Link OEM)</button>
+      <button class="preset-chip" data-preset="sn95" type="button">Lowered 4-Link Street/Strip (SN95/Foxbody)</button>
+      <button class="preset-chip" data-preset="classic_leaf_stock" type="button">Classic Leaf-Sprung Street (OEM)</button>
+      <button class="preset-chip" data-preset="muscle_leaf" type="button">Classic Muscle Car (Leaf-Spring Drag)</button>
+      <button class="preset-chip" data-preset="irs_cv" type="button">Modern IRS Sports Car (1-Piece CV Swap)</button>
+      <button class="preset-chip" data-preset="drone_bad" type="button">Lowered Car Highway Drone (Mismatch)</button>
+      <button class="preset-chip" data-preset="oem_2pc" type="button">2-Piece OEM Sports Coupe / Sedan</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN DASHBOARD
+       ====================================================================== -->
+  <main class="dashboard">
+
+    <!-- LEFT COLUMN: INTERACTIVE CHASSIS CANVAS, TELEMETRY, FIX ADVISOR, SAVED SLOTS -->
+    <section class="main-col">
+
+      <!-- CHASSIS CAD PANEL -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span id="canvasTitle">Car Chassis Side-Elevation CAD</span>
+            <span class="badge badge-info" id="badgeLayout">Z-Config / Parallel</span>
+          </div>
+
+          <div class="canvas-toolbar no-print">
+            <!-- View Plane Toggle -->
+            <div class="segmented" role="group" aria-label="Canvas Plane">
+              <button type="button" id="btnPlaneSide" class="active">Side Elevation</button>
+              <button type="button" id="btnPlaneTop">Top-Down Plan</button>
+            </div>
+
+            <!-- Exaggeration Toggle -->
+            <div class="segmented" role="group" aria-label="Angle Exaggeration">
+              <button type="button" data-exag="1">1x True</button>
+              <button type="button" data-exag="3" class="active">3x</button>
+              <button type="button" data-exag="5">5x Inspect</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="chassisCanvas"></canvas>
+          <div id="canvasTooltip" class="canvas-tooltip no-print" hidden role="tooltip"></div>
+        </div>
+
+        <!-- DYNAMIC SCENARIO SIMULATOR BAR -->
+        <div class="scenario-bar">
+          <div class="scenario-pills no-print">
+            <button type="button" class="scenario-btn active" data-scenario="static">Static (Ride Height)</button>
+            <button type="button" class="scenario-btn" data-scenario="cruise">Highway Cruise</button>
+            <button type="button" class="scenario-btn" data-scenario="launch">Hard Launch / WOT</button>
+            <button type="button" class="scenario-btn" data-scenario="decel">Engine Braking / Decel</button>
+          </div>
+          <div id="staticVsLoadBadge" class="scenario-summary"></div>
+        </div>
+
+        <div class="canvas-footer">
+          <div class="legend-row">
+            <span class="legend-item"><span class="dot" style="background:#10b981"></span> Optimal</span>
+            <span class="legend-item"><span class="dot" style="background:#f59e0b"></span> Caution / Marginal</span>
+            <span class="legend-item"><span class="dot" style="background:#f43f5e"></span> Vibration / Out of Spec</span>
+            <span class="legend-item"><span class="dot" style="background:#64748b"></span> Dashed = Static Ghost</span>
+            <span class="legend-item legend-tip"><span class="tip-hover">Hover any joint X for fix details</span><span class="tip-tap">Tap any joint X for fix details</span></span>
+          </div>
+          <div id="suspReadoutFooter" class="susp-footer-readout"></div>
+        </div>
+      </div>
+
+      <!-- LIVE CAR TELEMETRY CARDS -->
+      <div class="telemetry-grid" id="telemetryGrid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- SUSPENSION-SPECIFIC FIX ADVISOR & DIAGNOSTICS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Chassis Diagnostics &amp; Suspension-Specific Fix Advisor</div>
+          <span class="badge badge-pass" id="overallStatusBadge">OPTIMAL</span>
+        </div>
+        <div class="panel-body">
+          <div class="advisor-box" id="advisorBox">
+            <div class="advisor-title">
+              <span id="advisorTitle">Actionable Chassis Adjustment Plan</span>
+              <span class="badge badge-info" id="advisorSuspBadge">4-Link Solid Axle</span>
+            </div>
+            <ul class="advisor-list" id="advisorList"></ul>
+          </div>
+
+          <div class="diag-list" id="diagList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVED BUILD SLOTS & SIDE-BY-SIDE COMPARISON -->
+      <div class="panel no-print" id="savedSlotsPanel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Saved Build Slots &amp; Comparison</span>
+            <span class="badge badge-info" id="slotCountBadge">0 / 12</span>
+          </div>
+          <div class="slot-save-row">
+            <input type="text" id="slotNameInput" class="slot-name-input" maxlength="40" placeholder="Name setup (e.g. Street Tune)" aria-label="Setup name" />
+            <button type="button" class="btn btn-cyan" id="btnSaveSlot">Save Current</button>
+            <button type="button" class="btn" id="btnExportSlotsCsv" title="Export selected comparison (or all saved slots) as CSV">Export CSV</button>
+            <button type="button" class="btn" id="btnExportSlotsJson" title="Download all saved build slots as JSON backup">Export JSON</button>
+            <button type="button" class="btn" id="btnImportSlotsJson" title="Import saved build slots from a JSON backup">Import JSON</button>
+            <input type="file" id="importSlotsInput" accept=".json,application/json" hidden />
+            <button type="button" class="btn" id="btnClearSlots" title="Delete all saved build slots">Clear All</button>
+          </div>
+        </div>
+        <div class="panel-body slot-panel-body">
+          <div id="savedSlotsList" class="slots-list"></div>
+          <div id="slotCompareWrap" class="slot-compare-wrap" hidden></div>
+        </div>
+      </div>
+
+      <!-- PRINT-ONLY SETUP SNAPSHOT -->
+      <div class="panel print-only" id="printSpecSheet">
+        <div class="panel-header">
+          <div class="panel-title">Driveline Setup Specifications</div>
+        </div>
+        <div class="panel-body">
+          <pre id="printSpecPre" class="print-spec-pre"></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: CONTROLS SIDEBAR -->
+    <aside class="side-col no-print">
+      <div class="panel">
+        <nav class="tabs-nav" role="tablist">
+          <button class="tab-btn active" data-tab="tabSetup" type="button">1. Chassis &amp; Angles</button>
+          <button class="tab-btn" data-tab="tabDynamic" type="button">2. Load &amp; Squat</button>
+          <button class="tab-btn" data-tab="tabSpeed" type="button">3. Gearing &amp; Whip</button>
+        </nav>
+
+        <!-- TAB 1: CHASSIS, SUSPENSION & ANGLES -->
+        <div class="tab-pane active" id="tabSetup">
+
+          <!-- Driveline Architecture -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Driveline Architecture</span>
+              <button type="button" class="reset-ctrl-btn" data-reset-group="arch" title="Reset architecture to preset default" aria-label="Reset driveline architecture">&#8634;</button>
+            </div>
+            <div class="field">
+              <select id="selectArch">
+                <option value="single">1-Piece Classic (2 U-Joints)</option>
+                <option value="hybrid_cv">1-Piece Modern Swap (Front U-Joint + Rear CV)</option>
+                <option value="twopiece">2-Piece OEM (Center Support Bearing)</option>
+              </select>
+            </div>
+            <div id="group2PiecePhase" class="hidden" style="margin-top:2px;">
+              <span class="control-hint" style="display:block; margin-bottom:4px;">2-Piece Yoke Phasing:</span>
+              <div class="dir-toggle">
+                <button type="button" class="dir-btn active" id="btnPhaseIn">Standard In-Phase</button>
+                <button type="button" class="dir-btn" id="btnPhase90">90&deg; Phased Front</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rear Suspension & Bushings -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Rear Suspension &amp; Bushings</span>
+              <button type="button" class="reset-ctrl-btn" data-reset-group="susp" title="Reset suspension & bushings to preset default" aria-label="Reset suspension and bushings">&#8634;</button>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="selectSusp">Rear Suspension Type</label>
+                <select id="selectSusp">
+                  <option value="4link">4-Link Solid Axle</option>
+                  <option value="3link">3-Link + Panhard / Watts</option>
+                  <option value="torquearm">Torque Arm (F-Body)</option>
+                  <option value="leaf">Leaf Springs</option>
+                  <option value="irs">IRS (Independent Rear)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="selectBushing">Bushing Stiffness</label>
+                <select id="selectBushing">
+                  <option value="rubber">Rubber (OEM)</option>
+                  <option value="poly">Polyurethane (Street/Strip)</option>
+                  <option value="solid">Spherical / Solid (Race)</option>
+                </select>
+              </div>
+            </div>
+            <span class="control-hint" id="bushingWrapHint">Est. WOT Pinion Climb: +2.5&deg;</span>
+          </div>
+
+          <!-- Transmission Output Angle -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Transmission Output Shaft</span>
+              <div class="control-header-right">
+                <span class="control-hint" id="readoutTrans">3.0&deg; Tail Down</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="trans" title="Reset transmission angle to preset default" aria-label="Reset transmission angle">&#8634;</button>
+              </div>
+            </div>
+            <div class="dir-toggle">
+              <button type="button" class="dir-btn active" id="btnTransDown">Tail Down &darr;</button>
+              <button type="button" class="dir-btn" id="btnTransUp">Tail Up &uarr;</button>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="rangeTrans" min="0" max="10" step="0.1" value="3.0" />
+              <div class="num-input-wrap">
+                <input type="number" id="numTrans" min="0" max="10" step="0.1" value="3.0" />
+                <span>&deg;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Driveshaft 1 (Main or Front) -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label" id="labelShaft1">Driveshaft Tube</span>
+              <div class="control-header-right">
+                <span class="control-hint" id="readoutShaft1">1.5&deg; Slopes Down</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="shaft1" title="Reset driveshaft angle to preset default" aria-label="Reset driveshaft angle">&#8634;</button>
+              </div>
+            </div>
+            <div class="dir-toggle">
+              <button type="button" class="dir-btn active" id="btnShaft1Down">Slopes Down &darr; (to Rear)</button>
+              <button type="button" class="dir-btn" id="btnShaft1Up">Slopes Up &uarr; (Lowered)</button>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="rangeShaft1" min="0" max="12" step="0.1" value="1.5" />
+              <div class="num-input-wrap">
+                <input type="number" id="numShaft1" min="0" max="12" step="0.1" value="1.5" />
+                <span>&deg;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Driveshaft 2 (Rear Shaft — 2-Piece Mode Only) -->
+          <div class="control-group hidden" id="groupShaft2">
+            <div class="control-header">
+              <span class="control-label">Rear Driveshaft (After Carrier)</span>
+              <div class="control-header-right">
+                <span class="control-hint" id="readoutShaft2">0.5&deg; Slopes Down</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="shaft2" title="Reset rear driveshaft angle to preset default" aria-label="Reset rear driveshaft angle">&#8634;</button>
+              </div>
+            </div>
+            <div class="dir-toggle">
+              <button type="button" class="dir-btn active" id="btnShaft2Down">Slopes Down &darr; (to Rear)</button>
+              <button type="button" class="dir-btn" id="btnShaft2Up">Slopes Up &uarr; (Lowered)</button>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="rangeShaft2" min="0" max="12" step="0.1" value="0.5" />
+              <div class="num-input-wrap">
+                <input type="number" id="numShaft2" min="0" max="12" step="0.1" value="0.5" />
+                <span>&deg;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rear Pinion Flange -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Rear Pinion Flange (Static)</span>
+              <div class="control-header-right">
+                <span class="control-hint" id="readoutPinion">2.5&deg; Nose Up</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="pinion" title="Reset pinion angle to preset default" aria-label="Reset pinion angle">&#8634;</button>
+              </div>
+            </div>
+            <div class="dir-toggle">
+              <button type="button" class="dir-btn active" id="btnPinionUp">Nose Up &uarr;</button>
+              <button type="button" class="dir-btn" id="btnPinionDown">Nose Down &darr;</button>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="rangePinion" min="0" max="10" step="0.1" value="2.5" />
+              <div class="num-input-wrap">
+                <input type="number" id="numPinion" min="0" max="10" step="0.1" value="2.5" />
+                <span>&deg;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional 3D Lateral Offset -->
+          <div class="control-group">
+            <div class="control-header">
+              <label class="switch-row" style="flex:1;">
+                <span class="control-label">Include 3D Lateral Offset (Horizontal)</span>
+                <input type="checkbox" id="chk3D" />
+              </label>
+              <button type="button" class="reset-ctrl-btn" data-reset-group="lat3d" title="Reset 3D lateral offset" aria-label="Reset 3D lateral offset">&#8634;</button>
+            </div>
+            <div id="group3DFields" class="hidden" style="display:flex; flex-direction:column; gap:8px; padding-top:4px;">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="inputHorizFront">Front Horiz. Angle (&deg;)</label>
+                  <input type="number" id="inputHorizFront" min="0" max="10" step="0.1" value="1.2" />
+                </div>
+                <div class="field">
+                  <label for="inputHorizRear">Rear Horiz. Angle (&deg;)</label>
+                  <input type="number" id="inputHorizRear" min="0" max="10" step="0.1" value="1.2" />
+                </div>
+              </div>
+              <span class="control-hint">Computes true 3D compound working angles &radic;(&beta;v&sup2; + &beta;h&sup2;). Switch canvas to "Top-Down Plan" to inspect.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB 2: DYNAMIC LOAD, SQUAT & SHIM SPAN -->
+        <div class="tab-pane" id="tabDynamic">
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Pinion Climb / Axle Wrap</span>
+              <div class="control-header-right">
+                <span class="control-hint" id="wrapReadout">+0.0&deg;</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="wrap" title="Reset pinion climb to active scenario default" aria-label="Reset pinion climb">&#8634;</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="rangeWrap" min="-2.0" max="7.0" step="0.1" value="0.0" />
+              <div class="num-input-wrap">
+                <input type="number" id="numWrap" min="-2.0" max="7.0" step="0.1" value="0.0" />
+                <span>&deg;</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+              <span>&larr; -2.0&deg; Decel Dive</span>
+              <span>+7.0&deg; WOT Climb &rarr;</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Rear Squat / Ride Height Change</span>
+              <div class="control-header-right">
+                <span class="control-hint" id="squatDeltaReadout">&Delta;Shaft = +0.00&deg;</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="squat" title="Reset rear squat to active scenario default" aria-label="Reset rear squat">&#8634;</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="rangeSquat" min="-2.0" max="3.0" step="0.1" value="0.0" />
+              <div class="num-input-wrap">
+                <input type="number" id="numSquat" min="-2.0" max="3.0" step="0.1" value="0.0" />
+                <span id="lblSquatUnit">in</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+              <span id="lblSquatMin">&larr; -2.0" Lift / Extension</span>
+              <span id="lblSquatMax">+3.0" Launch Squat &rarr;</span>
+            </div>
+            <span class="control-hint" id="squatIrsNote">For solid-axle cars, squat raises the axle relative to the trans, sloping the driveshaft more upward.</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Chassis Span &amp; Shaft Length</span>
+              <button type="button" class="reset-ctrl-btn" data-reset-group="spans" title="Reset mount span & shaft length to preset default" aria-label="Reset mount span and shaft length">&#8634;</button>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inputMountSpan" id="lblMountSpan">Engine-to-Trans Mount Span (in)</label>
+                <input type="number" id="inputMountSpan" min="12" max="42" step="0.5" value="26.0" />
+              </div>
+              <div class="field">
+                <label for="inputShaftLenMirror" id="lblShaftLenMirror">Driveshaft Length (in)</label>
+                <input type="number" id="inputShaftLenMirror" min="20" max="72" step="0.5" value="45.5" />
+              </div>
+            </div>
+            <span class="control-hint">Mount span is used by the Fix Advisor to compute exact transmission crossmember shim thickness (in &amp; mm).</span>
+          </div>
+
+          <div class="control-group">
+            <label class="switch-row">
+              <span class="control-label">Show Static Ghost Overlay Under Load</span>
+              <input type="checkbox" id="chkGhost" checked />
+            </label>
+            <span class="control-hint" id="ghostStatusHint">Currently at Static Ride Height — switch to Launch / Cruise / Decel or adjust wrap/squat above to see the dashed ghost.</span>
+          </div>
+
+        </div>
+
+        <!-- TAB 3: PERFORMANCE GEARING & CRITICAL SPEED (WHIP) -->
+        <div class="tab-pane" id="tabSpeed">
+
+          <!-- Vehicle Gearing & Speed Link -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Car Gearing &amp; Driveshaft RPM</span>
+              <div class="control-header-right">
+                <span class="badge badge-info" id="rpmReadoutBadge">2993 RPM</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="gearing" title="Reset gearing & speed inputs to preset default" aria-label="Reset gearing and speed inputs">&#8634;</button>
+              </div>
+            </div>
+
+            <div class="segmented" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
+              <button type="button" data-rpmmode="speed" class="active">Target Speed &amp; Tire</button>
+              <button type="button" data-rpmmode="engine">Engine RPM &amp; Trans Gear</button>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="inputAxleRatio">Rear Axle Gear Ratio</label>
+                <input type="number" id="inputAxleRatio" min="2.2" max="6.0" step="0.01" value="3.27" />
+              </div>
+              <div class="field">
+                <label for="inputTireDia" id="lblTireDia">Rear Tire Diameter (in)</label>
+                <input type="number" id="inputTireDia" min="20" max="34" step="0.1" value="25.7" />
+              </div>
+            </div>
+
+            <div id="rpmModeSpeed" class="field">
+              <label for="inputTargetMph" id="lblTargetMph">Target Vehicle Speed (MPH)</label>
+              <input type="number" id="inputTargetMph" min="10" max="240" step="5" value="70" />
+            </div>
+
+            <div id="rpmModeEngine" class="field-grid hidden">
+              <div class="field">
+                <label for="inputEngineRpm">Engine RPM</label>
+                <input type="number" id="inputEngineRpm" min="1000" max="10000" step="100" value="6500" />
+              </div>
+              <div class="field">
+                <label for="inputTransGear">Trans Gear (OD &lt; 1.0)</label>
+                <input type="number" id="inputTransGear" min="0.50" max="4.00" step="0.01" value="1.00" />
+              </div>
+            </div>
+
+            <div class="control-hint" id="spicerRpmHint">Spicer Max Operating Angle at 2993 RPM: <strong>5.8&deg;</strong></div>
+          </div>
+
+          <!-- Critical Speed (Driveshaft Whip) -->
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Critical Speed (Driveshaft Whip)</span>
+              <div class="control-header-right">
+                <span class="badge badge-pass" id="whipStatusBadge">SAFE</span>
+                <button type="button" class="reset-ctrl-btn" data-reset-group="tube" title="Reset tube material & dimensions to preset default" aria-label="Reset tube material and dimensions">&#8634;</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="selectMaterial">Tube Material</label>
+              <select id="selectMaterial">
+                <option value="aluminum">6061-T6 Aluminum (K = 4.677 &times; 10&sup6;)</option>
+                <option value="steel" selected>DOM / OEM Steel (K = 4.705 &times; 10&sup6;)</option>
+                <option value="chromoly">4130 Chromoly (K = 4.743 &times; 10&sup6;)</option>
+                <option value="carbon">Carbon Fiber (K = 6.500 &times; 10&sup6;)</option>
+              </select>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="inputTubeOd" id="lblTubeOd">Tube OD (in)</label>
+                <input type="number" id="inputTubeOd" min="2.5" max="4.5" step="0.125" value="3.0" />
+              </div>
+              <div class="field">
+                <label for="inputTubeWall" id="lblTubeWall">Wall Thickness (in)</label>
+                <input type="number" id="inputTubeWall" min="0.065" max="0.134" step="0.005" value="0.065" />
+              </div>
+              <div class="field" style="grid-column: span 2;">
+                <label for="inputShaftLength" id="lblShaftLength">Center-to-Center Length (in)</label>
+                <input type="number" id="inputShaftLength" min="20" max="72" step="0.5" value="45.5" />
+              </div>
+            </div>
+
+            <!-- Live Whip Gauge -->
+            <div style="margin-top:6px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:4px;">
+                <span>Current: <strong id="whipCurRpm" style="font-family:var(--font-mono);">2993</strong> RPM</span>
+                <span>80% Safe Max: <strong id="whipSafeRpm" style="font-family:var(--font-mono); color:var(--emerald);">7400</strong> RPM</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-marker" style="left:80%;" title="80% Safe Continuous Limit"></div>
+                <div class="gauge-fill" id="whipGaugeFill" style="width:32%; background:var(--emerald);"></div>
+              </div>
+              <div class="gauge-labels">
+                <span>0 RPM</span>
+                <span>80% Safe</span>
+                <span id="whipCritRpm">9250 RPM (Nc)</span>
+              </div>
+            </div>
+
+            <div class="control-hint" id="whipMphCeiling" style="margin-top:4px; color:var(--text-primary);">
+              Max Safe Vehicle Speed: <strong style="color:var(--emerald);">173 MPH</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       CAR INCLINOMETER GUIDE MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop no-print" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title" id="guideTitle">Car Inclinometer Measurement Guide</div>
+        <button class="btn" id="btnCloseGuide" type="button">Close &times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Rule #1 — Measure at Full Ride Height:</strong> Never measure a solid-axle car with the rear hanging from the frame on jack stands. Put the car on a 4-post lift, wheel cribs/ramps, or place jack stands directly under the rear axle tubes and front lower control arms so the suspension is fully loaded.</p>
+
+        <div class="callout">
+          <h4>1. Transmission Output Angle</h4>
+          <p>Place your digital angle finder on the machined face of the transmission output flange/yoke (subtract from 90&deg;) OR along the flat machined bottom rail of the transmission pan/tailhousing. On almost all RWD cars, the tail slopes downward toward the rear (<strong>Tail Down &darr;</strong>).</p>
+        </div>
+
+        <div class="callout">
+          <h4>2. Driveshaft Tube Angle</h4>
+          <p>Place the inclinometer directly on the clean, straight center section of the driveshaft. Standard ride-height cars usually slope slightly down toward the rear (<strong>Slopes Down &darr;</strong>), while lowered cars often have the rear axle higher than the trans output (<strong>Slopes Up &uarr;</strong>).</p>
+        </div>
+
+        <div class="callout">
+          <h4>3. Rear Pinion Flange Angle</h4>
+          <p>Place the inclinometer vertically against the machined face of the pinion flange/yoke (or flat machined boss on the diff housing). If the nose of the pinion points upward toward the transmission, select <strong>Nose Up &uarr;</strong>.</p>
+        </div>
+
+        <div class="callout" style="border-left-color: var(--emerald);">
+          <h4>Trans-to-Pinion Parallelism vs. Pinion-to-Driveshaft Angle</h4>
+          <p><strong>Spicer Parallelism (Preload)</strong> compares the Transmission directly to the Pinion (<code>Pinion Up - Trans Down</code>). For a 1-piece 2-U-joint shaft, you want <code>0.0&deg;</code> under load—so street/drag cars run <code>-1.0&deg;</code> to <code>-4.0&deg;</code> Nose-Down static preload so the pinion climbs into parallel under WOT.<br>
+          <strong>Pinion-to-Driveshaft (&beta;2)</strong> is the actual rear U-joint working angle. Both conventions are shown live in the telemetry cards.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PC Display Size Preview Overlay (loaded from preview-devices.json) -->
+  <div id="devicePreviewOverlay" class="preview-overlay no-print" hidden role="dialog" aria-modal="true" aria-label="Display size preview">
+    <div class="preview-bar">
+      <div class="preview-bar-left">
+        <span class="preview-eyebrow">Display Preview</span>
+        <select id="devicePreviewOverlaySelect" class="device-preview-select" aria-label="Switch preview display size"></select>
+        <span id="devicePreviewDims" class="preview-dims"></span>
+      </div>
+      <div class="preview-bar-right">
+        <button id="devicePreviewRotateBtn" type="button" class="btn" title="Rotate width and height">Rotate &#8644;</button>
+        <button id="devicePreviewCloseBtn" type="button" class="btn btn-cyan" title="Exit display preview">Exit Preview</button>
+      </div>
+    </div>
+    <div id="devicePreviewStage" class="preview-stage">
+      <div id="devicePreviewFrameBox" class="preview-frame-box">
+        <iframe id="devicePreviewFrame" class="preview-iframe" title="Driveshaft Angle Calculator device preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback banner -->
+  <div id="toastBanner" class="toast-banner no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="../shared-menu.js" data-base=".."></script>
+  <script src="./app.js"></script>
+</body>
+</html>

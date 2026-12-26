@@ -7,6 +7,59 @@
     "status": "inactive"
   },
   {
+    "id": "ecid-v0",
+    "label": "Engine CID Calculator",
+    "tooltip": "V0 — Early single-file workbench (Modular, Triton, Coyote, Windsor & Cleveland).",
+    "section": "Legacy Apps",
+    "collapsible": true,
+    "defaultCollapsed": true,
+    "href": "./engine-cid-calculator-v0/",
+    "icon": "./engine-cid-calculator-v0/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator-v0/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v0/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v0/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v0/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v0/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v0/icons/engine-cid-calculator-512x512.png"
+    },
+    "status": "active"
+  },
+  {
+    "id": "ecid-v1",
+    "label": "Engine CID Calculator",
+    "tooltip": "V1 — Single-file Tailwind UI edition (Modular, Triton, Coyote, Windsor & Cleveland).",
+    "section": "Legacy Apps",
+    "href": "./engine-cid-calculator-v1/",
+    "icon": "./engine-cid-calculator-v1/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator-v1/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v1/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v1/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v1/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v1/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v1/icons/engine-cid-calculator-512x512.png"
+    },
+    "status": "active"
+  },
+  {
+    "id": "ecid-v2",
+    "label": "Engine CID Calculator",
+    "tooltip": "V2 — Multi-file snapshot with 80 Ford engines, Power Estimator, Quick Build Recipes, and paged comparisons.",
+    "section": "Legacy Apps",
+    "href": "./engine-cid-calculator-v2/",
+    "icon": "./engine-cid-calculator-v2/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator-v2/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v2/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v2/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v2/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v2/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v2/icons/engine-cid-calculator-512x512.png"
+    },
+    "status": "active"
+  },
+  {
     "id": "changelog",
     "label": "Changelog",
     "icon": "history",

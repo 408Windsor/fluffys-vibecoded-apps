@@ -1,0 +1,41 @@
+{
+  "enabled": false,
+  "defaultDeviceId": "responsive",
+  "devices": [
+    {
+      "id": "responsive",
+      "label": "Full Window",
+      "mode": "responsive"
+    },
+    {
+      "id": "desktop_1080p",
+      "label": "Desktop (1920 × 1080)",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "iphone14pro_portrait",
+      "label": "iPhone 14 Pro — Portrait (393 × 852)",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "iphone14pro_landscape",
+      "label": "iPhone 14 Pro — Landscape (852 × 393)",
+      "width": 852,
+      "height": 393
+    },
+    {
+      "id": "zfold6_closed",
+      "label": "Galaxy Z Fold 6 — Closed (368 × 904)",
+      "width": 368,
+      "height": 904
+    },
+    {
+      "id": "zfold6_open",
+      "label": "Galaxy Z Fold 6 — Open (707 × 823)",
+      "width": 707,
+      "height": 823
+    }
+  ]
+}

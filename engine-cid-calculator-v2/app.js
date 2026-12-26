@@ -8,10 +8,10 @@
   const FAMILY_INTRO_YEAR = window.ENGINE_FAMILY_INTRO_YEAR || {};
   const SPECIFIC_FAMILIES = FAMILIES.filter((f) => f !== 'All');
 
-  const STORAGE_KEY_COMPARISON = 'ford_cid_comparison_builds_v1';
-  const STORAGE_KEY_COMPARISON_NAMES = 'ford_cid_comparison_page_names_v1';
-  const STORAGE_KEY_UNIT = 'ford_cid_unit_v1';
-  const PRESET_SCHEMA = 'engine-cid-calculator.build-preset';
+  const STORAGE_KEY_COMPARISON = 'lecid_v2_comparison_builds';
+  const STORAGE_KEY_COMPARISON_NAMES = 'lecid_v2_comparison_page_names';
+  const STORAGE_KEY_UNIT = 'lecid_v2_unit';
+  const PRESET_SCHEMA = 'lecid-v2.build-preset';
   const PRESET_VERSION = 2;
   const MIN_COMPARISON_BUILDS = 5;
   const HARD_MAX_COMPARISON_BUILDS = 32;

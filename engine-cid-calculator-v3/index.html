@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engine CID &amp; Stroker Calculator</title>
+  <link rel="icon" href="./icons/engine-cid-calculator-48x48.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/engine-cid-calculator-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/engine-cid-calculator-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/engine-cid-calculator-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/engine-cid-calculator-180x180.png" />
+  <meta
+    name="description"
+    content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
+  />
+  <meta property="og:title" content="Engine CID &amp; Stroker Calculator" />
+  <meta
+    property="og:description"
+    content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
+  />
+  <meta property="og:type" content="website" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fva-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="../shared-menu.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button
+          id="appMenuToggle"
+          type="button"
+          class="fva-menu-btn"
+          aria-label="Open navigation menu"
+          title="Menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <div id="devicePreviewWrap" class="device-preview-wrap" hidden title="Preview display size (controlled by preview-devices.json)">
+          <select id="devicePreviewSelect" class="select-input device-preview-select" aria-label="Preview display size"></select>
+        </div>
+        <button
+          id="themeToggle"
+          class="fva-menu-btn fva-theme-btn"
+          type="button"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          <svg class="fva-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <line x1="12" y1="2.5" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="21.5"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="2.5" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="21.5" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="fva-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <div class="app-page-head">
+      <h1 class="app-hero-title"><a id="brandHomeLink" href="#calculator">Engine CID Calculator</a></h1>
+    </div>
+    <div class="workspace-grid">
+      <!-- Left Column: Engine Setup (top-level collapsible card on mobile) -->
+      <aside id="catalog" class="card" data-mobile-collapse="engine-selection">
+        <div class="card-section stack-md">
+          <div class="mobile-card-head-row">
+            <button type="button" class="mobile-collapse-head" data-mobile-toggle="engine-selection" aria-expanded="false">
+              <div class="mobile-collapse-title-wrap">
+                <h2 class="section-title-lg">Engine Selection</h2>
+                <p class="section-desc">Select Brand, Engine Family, and Engine model.</p>
+                <span id="mobileSummaryEngine" class="font-mono mobile-collapse-summary"></span>
+              </div>
+              <span class="mobile-collapse-chev" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+            </button>
+            <button id="resetDefaultEngineBtn" type="button" class="btn btn-outline btn-outline-sm mobile-collapse-hide-on-collapsed" title="Reset to default engine">
+              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="mobile-collapse-body stack-md">
+
+          <div class="two-col">
+            <div>
+              <label for="engine-brand-select" class="field-label" style="margin-bottom:6px">Brand</label>
+              <select id="engine-brand-select" class="select-input"></select>
+            </div>
+            <div>
+              <label for="engine-family-select" class="field-label" style="margin-bottom:6px">Engine Family</label>
+              <select id="engine-family-select" class="select-input"></select>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label-row">
+              <label id="engineModelLabel" for="engine-model-select" class="field-label">Engine</label>
+              <span id="engineCount" class="font-mono field-count"></span>
+            </div>
+
+            <div class="engine-search-row">
+              <svg class="lucide engine-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="engine-search-input"
+                type="text"
+                class="select-input select-input-sm engine-search-input"
+                placeholder="Search engines or strokers (e.g., 331, 427, SOHC, Coyote)..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search engines"
+              />
+              <button
+                id="engine-search-clear-btn"
+                type="button"
+                class="engine-search-clear is-hidden"
+                title="Clear search"
+                aria-label="Clear engine search"
+              >
+                <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="sort-row">
+              <label for="engine-sort-select" class="field-label-muted">
+                <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m21 16-4 4-4-4"></path>
+                  <path d="M17 20V4"></path>
+                  <path d="m3 8 4-4 4 4"></path>
+                  <path d="M7 4v16"></path>
+                </svg>
+                <span>Filter / Sort</span>
+              </label>
+              <select id="engine-sort-select" class="select-input select-input-sm" aria-label="Filter and sort engines">
+                <option value="default">Default (Engine Family · CID)</option>
+                <option value="cid-asc">Displacement (Smallest → Largest)</option>
+                <option value="cid-desc">Displacement (Largest → Smallest)</option>
+                <option value="year-asc">Introduction Year (Oldest → Newest)</option>
+                <option value="year-desc">Introduction Year (Newest → Oldest)</option>
+                <option value="name-asc">Alphabetical (A → Z)</option>
+                <option value="name-desc">Alphabetical (Z → A)</option>
+              </select>
+            </div>
+
+            <select id="engine-model-select" class="select-input select-input-lg"></select>
+            <p id="engineMetaNote" class="engine-meta-note"></p>
+          </div>
+        </div>
+
+        <div class="card-section stack-md mobile-collapse-card-body">
+          <div>
+            <h3 class="section-title">Base Bore &amp; Stroke</h3>
+            <p class="section-desc">Fine-tune bore, stroke, piston pin height, connecting rod length, block deck height, and cylinders.</p>
+          </div>
+
+          <!-- Base Bore -->
+          <div>
+            <div class="field-label-row">
+              <label id="baseBoreLabel" for="base-bore-input" class="field-label">Base Cylinder Bore (in)</label>
+              <span id="baseBoreFactory" class="font-mono field-meta"></span>
+            </div>
+            <div class="stepper">
+              <button id="boreDecBtn" type="button" class="step-btn step-btn-l" aria-label="Decrease bore">&minus;</button>
+              <div class="input-wrap">
+                <input id="base-bore-input" type="number" class="num-input" />
+                <span class="input-suffix" data-unit-suffix>in</span>
+              </div>
+              <button id="boreIncBtn" type="button" class="step-btn step-btn-r" aria-label="Increase bore">+</button>
+            </div>
+            <input id="base-bore-slider" type="range" class="range-input range-input-mt" aria-label="Base cylinder bore slider" />
+          </div>
+
+          <!-- Stroke -->
+          <div>
+            <div class="field-label-row">
+              <label id="strokeLabel" for="stroke-input" class="field-label">Crankshaft Stroke (in)</label>
+              <span id="strokeFactory" class="font-mono field-meta"></span>
+            </div>
+            <div class="stepper">
+              <button id="strokeDecBtn" type="button" class="step-btn step-btn-l" aria-label="Decrease stroke">&minus;</button>
+              <div class="input-wrap">
+                <input id="stroke-input" type="number" class="num-input" />
+                <span class="input-suffix" data-unit-suffix>in</span>
+              </div>
+              <button id="strokeIncBtn" type="button" class="step-btn step-btn-r" aria-label="Increase stroke">+</button>
+            </div>
+            <input id="stroke-slider" type="range" class="range-input range-input-mt" aria-label="Crankshaft stroke slider" />
+          </div>
+
+          <!-- Pin Height -->
+          <div>
+            <div class="field-label-row">
+              <label id="pinLabel" for="pin-height-input" class="field-label">Piston Pin Height (in)</label>
+              <span id="pinFactory" class="font-mono field-meta"></span>
+            </div>
+            <div class="stepper">
+              <button id="pinDecBtn" type="button" class="step-btn step-btn-l" aria-label="Decrease piston pin height">&minus;</button>
+              <div class="input-wrap">
+                <input id="pin-height-input" type="number" class="num-input" />
+                <span class="input-suffix" data-unit-suffix>in</span>
+              </div>
+              <button id="pinIncBtn" type="button" class="step-btn step-btn-r" aria-label="Increase piston pin height">+</button>
+            </div>
+            <input id="pin-height-slider" type="range" class="range-input range-input-mt" aria-label="Piston pin height slider" />
+            <p id="pinHint" class="hint-text"></p>
+          </div>
+
+          <!-- Connecting Rod Length -->
+          <div>
+            <div class="field-label-row">
+              <label id="rodLabel" for="rod-length-input" class="field-label">Connecting Rod Length (in)</label>
+              <span id="rodFactory" class="font-mono field-meta"></span>
+            </div>
+            <div class="stepper">
+              <button id="rodDecBtn" type="button" class="step-btn step-btn-l" aria-label="Decrease rod length">&minus;</button>
+              <div class="input-wrap">
+                <input id="rod-length-input" type="number" class="num-input" />
+                <span class="input-suffix" data-unit-suffix>in</span>
+              </div>
+              <button id="rodIncBtn" type="button" class="step-btn step-btn-r" aria-label="Increase rod length">+</button>
+            </div>
+            <input id="rod-length-slider" type="range" class="range-input range-input-mt" aria-label="Connecting rod length slider" />
+          </div>
+
+          <!-- Block Deck Height -->
+          <div class="stack-sm deck-divider">
+            <div class="field-label-row" style="margin-bottom:0">
+              <label id="deckLabel" for="deck-height-select" class="field-label">Block Deck Height (in)</label>
+              <span id="deckFactory" class="font-mono field-meta"></span>
+            </div>
+            <select id="deck-height-select" class="select-input"></select>
+            <div class="stepper">
+              <button id="deckDecBtn" type="button" class="step-btn step-btn-l" aria-label="Decrease deck height">&minus;</button>
+              <div class="input-wrap">
+                <input id="deck-height-input" type="number" class="num-input" aria-label="Custom block deck height" />
+                <span class="input-suffix" data-unit-suffix>in</span>
+              </div>
+              <button id="deckIncBtn" type="button" class="step-btn step-btn-r" aria-label="Increase deck height">+</button>
+            </div>
+            <input id="deck-height-slider" type="range" class="range-input" aria-label="Block deck height slider" />
+            <p id="deckNote" class="hint-text" style="margin-top:0"></p>
+          </div>
+
+          <!-- Cylinders -->
+          <div>
+            <div class="field-label-row">
+              <label for="cylinders-select" class="field-label">Cylinders</label>
+              <span id="cylindersFactory" class="font-mono field-meta"></span>
+            </div>
+            <select id="cylinders-select" class="select-input select-input-mono">
+              <option value="3">3 Cylinders</option>
+              <option value="4">4 Cylinders</option>
+              <option value="5">5 Cylinders</option>
+              <option value="6">6 Cylinders</option>
+              <option value="8">8 Cylinders</option>
+              <option value="10">10 Cylinders</option>
+              <option value="12">12 Cylinders</option>
+              <option value="16">16 Cylinders</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-section stack-sm mobile-collapse-card-body">
+          <div>
+            <h3 class="section-title">Build Preset (.json)</h3>
+            <p class="section-desc">Save or load your current build and Power Estimator settings.</p>
+          </div>
+          <div class="two-col">
+            <button id="savePresetBtn" type="button" class="btn btn-outline">
+              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Save JSON</span>
+            </button>
+            <button id="loadPresetBtn" type="button" class="btn btn-outline">
+              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Load JSON</span>
+            </button>
+          </div>
+          <input id="loadPresetInput" type="file" accept=".json,application/json" hidden />
+          <p id="presetStatus" class="hint-text preset-status" role="status" aria-live="polite" hidden></p>
+        </div>
+      </aside>
+
+      <!-- Right Column: Calculator & Power Estimator -->
+      <section id="calculator" class="right-stack">
+        <div class="card" data-mobile-collapse="calculator">
+          <!-- Selected Engine Header & Unit Switch -->
+          <div class="card-section section-head-wrap">
+            <button type="button" class="mobile-collapse-head" data-mobile-toggle="calculator" aria-expanded="false" style="flex:1">
+              <div class="mobile-collapse-title-wrap">
+                <h1 id="engineTitle" class="engine-header-title"></h1>
+                <div id="engineHeaderMeta" class="engine-header-meta mobile-collapse-hide-on-collapsed"></div>
+                <span id="mobileSummaryDisp" class="font-mono mobile-collapse-summary"></span>
+              </div>
+              <span class="mobile-collapse-chev" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+            </button>
+
+            <div class="header-controls mobile-collapse-hide-on-collapsed">
+              <div class="unit-switch" role="group" aria-label="Measurement units">
+                <button id="unitImperialBtn" type="button" class="unit-btn">Imperial (in / CID)</button>
+                <button id="unitMetricBtn" type="button" class="unit-btn">Metric (mm / cc)</button>
+              </div>
+              <button id="shareLinkBtn" type="button" class="btn btn-outline" title="Copy a shareable link to this build">
+                <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span>Share Link</span>
+              </button>
+              <button id="resetEngineBtn" type="button" class="btn btn-outline" title="Reset selected engine to its factory specs">
+                <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Build Recipes Dropdown -->
+          <div class="card-section stack-sm mobile-collapse-card-body">
+            <div class="field-label-row" style="margin-bottom:0">
+              <label for="build-recipe-select" class="field-label-md">Quick Build Recipe</label>
+              <span id="recipeCount" class="font-mono field-meta"></span>
+            </div>
+            <select id="build-recipe-select" class="select-input select-input-lg"></select>
+            <p id="recipeNote" class="note-box note-box-compact"></p>
+          </div>
+
+          <!-- Crank & Bore Swap Dropdowns -->
+          <div class="card-section swap-grid mobile-collapse-card-body">
+            <div class="stack-sm">
+              <div class="field-label-row" style="margin-bottom:0">
+                <label for="crank-swap-select" class="field-label-md">Crankshaft Swap</label>
+                <span id="crankSwapCount" class="font-mono field-meta"></span>
+              </div>
+              <select id="crank-swap-select" class="select-input select-input-lg"></select>
+              <p id="crankSwapNote" class="note-box"></p>
+            </div>
+
+            <div class="stack-sm">
+              <div class="field-label-row" style="margin-bottom:0">
+                <label for="bore-swap-select" class="field-label-md">Bore Swap</label>
+                <span id="boreSwapCount" class="font-mono field-meta"></span>
+              </div>
+              <select id="bore-swap-select" class="select-input select-input-lg"></select>
+              <p id="boreSwapNote" class="note-box"></p>
+            </div>
+          </div>
+
+          <!-- Cylinder Overbore -->
+          <div class="card-section stack-md mobile-collapse-card-body">
+            <div class="section-head-wrap" style="gap:8px">
+              <div>
+                <h3 class="section-title">Cylinder Overbore</h3>
+                <p class="section-desc">Select a standard machine-shop overbore or enter a custom oversize value.</p>
+              </div>
+              <div id="overboreEquation" class="font-mono field-meta"></div>
+            </div>
+
+            <div id="overborePresets" class="overbore-grid"></div>
+
+            <div class="custom-overbore-block">
+              <div class="field-label-row overbore-col-1" style="margin-bottom:0">
+                <label id="customOverboreLabel" for="custom-overbore-input" class="field-label">Custom Overbore (in)</label>
+                <span id="overboreRangeLabel" class="font-mono field-meta">0.000"&ndash;1.000"</span>
+              </div>
+              <div class="stepper overbore-col-1">
+                <button id="overboreDecBtn" type="button" class="step-btn step-btn-l step-btn-sm" aria-label="Decrease overbore">&minus;</button>
+                <div class="input-wrap">
+                  <span class="input-prefix">+</span>
+                  <input id="custom-overbore-input" type="number" class="num-input num-input-sm" />
+                  <span class="input-suffix" data-unit-suffix>in</span>
+                </div>
+                <button id="overboreIncBtn" type="button" class="step-btn step-btn-r step-btn-sm" aria-label="Increase overbore">+</button>
+              </div>
+              <button id="overboreClearBtn" type="button" class="btn-clear is-invisible" aria-hidden="true" tabindex="-1">Clear</button>
+              <input id="custom-overbore-slider" type="range" min="0" max="1" step="0.005" value="0" class="range-input overbore-col-1" aria-label="Custom overbore slider" />
+            </div>
+          </div>
+
+          <!-- Total Engine Displacement Readout -->
+          <div class="card-section mobile-collapse-card-body">
+            <div class="readout-grid">
+              <div class="stack-md" style="gap:20px">
+                <div>
+                  <div class="readout-label">Total Engine Displacement</div>
+                  <div id="primaryDisplacement" class="readout-values"></div>
+                </div>
+                <div id="metricsGrid" class="metrics-grid"></div>
+              </div>
+              <div id="cylinderDiagram" class="diagram-card"></div>
+            </div>
+            <div class="formula-bar font-mono">
+              Formula: &pi; &times; (Bore / 2)&sup2; &times; Stroke &times; Cylinders
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Rod & Piston Kinematics Card -->
+        <div id="kinematics-card" class="card" data-mobile-collapse="kinematics">
+          <div class="card-section stack-sm">
+            <button type="button" class="mobile-collapse-head" data-mobile-toggle="kinematics" aria-expanded="false">
+              <div class="section-head-wrap mobile-collapse-title-wrap" style="gap:8px;flex:1">
+                <div>
+                  <h2 class="section-title" style="font-size:1rem">Rod &amp; Piston Kinematics</h2>
+                  <p class="section-desc">Live piston speed (synced to Target Peak RPM), rod-to-stroke ratio, and maximum connecting rod angle.</p>
+                </div>
+                <span id="kinematicsRpmBadge" class="font-mono field-meta"></span>
+              </div>
+              <span class="mobile-collapse-chev" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+            </button>
+            <div class="mobile-collapse-body">
+              <div id="kinematicsGrid" class="kinematics-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Collapsible Theoretical Power Estimator (full width across both columns) -->
+    <section id="power-estimator" class="card">
+      <div class="collapse-header">
+        <button id="powerToggleHeader" type="button" class="collapse-trigger" aria-expanded="false" aria-controls="power-estimator-body">
+          <h2>Theoretical Power Estimator</h2>
+          <p class="section-desc">Estimated output, fuel knock guardrails, peak RPM windows, and drivetrain loss.</p>
+        </button>
+        <div class="power-actions">
+          <button id="resetPowerBtn" type="button" class="btn btn-outline btn-outline-sm" title="Reset Theoretical Power Estimator to engine defaults">
+            <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Reset defaults</span>
+          </button>
+          <button id="powerToggleBtn" type="button" class="btn btn-soft" aria-expanded="false" aria-controls="power-estimator-body">
+            <span id="powerToggleLabel">Expand</span>
+            <svg id="powerChevron" class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="power-estimator-body" class="card-section stack-lg" hidden style="border-top:1px solid var(--border)">
+        <div class="stack-md">
+          <!-- Gasoline Head / Breathing + Cam Profile (hidden in Diesel mode) -->
+          <div id="gasTiersWrap" class="power-two-col">
+            <div class="stack-sm" style="gap:6px">
+              <label for="power-head-tier-select" class="field-label">Head / Breathing Tier</label>
+              <select id="power-head-tier-select" class="select-input select-input-lg"></select>
+            </div>
+
+            <div class="stack-sm" style="gap:6px">
+              <label for="power-cam-profile-select" class="field-label">Cam Profile</label>
+              <select id="power-cam-profile-select" class="select-input select-input-lg"></select>
+            </div>
+          </div>
+
+          <!-- Diesel Tune / Fueling Tier (shown only in Diesel mode) -->
+          <div id="dieselTierWrap" class="stack-sm" style="gap:6px" hidden>
+            <label for="power-diesel-tier-select" class="field-label">Diesel Tune / Fueling Tier</label>
+            <select id="power-diesel-tier-select" class="select-input select-input-lg"></select>
+          </div>
+
+          <div class="power-two-col">
+            <div class="stack-sm" style="gap:6px">
+              <label for="power-head-material-select" class="field-label">Cylinder Head Material</label>
+              <select id="power-head-material-select" class="select-input select-input-lg"></select>
+            </div>
+
+            <div class="stack-sm" style="gap:6px">
+              <label for="power-fuel-delivery-select" class="field-label">Fuel Delivery</label>
+              <select id="power-fuel-delivery-select" class="select-input select-input-lg"></select>
+            </div>
+          </div>
+
+          <div class="power-two-col">
+            <div class="stack-sm" style="gap:6px">
+              <label for="power-aspiration-select" class="field-label">Aspiration / Power Adder</label>
+              <select id="power-aspiration-select" class="select-input select-input-lg"></select>
+            </div>
+
+            <div class="stack-sm" style="gap:6px">
+              <label for="power-fuel-type-select" class="field-label">Fuel Type</label>
+              <select id="power-fuel-type-select" class="select-input select-input-lg"></select>
+            </div>
+          </div>
+
+          <!-- Stackable Nitrous Oxide (N2O) Panel (available with NA, Turbo, or Supercharged) -->
+          <div id="nitrousPanel" class="additive-panel stack-sm">
+            <div class="section-head-wrap" style="gap:8px">
+              <div>
+                <div class="field-label-md">Nitrous Oxide (N<sub>2</sub>O)</div>
+                <p class="section-desc" style="margin-top:2px">Optional stackable dry/wet nitrous shot layered onto Naturally Aspirated, Turbocharged, or Supercharged builds.</p>
+              </div>
+              <label class="toggle-pill-check" for="power-nitrous-enabled">
+                <input id="power-nitrous-enabled" type="checkbox" />
+                <span>Enable N<sub>2</sub>O</span>
+              </label>
+            </div>
+
+            <div id="nitrousControlsWrap" class="stack-sm" hidden>
+              <div id="nitrousPresets" class="overbore-grid additive-preset-grid"></div>
+              <div class="custom-overbore-block">
+                <div class="field-label-row overbore-col-1" style="margin-bottom:0">
+                  <label for="power-nitrous-input" class="field-label">Nitrous Shot</label>
+                  <span id="powerNitrousMeta" class="font-mono field-meta">0&ndash;500 HP</span>
+                </div>
+                <div class="stepper overbore-col-1">
+                  <button id="nitrousDecBtn" type="button" class="step-btn step-btn-l step-btn-sm" aria-label="Decrease nitrous shot">&minus;</button>
+                  <div class="input-wrap">
+                    <input id="power-nitrous-input" type="number" min="0" max="500" step="25" class="num-input num-input-sm" />
+                    <span class="input-suffix">HP</span>
+                  </div>
+                  <button id="nitrousIncBtn" type="button" class="step-btn step-btn-r step-btn-sm" aria-label="Increase nitrous shot">+</button>
+                </div>
+                <button id="nitrousClearBtn" type="button" class="btn-clear is-invisible" aria-hidden="true" tabindex="-1">Clear</button>
+                <input id="power-nitrous-slider" type="range" min="0" max="500" step="25" value="100" class="range-input overbore-col-1" aria-label="Nitrous Shot slider" />
+              </div>
+              <p class="hint-text" style="margin-top:0">Dry/wet shot adds rated HP directly and increases octane demand (~+4.5 AKI per 100 HP).</p>
+            </div>
+          </div>
+
+          <!-- Conditional Pump Gas Additive / Blend (shown for <= 93 AKI) -->
+          <div id="pumpAdditiveWrap" class="additive-panel stack-sm" hidden>
+            <div class="section-head-wrap" style="gap:8px">
+              <div>
+                <div class="field-label-md">Pump Gas Additive / Blend</div>
+                <p class="section-desc" style="margin-top:2px">Optional ethanol blend, octane booster, or water/meth injection for 87&ndash;93 AKI pump gas.</p>
+              </div>
+              <div class="additive-mode-wrap">
+                <label for="power-additive-mode-select" class="sr-only">Additive Mode</label>
+                <select id="power-additive-mode-select" class="select-input select-input-sm"></select>
+              </div>
+            </div>
+
+            <div id="additiveControlsWrap" class="stack-sm" hidden>
+              <div id="additivePresets" class="overbore-grid additive-preset-grid"></div>
+              <div class="custom-overbore-block">
+                <div class="field-label-row overbore-col-1" style="margin-bottom:0">
+                  <label id="additiveValueLabel" for="power-additive-input" class="field-label">Blend Amount</label>
+                  <span id="additiveRangeLabel" class="font-mono field-meta"></span>
+                </div>
+                <div class="stepper overbore-col-1">
+                  <button id="additiveDecBtn" type="button" class="step-btn step-btn-l step-btn-sm" aria-label="Decrease additive value">&minus;</button>
+                  <div class="input-wrap">
+                    <input id="power-additive-input" type="number" class="num-input num-input-sm" />
+                    <span id="additiveSuffix" class="input-suffix">%</span>
+                  </div>
+                  <button id="additiveIncBtn" type="button" class="step-btn step-btn-r step-btn-sm" aria-label="Increase additive value">+</button>
+                </div>
+                <button id="additiveClearBtn" type="button" class="btn-clear is-invisible" aria-hidden="true" tabindex="-1">Clear</button>
+                <input id="power-additive-slider" type="range" class="range-input overbore-col-1" aria-label="Pump gas additive slider" />
+              </div>
+              <p id="additiveHint" class="hint-text" style="margin-top:0"></p>
+            </div>
+          </div>
+
+          <!-- Conditional Methanol / Nitromethane Blend (shown when Methanol or Nitromethane is selected) -->
+          <div id="methNitroWrap" class="additive-panel stack-sm" hidden>
+            <div class="section-head-wrap" style="gap:8px">
+              <div>
+                <div class="field-label-md">Methanol / Nitromethane Blend</div>
+                <p class="section-desc" style="margin-top:2px">Pick a preset ratio or slide custom % Nitromethane mixed with Methanol (M1).</p>
+              </div>
+              <span id="methNitroSummaryBadge" class="font-mono field-meta"></span>
+            </div>
+
+            <div id="methNitroPresets" class="overbore-grid additive-preset-grid"></div>
+            <div class="custom-overbore-block">
+              <div class="field-label-row overbore-col-1" style="margin-bottom:0">
+                <label for="power-meth-nitro-input" class="field-label">Nitromethane Percentage</label>
+                <span class="font-mono field-meta">0&ndash;100%</span>
+              </div>
+              <div class="stepper overbore-col-1">
+                <button id="methNitroDecBtn" type="button" class="step-btn step-btn-l step-btn-sm" aria-label="Decrease nitromethane percentage">&minus;</button>
+                <div class="input-wrap">
+                  <input id="power-meth-nitro-input" type="number" min="0" max="100" step="5" class="num-input num-input-sm" />
+                  <span class="input-suffix">%</span>
+                </div>
+                <button id="methNitroIncBtn" type="button" class="step-btn step-btn-r step-btn-sm" aria-label="Increase nitromethane percentage">+</button>
+              </div>
+              <button id="methNitroClearBtn" type="button" class="btn-clear is-invisible" aria-hidden="true" tabindex="-1">Clear</button>
+              <input id="power-meth-nitro-slider" type="range" min="0" max="100" step="1" value="0" class="range-input overbore-col-1" aria-label="Nitromethane blend percentage slider" />
+            </div>
+            <p class="hint-text" style="margin-top:0">Interpolates octane headroom (112&ndash;118) and fuel flow demand (2.1&times;&ndash;3.8&times; gasoline).</p>
+          </div>
+
+          <div class="power-top-grid" style="grid-template-columns:1fr">
+            <div class="stack-sm" style="gap:6px">
+              <div class="field-label-row" style="margin-bottom:0">
+                <label for="power-drivetrain-select" class="field-label">Drivetrain Loss</label>
+                <button id="resetDrivetrainBtn" type="button" class="btn-link-subtle" hidden>
+                  <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  <span>Reset default</span>
+                </button>
+              </div>
+              <select id="power-drivetrain-select" class="select-input select-input-lg"></select>
+              <div id="customLossWrap" class="stack-sm custom-loss-block" hidden>
+                <div class="field-label-row" style="margin-bottom:0">
+                  <label for="power-custom-loss-input" class="field-label">Custom Loss</label>
+                  <span class="font-mono field-meta">0&ndash;40%</span>
+                </div>
+                <div class="input-wrap">
+                  <input id="power-custom-loss-input" type="number" min="0" max="40" step="0.5" class="num-input num-input-rounded" />
+                  <span class="input-suffix">%</span>
+                </div>
+                <input id="power-custom-loss-slider" type="range" min="0" max="40" step="0.5" value="15" class="range-input" aria-label="Custom drivetrain loss slider" />
+              </div>
+            </div>
+          </div>
+
+          <div id="powerSlidersGrid" class="power-sliders-grid">
+            <div class="stack-sm" style="gap:8px">
+              <div class="field-label-row" style="margin-bottom:0">
+                <label for="power-rpm-input" class="field-label">Target Peak RPM</label>
+                <span class="font-mono field-meta">1,000&ndash;9,500</span>
+              </div>
+              <div class="input-wrap">
+                <input id="power-rpm-input" type="number" min="1000" max="9500" step="100" class="num-input num-input-rounded num-input-rpm" />
+                <span class="input-suffix">RPM</span>
+              </div>
+              <input id="power-rpm-slider" type="range" min="1000" max="9500" step="100" class="range-input" aria-label="Target Peak RPM slider" />
+            </div>
+
+            <div id="boostControlWrap" class="stack-sm" style="gap:8px">
+              <div class="field-label-row" style="margin-bottom:0">
+                <label id="powerBoostLabel" for="power-boost-input" class="field-label">Boost Pressure (PSI)</label>
+                <span id="powerBoostMeta" class="font-mono field-meta"></span>
+              </div>
+              <div class="input-wrap">
+                <input id="power-boost-input" type="number" class="num-input num-input-rounded" />
+                <span id="powerBoostSuffix" class="input-suffix">PSI</span>
+              </div>
+              <input id="power-boost-slider" type="range" class="range-input" aria-label="Boost Pressure slider" />
+              <label class="inline-check-row" for="power-intercooled-toggle">
+                <input id="power-intercooled-toggle" type="checkbox" />
+                <span>Intercooled <span id="intercooledHint" class="text-muted">(~0.35 AKI/psi)</span></span>
+              </label>
+            </div>
+
+            <div class="stack-sm" style="gap:8px">
+              <div class="field-label-row" style="margin-bottom:0">
+                <label for="power-compression-input" class="field-label">Static Compression (Opt.)</label>
+                <span id="powerCrMeta" class="font-mono field-meta"></span>
+              </div>
+              <div class="input-wrap">
+                <input id="power-compression-input" type="number" min="6.0" max="22.0" step="0.1" class="num-input num-input-rounded" />
+                <span class="input-suffix">: 1</span>
+              </div>
+              <input id="power-compression-slider" type="range" min="6.0" max="22.0" step="0.1" class="range-input" aria-label="Static Compression slider" />
+              <p id="powerCrHint" class="hint-text" style="margin-top:0">&plusmn;3% BMEP per point vs 10.0:1</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="power-output-box">
+          <div id="powerOutputGrid" class="power-output-grid"></div>
+          <div id="powerInsights" class="power-insights-grid"></div>
+          <div id="powerMetaBar" class="power-meta-bar font-mono"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Comparison Workbench (full width across both columns) -->
+    <section id="comparison" class="card" data-mobile-collapse="comparison">
+      <div class="card-section section-head-wrap">
+        <button type="button" class="mobile-collapse-head" data-mobile-toggle="comparison" aria-expanded="false" style="flex:1">
+          <div class="mobile-collapse-title-wrap">
+            <div class="cmp-title-row">
+              <h2 class="section-title-lg">Build Comparison</h2>
+              <span id="cmpCount" class="font-mono field-meta" style="font-size:0.75rem"></span>
+              <div id="cmpLegend" class="cmp-legend" aria-label="Comparison highlight legend" hidden>
+                <span class="legend-item"><span class="swatch swatch-high" aria-hidden="true"></span><span class="text-emerald">Highest</span></span>
+                <span class="legend-item"><span class="swatch swatch-low" aria-hidden="true"></span><span class="text-rose">Lowest</span></span>
+              </div>
+            </div>
+            <p class="section-desc">Compare stock engines, factory crank swaps, stroker kits, bore swaps, and overbore builds side by side.</p>
+          </div>
+          <span class="mobile-collapse-chev" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+
+        <div class="cmp-actions mobile-collapse-hide-on-collapsed">
+          <button id="addBuildBtn" type="button" class="btn btn-primary"></button>
+          <button id="copyCmpBtn" type="button" class="btn btn-contrast"></button>
+          <button id="exportCsvBtn" type="button" class="btn btn-outline"></button>
+          <button id="clearCmpBtn" type="button" class="btn btn-outline btn-outline-danger">
+            <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            <span>Clear Comparison</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="cmpBody" class="mobile-collapse-body"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Engine CID &amp; Stroker Calculator</span>
+      <span class="font-mono">1 in = 25.4 mm &middot; 1 CID = 16.387 cc</span>
+    </div>
+  </footer>
+
+  <!-- PC Display Size Preview Overlay (loaded from preview-devices.json) -->
+  <div id="devicePreviewOverlay" class="preview-overlay" hidden role="dialog" aria-modal="true" aria-label="Display size preview">
+    <div class="preview-bar">
+      <div class="preview-bar-left">
+        <span class="preview-eyebrow">Display Preview</span>
+        <select id="devicePreviewOverlaySelect" class="select-input device-preview-select" aria-label="Switch preview display size"></select>
+        <span id="devicePreviewDims" class="font-mono preview-dims"></span>
+      </div>
+      <div class="preview-bar-right">
+        <button id="devicePreviewRotateBtn" type="button" class="btn btn-outline btn-outline-sm" title="Rotate width and height">Rotate ⇄</button>
+        <button id="devicePreviewCloseBtn" type="button" class="btn btn-primary btn-sm" title="Exit display preview">Exit Preview</button>
+      </div>
+    </div>
+    <div id="devicePreviewStage" class="preview-stage">
+      <div id="devicePreviewFrameBox" class="preview-frame-box">
+        <iframe id="devicePreviewFrame" class="preview-iframe" title="Engine CID Calculator device preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./calculations.js"></script>
+  <script src="./app.js"></script>
+  <script src="../shared-menu.js" data-base=".." defer></script>
+</body>
+</html>

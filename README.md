@@ -14,7 +14,7 @@ A pure static HTML/CSS/JS hub designed for **GitHub Pages** with JSON-driven con
 ├── menu.json                   # Sidebar menu items
 ├── downloads.json              # Downloads modal entries
 ├── changelog.json              # Changelog modal entries
-├── engine-cid-calculator/
+├── engine-cid-calculator-v3/
 │   └── engine-cid-calculator.ico
 └── parametric-part-studio/
     └── parametric-part-studio.ico
@@ -77,5 +77,5 @@ A pure static HTML/CSS/JS hub designed for **GitHub Pages** with JSON-driven con
 
 ## Notes
 - All paths use relative `./` URLs so the site works on both user sites (`https://<user>.github.io/`) and project sites (`https://<user>.github.io/<repo>/`).
-- The placeholder URL `./downloads/engine-cid-calculator-v1.zip` in `downloads.json` and the `href` folders (`./engine-cid-calculator/`, `./parametric-part-studio/`) are ready for you to drop in your actual app files and zip packages.
+- The placeholder URL `./downloads/engine-cid-calculator-v1.zip` in `downloads.json` and the `href` folders (`./engine-cid-calculator-v3/`, `./parametric-part-studio/`) are ready for you to drop in your actual app files and zip packages.
 - Because the page loads `.json` files with `fetch()`, preview it through a local HTTP server (for example `npx serve`, VS Code Live Server, or `python -m http.server`) rather than double-clicking `index.html` over `file://`.

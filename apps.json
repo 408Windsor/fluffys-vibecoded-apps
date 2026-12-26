@@ -1,24 +1,87 @@
 [
   {
-    "id": "engine-cid-calculator",
-    "title": "Engine CID Calculator",
+    "id": "engine-cid-calculator-v0",
+    "title": "Engine CID Calculator V0",
     "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
-    "href": "./engine-cid-calculator/",
-    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator",
-    "icon": "./engine-cid-calculator/icons/engine-cid-calculator-48x48.ico",
+    "href": "./engine-cid-calculator-v0/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator-v0",
+    "icon": "./engine-cid-calculator-v0/icons/engine-cid-calculator-48x48.ico",
     "icons": {
-      "16": "./engine-cid-calculator/icons/engine-cid-calculator-16x16.png",
-      "32": "./engine-cid-calculator/icons/engine-cid-calculator-32x32.png",
-      "48": "./engine-cid-calculator/icons/engine-cid-calculator-48x48.ico",
-      "180": "./engine-cid-calculator/icons/engine-cid-calculator-180x180.png",
-      "192": "./engine-cid-calculator/icons/engine-cid-calculator-192x192.png",
-      "512": "./engine-cid-calculator/icons/engine-cid-calculator-512x512.png"
+      "16": "./engine-cid-calculator-v0/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v0/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v0/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v0/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v0/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v0/icons/engine-cid-calculator-512x512.png"
+    },
+    "category": "Engineering",
+    "tags": ["V8", "Displacement", "Automotive", "Calculator"],
+    "featured": false,
+    "status": "inactive",
+    "version": "v0.2.0"
+  },
+  {
+    "id": "engine-cid-calculator-v1",
+    "title": "Engine CID Calculator V1",
+    "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
+    "href": "./engine-cid-calculator-v1/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator-v1",
+    "icon": "./engine-cid-calculator-v1/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator-v1/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v1/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v1/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v1/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v1/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v1/icons/engine-cid-calculator-512x512.png"
+    },
+    "category": "Engineering",
+    "tags": ["V8", "Displacement", "Automotive", "Calculator"],
+    "featured": false,
+    "status": "inactive",
+    "version": "v1.3.4"
+  },
+  {
+    "id": "engine-cid-calculator-v2",
+    "title": "Engine CID Calculator V2",
+    "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
+    "href": "./engine-cid-calculator-v2/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator-v2",
+    "icon": "./engine-cid-calculator-v2/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator-v2/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v2/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v2/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v2/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v2/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v2/icons/engine-cid-calculator-512x512.png"
+    },
+    "category": "Engineering",
+    "tags": ["V8", "Displacement", "Automotive", "Calculator"],
+    "featured": false,
+    "status": "inactive",
+    "version": "v2.5.0"
+  },
+  {
+    "id": "engine-cid-calculator-v3",
+    "title": "Engine CID Calculator V3",
+    "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
+    "href": "./engine-cid-calculator-v3/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator-v3",
+    "icon": "./engine-cid-calculator-v3/icons/engine-cid-calculator-48x48.ico",
+    "icons": {
+      "16": "./engine-cid-calculator-v3/icons/engine-cid-calculator-16x16.png",
+      "32": "./engine-cid-calculator-v3/icons/engine-cid-calculator-32x32.png",
+      "48": "./engine-cid-calculator-v3/icons/engine-cid-calculator-48x48.ico",
+      "180": "./engine-cid-calculator-v3/icons/engine-cid-calculator-180x180.png",
+      "192": "./engine-cid-calculator-v3/icons/engine-cid-calculator-192x192.png",
+      "512": "./engine-cid-calculator-v3/icons/engine-cid-calculator-512x512.png"
     },
     "category": "Engineering",
     "tags": ["V8", "Displacement", "Automotive", "Calculator"],
     "featured": true,
     "status": "active",
-    "version": "v2.0.0"
+    "version": "v3.0.0"
   },
   {
     "id": "parametric-part-studio",
@@ -38,7 +101,28 @@
     "category": "3D & Parts",
     "tags": ["3D Printing", "CAD", "Parametric", "STL Export"],
     "featured": true,
-    "status": "inactive",
+    "status": "active",
     "version": "v1.0.0"
+  },
+  {
+    "id": "driveshaft-angle-calculator-v0",
+    "title": "Driveshaft Angle Calculator",
+    "description": "Analyze driveshaft working angles, pinion preload, axle wrap, critical speed whip, and crossmember shim specs for street, track, and drag builds.",
+    "href": "./driveshaft-angle-calculator-v0/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/driveshaft-angle-calculator-v0",
+    "icon": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-48x48.ico",
+    "icons": {
+      "16": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-16x16.png",
+      "32": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-32x32.png",
+      "48": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-48x48.ico",
+      "180": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-180x180.png",
+      "192": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-192x192.png",
+      "512": "./driveshaft-angle-calculator-v0/icons/driveshaft-angle-calculator-512x512.png"
+    },
+    "category": "Engineering",
+    "tags": ["Driveshaft", "Pinion Angle", "Chassis", "Automotive", "Calculator"],
+    "featured": true,
+    "status": "active",
+    "version": "v0.6.2"
   }
 ]

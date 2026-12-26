@@ -4,6 +4,7 @@
   const currentScript = document.currentScript;
   const baseAttr = (currentScript && currentScript.dataset.base) || '..';
   const BASE = baseAttr.replace(/\/+$/, '') || '.';
+  const SKIP_THEME = Boolean(currentScript && currentScript.dataset.skipTheme === 'true');
 
   const SVG_ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>',
@@ -20,6 +21,7 @@
     cube: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>',
     star: '<polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"></polygon>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>',
+    chevron: '<polyline points="6 9 12 15 18 9"></polyline>',
     close: '<line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>',
   };
 
@@ -138,7 +140,17 @@
     label.className = 'fva-sidebar-label';
     label.textContent = opts.label;
 
+    if (opts.tooltip) {
+      el.title = String(opts.tooltip);
+    }
+
     el.append(iconBox, label);
+    if (opts.version) {
+      const badge = document.createElement('span');
+      badge.className = 'fva-sidebar-version';
+      badge.textContent = String(opts.version);
+      el.appendChild(badge);
+    }
     return el;
   }
 
@@ -563,7 +575,31 @@
       fetchJson(`${BASE}/apps.json`),
       fetchJson(`${BASE}/menu.json`),
     ]).then(([appsRes, menuRes]) => {
+      const appsById = new Map();
+      const appsByDir = new Map();
+
       if (appsRes.status === 'fulfilled' && Array.isArray(appsRes.value)) {
+        for (const app of appsRes.value) {
+          if (!app || typeof app !== 'object') continue;
+          if (app.id) appsById.set(String(app.id), app);
+          if (app.href) {
+            const href = resolveFromBase(app.href);
+            if (!isExternalUrl(href)) {
+              const dir = normalizeDirPath(href);
+              if (dir) appsByDir.set(dir, app);
+            }
+          }
+        }
+
+        // Keep any in-app version badges synced to apps.json (single master source)
+        document.querySelectorAll('[data-fva-version]').forEach((node) => {
+          const appId = String(node.getAttribute('data-fva-version') || '').trim();
+          const matched = appsById.get(appId);
+          if (matched && matched.version) {
+            node.textContent = String(matched.version);
+          }
+        });
+
         const activeApps = appsRes.value.filter(isVisibleStatus);
         if (activeApps.length > 0) {
           const divider = document.createElement('div');
@@ -602,6 +638,8 @@
               iconUrl,
               iconSrcset,
               iconSizes: '28px',
+              version: app.version,
+              tooltip: app.tooltip || app.description,
               external,
               current: isCurrent,
             });
@@ -619,31 +657,159 @@
       if (menuRes.status === 'fulfilled' && Array.isArray(menuRes.value)) {
         const activeMenu = menuRes.value.filter(isVisibleStatus);
         if (activeMenu.length > 0) {
-          const divider = document.createElement('div');
-          divider.className = 'fva-sidebar-divider';
-          nav.appendChild(divider);
+          const resolveIconProps = (entry) => {
+            const iconEntries = [];
+            if (entry.icons && typeof entry.icons === 'object') {
+              for (const [k, raw] of Object.entries(entry.icons)) {
+                const sz = parseInt(k, 10);
+                if (!Number.isFinite(sz) || sz <= 0 || !isImagePath(raw)) continue;
+                if (/\.ico(\?.*)?$/i.test(String(raw).trim())) continue;
+                iconEntries.push({ size: sz, url: resolveFromBase(raw) });
+              }
+              iconEntries.sort((a, b) => a.size - b.size);
+            }
+            const preferredIcon = iconEntries.length > 0
+              ? (iconEntries.find((e) => e.size >= 56) || iconEntries[iconEntries.length - 1]).url
+              : null;
+            const iconUrl = preferredIcon || (isImagePath(entry.icon) ? resolveFromBase(entry.icon) : null);
+            const iconSrcset = iconEntries.length > 0
+              ? iconEntries.map((e) => `${e.url} ${e.size}w`).join(', ')
+              : '';
+            return { iconUrl, iconSrcset };
+          };
 
+          const SECTION_STATE_KEY = 'fva-sidebar-sections';
+          const loadSectionState = () => {
+            try {
+              const raw = localStorage.getItem(SECTION_STATE_KEY);
+              const parsed = raw ? JSON.parse(raw) : {};
+              return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (e) {
+              return {};
+            }
+          };
+          const saveSectionState = (map) => {
+            try {
+              localStorage.setItem(SECTION_STATE_KEY, JSON.stringify(map));
+            } catch (e) {}
+          };
+          const sectionState = loadSectionState();
+
+          // Group consecutive items sharing the same section
+          const groups = [];
           for (const item of activeMenu) {
-            const action = String(item.action || '').toLowerCase();
-            if (action === 'downloads' || action === 'changelog') {
-              nav.appendChild(
-                createMenuItem({
-                  label: item.label || item.id || action,
-                  iconName: item.icon || action,
-                  onClick: () => openModal(action),
-                })
-              );
-            } else if (item.href) {
-              const href = resolveFromBase(item.href);
-              const external = item.external === true || isExternalUrl(href);
-              const link = createMenuItem({
-                label: item.label || item.id || 'Link',
-                href,
-                iconName: item.icon || (external ? 'external-link' : 'link'),
-                external,
+            const itemSection = typeof item.section === 'string' && item.section.trim()
+              ? item.section.trim()
+              : '';
+            const last = groups[groups.length - 1];
+            if (last && last.section === itemSection) {
+              last.items.push(item);
+              if (item.collapsible) last.collapsible = true;
+              if (item.defaultCollapsed) last.defaultCollapsed = true;
+            } else {
+              groups.push({
+                section: itemSection,
+                collapsible: Boolean(item.collapsible),
+                defaultCollapsed: Boolean(item.defaultCollapsed),
+                items: [item],
               });
-              link.addEventListener('click', () => closeMenu());
-              nav.appendChild(link);
+            }
+          }
+
+          let groupIdx = 0;
+          for (const group of groups) {
+            const divider = document.createElement('div');
+            divider.className = 'fva-sidebar-divider';
+            nav.appendChild(divider);
+
+            const builtItems = [];
+            let containsCurrent = false;
+            for (const item of group.items) {
+              const action = String(item.action || '').toLowerCase();
+              if (action === 'downloads' || action === 'changelog') {
+                builtItems.push(
+                  createMenuItem({
+                    label: item.label || item.id || action,
+                    iconName: item.icon || action,
+                    version: item.version,
+                    tooltip: item.tooltip || item.description,
+                    onClick: () => openModal(action),
+                  })
+                );
+              } else if (item.href) {
+                const href = resolveFromBase(item.href);
+                const external = item.external === true || isExternalUrl(href);
+                const targetDir = external ? null : normalizeDirPath(href);
+                const isCurrent = Boolean(targetDir && currentDir && targetDir === currentDir);
+                if (isCurrent) containsCurrent = true;
+                const matchedApp = appsById.get(String(item.appId || item.id || '')) || (targetDir ? appsByDir.get(targetDir) : null);
+                const iconSource = (item.icons || item.icon) ? item : (matchedApp || item);
+                const { iconUrl, iconSrcset } = resolveIconProps(iconSource);
+                const resolvedVersion = (matchedApp && matchedApp.version) ? matchedApp.version : item.version;
+                const link = createMenuItem({
+                  label: item.label || item.id || (matchedApp && matchedApp.title) || 'Link',
+                  href,
+                  iconName: iconUrl ? undefined : (item.icon || (external ? 'external-link' : 'link')),
+                  iconUrl,
+                  iconSrcset,
+                  iconSizes: '28px',
+                  version: resolvedVersion,
+                  tooltip: item.tooltip || item.description || (matchedApp && matchedApp.description),
+                  external,
+                  current: isCurrent,
+                });
+                link.addEventListener('click', () => closeMenu());
+                builtItems.push(link);
+              }
+            }
+
+            if (group.section && group.collapsible) {
+              groupIdx += 1;
+              const panelId = `fvaSidebarGroup${groupIdx}`;
+              const hasSaved = Object.prototype.hasOwnProperty.call(sectionState, group.section);
+              let collapsed = containsCurrent
+                ? false
+                : hasSaved
+                  ? Boolean(sectionState[group.section])
+                  : group.defaultCollapsed;
+
+              const toggleHeader = document.createElement('button');
+              toggleHeader.type = 'button';
+              toggleHeader.className = 'fva-sidebar-section-toggle' + (collapsed ? ' is-collapsed' : '');
+              toggleHeader.setAttribute('aria-expanded', String(!collapsed));
+              toggleHeader.setAttribute('aria-controls', panelId);
+
+              const labelSpan = document.createElement('span');
+              labelSpan.textContent = group.section;
+              const chev = document.createElement('span');
+              chev.className = 'fva-sidebar-chevron';
+              chev.innerHTML = svgMarkup('chevron');
+              toggleHeader.append(labelSpan, chev);
+
+              const groupWrap = document.createElement('div');
+              groupWrap.id = panelId;
+              groupWrap.className = 'fva-sidebar-group';
+              groupWrap.hidden = collapsed;
+              for (const node of builtItems) groupWrap.appendChild(node);
+
+              toggleHeader.addEventListener('click', () => {
+                collapsed = !collapsed;
+                groupWrap.hidden = collapsed;
+                toggleHeader.classList.toggle('is-collapsed', collapsed);
+                toggleHeader.setAttribute('aria-expanded', String(!collapsed));
+                sectionState[group.section] = collapsed;
+                saveSectionState(sectionState);
+              });
+
+              nav.append(toggleHeader, groupWrap);
+            } else {
+              if (group.section) {
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'fva-sidebar-section';
+                sectionEl.textContent = group.section;
+                nav.appendChild(sectionEl);
+              }
+              for (const node of builtItems) nav.appendChild(node);
             }
           }
         }
@@ -735,7 +901,7 @@
   }
 
   function initAll() {
-    initThemeToggle();
+    if (!SKIP_THEME) initThemeToggle();
     mount();
   }
 
