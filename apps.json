@@ -81,7 +81,7 @@
     "tags": ["V8", "Displacement", "Automotive", "Calculator"],
     "featured": true,
     "status": "active",
-    "version": "v3.0.0"
+    "version": "v3.0.1"
   },
   {
     "id": "parametric-part-studio",
@@ -102,7 +102,7 @@
     "tags": ["3D Printing", "CAD", "Parametric", "STL Export"],
     "featured": true,
     "status": "active",
-    "version": "v1.0.0"
+    "version": "v1.0.1"
   },
   {
     "id": "driveshaft-angle-calculator-v0",
@@ -123,6 +123,27 @@
     "tags": ["Driveshaft", "Pinion Angle", "Chassis", "Automotive", "Calculator"],
     "featured": true,
     "status": "active",
-    "version": "v0.6.3"
+    "version": "v0.6.4"
+  },
+  {
+    "id": "interactive-inch-ruler-v1",
+    "title": "Interactive Inch Ruler",
+    "description": "Explore fractional inch measurements with color-coded ticks (halves to 64ths), smart fraction/metric search, live mm/cm/m conversions, and 1–5 inch scale.",
+    "href": "./interactive-inch-ruler-v1/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/interactive-inch-ruler-v1",
+    "icon": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-48x48.ico",
+    "icons": {
+      "16": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-16x16.png",
+      "32": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-32x32.png",
+      "48": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-48x48.ico",
+      "180": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-180x180.png",
+      "192": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-192x192.png",
+      "512": "./interactive-inch-ruler-v1/icons/interactive-inch-ruler-512x512.png"
+    },
+    "category": "Engineering",
+    "tags": ["Ruler", "Fractions", "Metric", "Measurement", "Tool"],
+    "featured": true,
+    "status": "active",
+    "version": "v1.0.0"
   }
 ]

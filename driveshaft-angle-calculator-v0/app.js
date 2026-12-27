@@ -198,6 +198,22 @@
   let savedSlots = loadSavedSlots();
   let selectedSlotIds = [];
   let lastBasePresetKey = 'sn95_stock';
+  let activeSliderCount = 0;
+  let canvasRafId = null;
+  let pendingCanvasArgs = null;
+
+  function scheduleSliderCanvasDraw(loadRes, staticRes, spicerLimit, diag) {
+    pendingCanvasArgs = [loadRes, staticRes, spicerLimit, diag];
+    if (canvasRafId !== null) return;
+    canvasRafId = requestAnimationFrame(() => {
+      canvasRafId = null;
+      if (pendingCanvasArgs) {
+        const args = pendingCanvasArgs;
+        pendingCanvasArgs = null;
+        drawCanvas(args[0], args[1], args[2], args[3]);
+      }
+    });
+  }
 
   function isLightTheme() {
     return document.documentElement.getAttribute('data-theme') === 'light';
@@ -1851,7 +1867,7 @@
     syncUnitLabelsAndInputs();
   }
 
-  function renderAll(skipSave) {
+  function renderAll(skipSave, isLiveDrag) {
     const staticRes = computeAnglesFor(state, false);
     const loadRes = computeAnglesFor(state, true);
     const rpm = computeDriveshaftRpmFor(state);
@@ -1860,11 +1876,7 @@
     const diag = evaluateDiagnosticsFor(state, loadRes, rpm, spicerLimit, crit);
     lastRender = { staticRes, loadRes, rpm, spicerLimit, crit, diag };
 
-    if (!skipSave) saveState();
-
-    document.querySelectorAll('.preset-chip').forEach((b) => {
-      b.classList.toggle('active', state.activePreset !== null && b.dataset.preset === state.activePreset);
-    });
+    if (!skipSave && !isLiveDrag) saveState();
 
     const estWrap = WOT_WRAP_MAP[state.susp][state.bushing];
     $('bushingWrapHint').textContent = `Est. WOT Pinion Climb (${SUSP_LABELS[state.susp]}): +${estWrap.toFixed(1)}°`;
@@ -1874,6 +1886,23 @@
     $('readoutPinion').textContent = `${state.pinionMag.toFixed(1)}° Nose ${state.pinionDir === 'up' ? 'Up' : 'Down'}`;
     $('wrapReadout').textContent = `${state.pinionClimb >= 0 ? '+' : ''}${state.pinionClimb.toFixed(1)}°`;
     $('squatDeltaReadout').textContent = `ΔShaft = ${loadRes.squatDeg >= 0 ? '+' : ''}${loadRes.squatDeg.toFixed(2)}°`;
+
+    $('badgeLayout').textContent = loadRes.layoutBadge;
+    $('canvasTitle').textContent = state.plane === 'side' ? 'Car Chassis Side-Elevation CAD' : 'Car Chassis Top-Down Plan View';
+    $('staticVsLoadBadge').textContent = `Static Preload: ${staticRes.preload >= 0 ? '+' : ''}${staticRes.preload.toFixed(1)}°  |  Active Preload: ${loadRes.preload >= 0 ? '+' : ''}${loadRes.preload.toFixed(1)}°`;
+    $('suspReadoutFooter').textContent = `${SUSP_LABELS[state.susp]} • ${state.bushing.toUpperCase()} Bushings`;
+
+    // Skip heavy DOM rebuilds & localStorage writes during active slider drag to prevent mobile layout jumping/flicker
+    if (isLiveDrag) {
+      updateResetButtons();
+      scheduleSliderCanvasDraw(loadRes, staticRes, spicerLimit, diag);
+      refreshPinnedTooltip();
+      return;
+    }
+
+    document.querySelectorAll('.preset-chip').forEach((b) => {
+      b.classList.toggle('active', state.activePreset !== null && b.dataset.preset === state.activePreset);
+    });
 
     const hasDynamic = Math.abs(state.pinionClimb) > 0.05 || (state.susp !== 'irs' && Math.abs(state.squat) > 0.05);
     const ghostHint = $('ghostStatusHint');
@@ -1887,11 +1916,6 @@
         ghostHint.textContent = 'Currently at Static Ride Height (ghost matches active) — click Launch / Cruise / Decel or adjust wrap/squat above to see the dashed ghost.';
       }
     }
-
-    $('badgeLayout').textContent = loadRes.layoutBadge;
-    $('canvasTitle').textContent = state.plane === 'side' ? 'Car Chassis Side-Elevation CAD' : 'Car Chassis Top-Down Plan View';
-    $('staticVsLoadBadge').textContent = `Static Preload: ${staticRes.preload >= 0 ? '+' : ''}${staticRes.preload.toFixed(1)}°  |  Active Preload: ${loadRes.preload >= 0 ? '+' : ''}${loadRes.preload.toFixed(1)}°`;
-    $('suspReadoutFooter').textContent = `${SUSP_LABELS[state.susp]} • ${state.bushing.toUpperCase()} Bushings`;
 
     $('rpmReadoutBadge').textContent = `${Math.round(rpm)} RPM`;
     $('spicerRpmHint').innerHTML = `Spicer Max Operating Angle at ${Math.round(rpm)} RPM: <strong>${spicerLimit.toFixed(1)}°</strong>`;
@@ -2028,13 +2052,38 @@
     renderAll();
   }
 
+  function attachSliderLifecycle(rangeEl) {
+    let dragging = false;
+    const start = () => {
+      if (!dragging) {
+        dragging = true;
+        activeSliderCount++;
+      }
+    };
+    const end = () => {
+      if (dragging) {
+        dragging = false;
+        activeSliderCount = Math.max(0, activeSliderCount - 1);
+        renderAll(false, false);
+      }
+    };
+    rangeEl.addEventListener('pointerdown', start);
+    rangeEl.addEventListener('touchstart', start, { passive: true });
+    rangeEl.addEventListener('pointerup', end);
+    rangeEl.addEventListener('pointercancel', end);
+    rangeEl.addEventListener('touchend', end);
+    rangeEl.addEventListener('touchcancel', end);
+    rangeEl.addEventListener('change', () => renderAll(false, false));
+  }
+
   function bindRangeNum(rId, nId, key, clearPreset) {
     const r = $(rId), n = $(nId);
+    attachSliderLifecycle(r);
     r.addEventListener('input', () => {
       state[key] = parseFloat(r.value) || 0;
       n.value = state[key].toFixed(1);
       if (clearPreset) state.activePreset = null;
-      renderAll();
+      renderAll(false, activeSliderCount > 0);
     });
     n.addEventListener('input', () => {
       const v = parseFloat(n.value);
@@ -2052,11 +2101,12 @@
   bindRangeNum('rangeWrap', 'numWrap', 'pinionClimb', false);
 
   // Unit-aware squat binding
+  attachSliderLifecycle($('rangeSquat'));
   $('rangeSquat').addEventListener('input', () => {
     const raw = parseFloat($('rangeSquat').value) || 0;
     state.squat = fromDispLen(raw);
     $('numSquat').value = isMetric() ? String(Math.round(raw)) : raw.toFixed(1);
-    renderAll();
+    renderAll(false, activeSliderCount > 0);
   });
   $('numSquat').addEventListener('input', () => {
     const raw = parseFloat($('numSquat').value);

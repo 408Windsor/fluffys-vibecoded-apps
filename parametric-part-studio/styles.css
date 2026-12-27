@@ -2212,3 +2212,16 @@ body.pps-is-fullscreen {
   background: var(--surface-alt);
   flex-shrink: 0;
 }
+
+/* Prevent iOS Safari auto-zoom when focusing inputs/selects on mobile & touch devices */
+@media (max-width: 768px), (pointer: coarse) {
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea,
+  .pps-input,
+  .pps-select {
+    font-size: 16px !important;
+  }
+}

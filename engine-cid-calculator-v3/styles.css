@@ -220,17 +220,15 @@ svg.lucide {
 .text-strong { color: var(--text-strong); }
 
 /* ==========================================================================
-   Floating Top Corner Controls & Footer (matches home page)
+   Top Bar & Footer
    ========================================================================== */
 .app-header {
-  position: absolute;
-  top: 20px;
-  left: 24px;
-  right: 24px;
+  position: relative;
   z-index: 20;
-  pointer-events: none;
-  background: transparent;
-  border: none;
+  width: 100%;
+  padding: 14px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
@@ -249,23 +247,56 @@ svg.lucide {
 .header-right {
   display: flex;
   align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.header-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  pointer-events: auto;
+  min-width: 0;
 }
 
 .app-hero-title {
-  margin: 0 0 8px;
-  text-align: center;
+  margin: 0;
+  text-align: left;
   font-family: "Outfit", Inter, system-ui, sans-serif;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--text-strong);
+  line-height: 1.2;
 }
 
 .app-hero-title a {
   color: inherit;
   text-decoration: none;
+}
+
+.header-version-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .app-hero-title {
+    font-size: 1rem;
+  }
 }
 
 .app-footer {
@@ -301,18 +332,6 @@ svg.lucide {
   display: flex;
   flex-direction: column;
   gap: 28px;
-}
-
-.app-page-head {
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 48px;
-}
-
-.app-page-head .app-hero-title {
-  margin: 0;
 }
 
 .workspace-grid {
@@ -2246,5 +2265,18 @@ svg.lucide {
   [data-mobile-collapse="calculator"].is-mobile-collapsed .engine-header-title {
     font-size: 1.05rem;
     line-height: 1.25;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs/selects on mobile & touch devices */
+@media (max-width: 768px), (pointer: coarse) {
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea,
+  .select-input,
+  .num-input {
+    font-size: 16px !important;
   }
 }

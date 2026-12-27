@@ -1,5 +1,57 @@
 [
   {
+    "id": "2026-12-26",
+    "date": "2026-12-26",
+    "sections": [
+      {
+        "title": "Interactive Inch Ruler",
+        "items": [
+          "Converted Interactive Inch Ruler to static HTML, CSS, and JS for GitHub Pages.",
+          "Added a Tick labels dropdown (Whole only, Halves, Quarters, Eighths, Sixteenths, 32nds, and 64ths) with automatic non-overlapping descending bands and ResizeObserver responsiveness so every fractional measurement can be displayed directly on the ruler.",
+          "Removed the redundant bottom Measurement range slider and balanced the Precision, Ruler scale, and Tick labels dropdowns into a clean 3-column footer row.",
+          "Added localStorage persistence (inch_ruler_v1_state) so precision, ruler scale, tick label level, metric unit, and last measurement are remembered across reloads.",
+          "Improved 1/32\" and 1/64\" tick label visibility with upright horizontal staggered badges (no sideways rotation), brighter high-contrast gold/pink colors (#ffd166 / #ff8ec7), wider spacing between rows/pills, softened background tick-line opacity, and labels layered cleanly above the active indicator line.",
+          "Switched the app to a full-viewport edge-to-edge layout with an integrated top bar (menu trigger and \"Interactive Inch Ruler\" title on the left, color legend centered on desktop and cleanly centered below on mobile) and automatically hides overly crowded fine tick labels on longer scales (showing a clear hint with the max readable scale while keeping all tick marks hoverable).",
+          "Prevented iOS Safari auto-zoom on the measurement search input by using 16px font-size on touch/mobile viewports (both portrait and landscape) and added enterkeyhint=\"go\".",
+          "Fixed header legend flicker while dragging the ruler by mounting the legend DOM nodes once, updating active/disabled classes in place (without color/opacity transitions), suppressing rapid .is-current highlight jumps while dragging (updating cleanly on release), and disabling badge/indicator color transitions during active drag.",
+          "Added a header version pill badge next to the title synced to apps.json (data-fva-version=\"interactive-inch-ruler-v1\", v1.0.0).",
+          "Updated Interactive Inch Ruler to match the hub light/dark slate-blue design tokens (#0b0f17/#121722 dark, #f3f6fb/#ffffff light), added the shared sun/moon #themeToggle button in the top-right header bar (synced via localStorage['fva-theme']), and switched all 7 fraction family colors to zero-flicker CSS custom properties with high-contrast dark and light palettes.",
+          "Added a fixed-width Reset defaults button next to the metric unit switcher to restore 1 9/16\", 1/16 in precision, 2 in scale, Quarters tick labels, and mm while clearing saved localStorage preferences (no size shift when flashing \"Reset!\"), and tightened desktop vertical spacing so the full ruler and controls fit cleanly on screen.",
+          "Wired multi-size favicons, apple-touch-icon, Open Graph metadata (interactive-inch-ruler-v1/icons/), and the shared hub sidebar menu (data-skip-theme=\"true\")."
+        ]
+      },
+      {
+        "title": "Driveshaft Angle Calculator",
+        "items": [
+          "Fixed mobile slider flicker/layout jumping by skipping heavy DOM rebuilds (telemetry, diagnostics, advisor list, saved build slots, print summary) and localStorage writes during active slider drags, coalescing canvas redraws via requestAnimationFrame, committing full updates on release, enlarging range touch height (28px, touch-action: pan-x), and adding overflow-anchor: none.",
+          "Prevented iOS Safari auto-zoom on number/text inputs and selects by setting font-size: 16px on mobile/touch viewports.",
+          "Added a header version pill badge synced to apps.json (data-fva-version=\"driveshaft-angle-calculator-v0\") and bumped version to v0.6.4."
+        ]
+      },
+      {
+        "title": "Engine CID Calculator V3",
+        "items": [
+          "Prevented iOS Safari auto-zoom when focusing inputs and dropdowns by setting font-size: 16px on mobile/touch viewports.",
+          "Moved the \"Engine CID Calculator\" title into the top-left header bar to match DAC, PPS, and Interactive Inch Ruler, added a header version pill badge synced to apps.json (data-fva-version=\"engine-cid-calculator-v3\"), and bumped version to v3.0.1."
+        ]
+      },
+      {
+        "title": "Parametric Part Studio",
+        "items": [
+          "Prevented iOS Safari auto-zoom when focusing inputs and dropdowns by setting font-size: 16px on mobile/touch viewports.",
+          "Updated header version fallback badge and bumped version to v1.0.1."
+        ]
+      },
+      {
+        "title": "Website Hub",
+        "items": [
+          "Added Interactive Inch Ruler (interactive-inch-ruler-v1/, v1.0.0) as an active featured app in apps.json with multi-size icon paths.",
+          "Fixed horizontal overflow inside the shared Changelog modal on mobile by locking overflow-x: hidden on .fva-modal-body and adding overflow-wrap: anywhere on changelog cards/items so long paths and keys wrap cleanly."
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-25",
     "date": "2026-12-25",
     "sections": [

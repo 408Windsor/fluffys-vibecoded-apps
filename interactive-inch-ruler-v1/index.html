@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Inch Ruler</title>
+    <link rel="icon" href="./icons/interactive-inch-ruler-48x48.ico?v=1" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/interactive-inch-ruler-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/interactive-inch-ruler-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/interactive-inch-ruler-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/interactive-inch-ruler-180x180.png" />
+    <meta
+      name="description"
+      content="An interactive fractional inch ruler with color-coded subdivisions, selectable precision from halves to sixteenths, thirty-seconds, and sixty-fourths, metric conversions, measurement search, and configurable scale from 1 to 5 inches."
+    />
+    <meta property="og:title" content="Interactive Inch Ruler" />
+    <meta
+      property="og:description"
+      content="An interactive fractional inch ruler with color-coded subdivisions, selectable precision from halves to sixteenths, and configurable scale from 1 to 5 inches."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./icons/interactive-inch-ruler-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("fva-theme");
+          var theme = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../shared-menu.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <h1 class="sr-only">Interactive Inch Ruler</h1>
+
+      <section
+        id="rulerCard"
+        aria-label="Interactive fractional inch ruler"
+        class="ruler-card"
+      >
+        <!-- Full-Width Top Bar: Menu + App Title (left), Color Legend (center), Theme Toggle (right) -->
+        <header class="app-topbar">
+          <div class="topbar-head-row">
+            <div class="topbar-left">
+              <button
+                id="appMenuToggle"
+                type="button"
+                class="fva-menu-btn topbar-menu-btn"
+                aria-label="Open navigation menu"
+                title="Menu"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+              </button>
+              <span class="topbar-title">Interactive Inch Ruler</span>
+              <span class="topbar-version-badge" data-fva-version="interactive-inch-ruler-v1">v1.0.0</span>
+            </div>
+
+            <div class="topbar-right topbar-right-mobile">
+              <button
+                id="themeToggle"
+                class="fva-menu-btn fva-theme-btn"
+                type="button"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+              >
+                <svg class="fva-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.5"></circle>
+                  <line x1="12" y1="2.5" x2="12" y2="5"></line>
+                  <line x1="12" y1="19" x2="12" y2="21.5"></line>
+                  <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                  <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                  <line x1="2.5" y1="12" x2="5" y2="12"></line>
+                  <line x1="19" y1="12" x2="21.5" y2="12"></line>
+                  <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                  <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="fva-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="rulerLegend"
+            class="ruler-legend"
+            aria-label="Fraction color key"
+          ></div>
+        </header>
+
+        <!-- Measurement Search Bar -->
+        <div class="search-section">
+          <form
+            id="measurementSearchForm"
+            role="search"
+            aria-label="Search measurement"
+            class="search-form"
+          >
+            <div class="search-input-wrap">
+              <svg
+                class="search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="measurement-search"
+                type="text"
+                enterkeyhint="go"
+                placeholder='Search measurement (e.g. 21/32", 4 21/32", 1.5625, 30 mm)'
+                aria-label="Jump to measurement"
+                data-testid="measurement-search-input"
+                autocomplete="off"
+                spellcheck="false"
+                class="search-input"
+              />
+              <button
+                id="searchClearBtn"
+                type="button"
+                aria-label="Clear search"
+                class="search-clear-btn"
+                hidden
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="submit"
+              data-testid="measurement-search-submit"
+              class="search-go-btn"
+            >
+              Go
+            </button>
+          </form>
+
+          <p
+            id="measurement-search-error"
+            role="alert"
+            data-testid="measurement-search-error"
+            class="search-error"
+            hidden
+          ></p>
+
+          <div
+            id="measurement-search-preview"
+            role="status"
+            aria-live="polite"
+            class="search-preview"
+            hidden
+          ></div>
+        </div>
+
+        <!-- Interactive Ruler Stage -->
+        <div class="ruler-stage-wrap">
+          <div id="rulerScrollViewport" class="ruler-scroll-viewport">
+            <div
+              id="rulerStage"
+              role="slider"
+              tabindex="0"
+              aria-label="Interactive ruler measurement position"
+              aria-valuemin="0"
+              aria-valuemax="2"
+              aria-valuenow="1.5625"
+              aria-valuetext="1 9/16 in"
+              data-testid="ruler-stage"
+              class="ruler-stage"
+            >
+              <!-- Upper zone: Floating value badge + connector + shaded bar -->
+              <div class="ruler-upper">
+                <div class="ruler-zero-line" aria-hidden="true"></div>
+
+                <div
+                  id="rulerFloatingBadge"
+                  data-testid="ruler-floating-badge"
+                  class="ruler-floating-badge"
+                >1 9/16"</div>
+
+                <div id="rulerFillBar" class="ruler-fill-bar" aria-hidden="true"></div>
+                <div id="rulerIndicatorUpper" class="ruler-indicator-upper" aria-hidden="true"></div>
+
+                <div id="rulerHandle" class="ruler-handle" aria-hidden="true">
+                  <span class="handle-grip"></span>
+                  <span class="handle-grip"></span>
+                  <span class="handle-grip"></span>
+                </div>
+
+                <div id="rulerHoverGuideUpper" class="ruler-hover-upper" aria-hidden="true" hidden>
+                  <span id="rulerHoverPill" class="ruler-hover-pill"></span>
+                </div>
+              </div>
+
+              <!-- Ruler body with ticks -->
+              <div id="rulerBody" class="ruler-body">
+                <div class="ruler-top-shadow" aria-hidden="true"></div>
+                <div id="rulerHoverGuideLower" class="ruler-hover-lower" aria-hidden="true" hidden></div>
+                <div id="rulerTicksLayer" class="ruler-ticks-layer"></div>
+                <div id="rulerIndicatorLower" class="ruler-indicator-lower" aria-hidden="true"></div>
+              </div>
+
+              <!-- Whole-inch numeric row below the ruler body -->
+              <div id="rulerWholeLabels" class="ruler-whole-labels"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Readout Strip (Imperial + Metric + mm/cm/m switcher) -->
+        <div class="readout-strip">
+          <div class="readout-grid readout-grid-primary" aria-live="polite" aria-atomic="true">
+            <div class="readout-cell">
+              <span class="readout-label">Simplified</span>
+              <span id="readoutSimplified" data-testid="readout-simplified" class="readout-value">1 9/16 in</span>
+            </div>
+            <div class="readout-cell">
+              <span id="readoutPrecisionLabel" data-testid="readout-precision-label" class="readout-label">Sixteenths</span>
+              <span id="readoutPrecision" data-testid="readout-precision" class="readout-value">25/16 in</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">Decimal</span>
+              <span id="readoutDecimal" data-testid="readout-decimal" class="readout-value">1.5625 in</span>
+            </div>
+          </div>
+
+          <div
+            data-testid="metric-readout-row"
+            class="readout-grid readout-grid-metric"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div class="readout-cell">
+              <span id="readoutMetricRoundedLabel" class="readout-label-metric">Rounded (mm)</span>
+              <span id="readoutMetricRounded" data-testid="readout-metric-rounded" class="readout-value-metric">39.69 mm</span>
+            </div>
+            <div class="readout-cell">
+              <span id="readoutMetricStepLabel" class="readout-label-metric">Per 1/16 in</span>
+              <span id="readoutMetricStep" data-testid="readout-metric-step" class="readout-value-metric">1.5875 mm</span>
+            </div>
+            <div class="readout-cell">
+              <span id="readoutMetricExactLabel" class="readout-label-metric">Exact (mm)</span>
+              <span id="readoutMetricExact" data-testid="readout-metric-exact" class="readout-value-metric">39.6875 mm</span>
+            </div>
+          </div>
+
+          <div class="metric-switch-bar">
+            <div role="group" aria-label="Metric unit" class="metric-switch">
+              <button type="button" class="metric-btn is-selected" data-metric-unit="mm" data-testid="metric-unit-mm" aria-pressed="true" aria-label="Show metric in millimeters">mm</button>
+              <button type="button" class="metric-btn" data-metric-unit="cm" data-testid="metric-unit-cm" aria-pressed="false" aria-label="Show metric in centimeters">cm</button>
+              <button type="button" class="metric-btn" data-metric-unit="m" data-testid="metric-unit-m" aria-pressed="false" aria-label="Show metric in meters">m</button>
+            </div>
+            <button
+              id="resetDefaultsBtn"
+              type="button"
+              class="reset-btn"
+              title="Reset to default settings (1 9/16&quot;, 1/16 in precision, 2 in scale, Quarters labels, mm)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="reset-label-stack">
+                <span class="reset-label-measure" aria-hidden="true">Reset defaults</span>
+                <span id="resetDefaultsLabel" class="reset-label-text">Reset defaults</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Precision, Scale & Tick Labels -->
+        <div class="controls-panel">
+          <div class="dropdowns-grid">
+            <!-- Precision Custom Dropdown -->
+            <div class="dropdown" id="precisionDropdown">
+              <label id="precision-select-label" for="precision-select" class="control-label">Precision</label>
+              <button
+                id="precision-select"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="precision-select-label precision-select"
+                class="dropdown-trigger"
+              >
+                <span class="dropdown-value">Sixteenths (1/16 in)</span>
+                <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul
+                id="precision-select-listbox"
+                role="listbox"
+                aria-labelledby="precision-select-label"
+                tabindex="-1"
+                class="dropdown-menu"
+                hidden
+              ></ul>
+            </div>
+
+            <!-- Ruler Scale Custom Dropdown -->
+            <div class="dropdown" id="scaleDropdown">
+              <label id="scale-select-label" for="scale-select" class="control-label">Ruler scale</label>
+              <button
+                id="scale-select"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="scale-select-label scale-select"
+                class="dropdown-trigger"
+              >
+                <span class="dropdown-value">2 in</span>
+                <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul
+                id="scale-select-listbox"
+                role="listbox"
+                aria-labelledby="scale-select-label"
+                tabindex="-1"
+                class="dropdown-menu"
+                hidden
+              ></ul>
+            </div>
+
+            <!-- Tick Labels Custom Dropdown -->
+            <div class="dropdown" id="tickLabelsDropdown">
+              <label id="tick-labels-select-label" for="tick-labels-select" class="control-label">Tick labels</label>
+              <button
+                id="tick-labels-select"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="tick-labels-select-label tick-labels-select"
+                class="dropdown-trigger"
+              >
+                <span class="dropdown-value">Quarters (1/4 in)</span>
+                <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul
+                id="tick-labels-select-listbox"
+                role="listbox"
+                aria-labelledby="tick-labels-select-label"
+                tabindex="-1"
+                class="dropdown-menu"
+                hidden
+              ></ul>
+            </div>
+          </div>
+
+          <p id="labelDensityHint" class="density-hint" hidden></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./rulerMath.js"></script>
+    <script src="./app.js"></script>
+    <script src="../shared-menu.js" data-base=".." defer></script>
+  </body>
+</html>
