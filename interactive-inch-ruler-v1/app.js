@@ -938,5 +938,31 @@
     window.addEventListener('resize', () => renderTicks());
   }
 
+  // Support deep-link prefill via ?q= (e.g., ../interactive-inch-ruler-v1/?q=30mm from Unit Converter)
+  function applyQueryParamOnBoot() {
+    try {
+      const q = new URLSearchParams(window.location.search).get('q');
+      if (!q || !q.trim()) return;
+      const result = M.parseMeasurementQuery(q);
+      if (result && result.ok) {
+        state.precision = result.precision;
+        if (state.labelLevel > result.precision) state.labelLevel = result.precision;
+        state.scale = result.scale;
+        state.valueUnits = result.units;
+        if (result.metricUnit) state.metricUnit = result.metricUnit;
+        state.searchQuery = '';
+        state.submittedError = null;
+        el.searchInput.value = '';
+      } else {
+        state.searchQuery = q;
+        el.searchInput.value = q;
+        state.submittedError = (result && result.error) || 'Could not parse linked measurement.';
+      }
+    } catch {
+      // Ignore malformed query strings
+    }
+  }
+
+  applyQueryParamOnBoot();
   render();
 })();

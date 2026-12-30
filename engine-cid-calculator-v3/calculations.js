@@ -947,7 +947,7 @@
     if (builds.length === 0) return '';
     const baselineCid = builds[0].cid;
     const lines = [
-      `FORD ENGINE DISPLACEMENT COMPARISON (${unit === 'imperial' ? 'IMPERIAL' : 'METRIC'})`,
+      `ENGINE DISPLACEMENT COMPARISON (${unit === 'imperial' ? 'IMPERIAL' : 'METRIC'})`,
       `Generated: ${new Date().toLocaleString()}`,
       '='.repeat(78),
     ];

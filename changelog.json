@@ -1,5 +1,75 @@
 [
   {
+    "id": "2026-12-29",
+    "date": "2026-12-29",
+    "sections": [
+      {
+        "title": "Unit Converter",
+        "items": [
+          "Added fractional inch input parsing for Length (in) in both directions — supports mixed numbers (e.g., 1 1/4, 1-1/4, 12 3/16\"), simple fractions (3/8, 5/16, 1/64), trailing inch labels (in / \"), and Unicode fractions (¼, ½, ¾, ⅜, etc.) alongside standard decimals.",
+          "Added \"0 or 1 1/4\" placeholder/tooltip hint when either field is set to Inches, preserves fractional text in conversion history entries, and normalizes to decimal if switching away from Inches on the active field.",
+          "Added fractional Feet & Inches shorthand parsing to Length (ft) in both directions — supports 5' 6\", 5' 6 1/2\", 5'6-1/2\", 5 ft 6 in, 5' 6½\", 5' 1/2\", plain fractional feet (5 1/2, 3/4), history preservation, placeholder/tooltip hints, and decimal normalization when switching units.",
+          "Reorganized the Length \"About equal to\" quick equivalents grid into a stable 2×3 layout — Metric row (mm, cm, m) above Imperial row (mil, in, ft), smallest to largest — replacing Micron (µm) with Feet (ft) so cards never shuffle randomly when switching units.",
+          "Added live thousands-comma formatting to both From and To input boxes (and history entries) across all 13 categories with caret preservation during typing, preserving commas on Copy and leaving fractions, feet+inches shorthand, and scientific notation clean.",
+          "Added an ECID V3-style confirmation warning dialog when clearing conversion history or the current From/To inputs (Cancel focused by default, Escape/backdrop dismiss, and danger-red confirm button)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-27",
+    "date": "2026-12-27",
+    "sections": [
+      {
+        "title": "Unit Converter",
+        "items": [
+          "Converted Unit Converter from React/TypeScript/Vite into zero-build static HTML, CSS, and JS under unit-converter-v1/ (index.html, styles.css, units.js, converter.js, app.js) with all 13 measurement categories, bidirectional live conversion, formula hints, Decimal (1000) / Binary (1024) data toggle, precision selector, fractional inch readout with miniature SVG ruler, companion link to Interactive Inch Ruler, quick equivalents, and localStorage history (unit_converter_v1_*).",
+          "Integrated the hub light/dark slate-blue design tokens, shared sidebar menu (shared-menu.css / shared-menu.js), synced header version pill (data-fva-version=\"unit-converter-v1\"), sun/moon #themeToggle (localStorage['fva-theme']), multi-size favicons/OG tags (unit-converter-v1/icons/), and 16px mobile/touch select sizing to prevent iOS Safari auto-zoom.",
+          "Updated icon paths to use the renamed unit-converter-192x192.png and unit-converter-512x512.png assets, and wired Open in Inch Ruler to pass the converted measurement via ?q=.",
+          "Simplified the Clear/Reset button into a dedicated Clear button and set all categories to start blank (matching Windows Calculator)."
+        ]
+      },
+      {
+        "title": "Interactive Inch Ruler",
+        "items": [
+          "Added ?q= URL query prefill support (e.g., ?q=1.1811 or ?q=30mm) so companion links from Unit Converter jump directly to the requested measurement (showing an inline search error if out of range), and bumped version to v1.0.1.",
+          "Added the app icon next to the title in the top-left header bar to match Unit Converter."
+        ]
+      },
+      {
+        "title": "Engine CID Calculator V3",
+        "items": [
+          "Added the app icon next to the title in the top-left header bar to match Unit Converter, fixed mobile header alignment so the icon, title, and version badge stay on a single row without wrapping, and removed stale mobile header offsets (top/left/right) with overflow-x: clip to eliminate horizontal page overflow and clipping of the theme button.",
+          "Refactored the engine catalog into modular per-brand files under engine-cid-calculator-v3/brands/ (moved all 127 Ford engines verbatim into brands/ford.js with a shared data.js registry) so future brands drop in as standalone zero-build files.",
+          "Added an \"All Brands\" option to the Brand dropdown (with brand-labeled family options and optgroups, plus cross-brand search across engines and stroker recipes).",
+          "Added Chevrolet / GM (brands/chevrolet.js — 73 engines across 14 families: Small-Block Chevy, LT1/LT4 Gen II, W-Series 348/409, Big-Block Chevy, LS Gen III/IV, LT Gen V/VI including LT2 & LT7 ZR1, GM Ecotec/I4, GM V6/I6, Pontiac V8, Oldsmobile V8, Buick V8, Cadillac V8, Detroit Diesel, and Duramax Diesel) with factory specs, crank/bore/deck swaps, and matching presets.json recipes.",
+          "Added Dodge / Mopar (brands/mopar.js — 38 engines across 12 families: Slant-6, Early HEMI FirePower, Poly A-Engine, LA / Magnum, B Big-Block, RB / 426 HEMI, Gen III HEMI including Hellcat/Demon/Hellephant, Viper / Magnum V10, SRT-4 Turbo I4, Pentastar V6, Hurricane Twin-Turbo I6, and Cummins Diesel) with factory specs, crank/bore/deck swaps, and matching presets.json recipes.",
+          "Expanded quick-build recipes across 40 GM and Mopar engines (+57 recipes) so every single engine has at least 2 quick builds including stroker and/or overbore options (e.g., Hurricane SO/HO 3.08L strokers, LT7 5.6L flat-plane stroker, 3.0L Duramax 3.08L, Cummins 5.9/6.7, SRT-4 2.5L, Pentastar 3.75L, Ecotec, and 3800 L36/L67).",
+          "Styled the missing .ob-btn preset chips to match ECID V3's dark/light theme tokens (fixing raw browser styling on Nitrous Oxide, Pump Gas Additive/Blend, and Methanol/Nitromethane buttons) and arranged the Nitrous shot buttons in a balanced 2×3 grid.",
+          "Generalized the comparison export header in calculations.js to \"ENGINE DISPLACEMENT COMPARISON\", updated index.html and apps.json descriptions to be future-proof for multi-brand expansion, and bumped version to v3.2.0 (+1 minor per brand added: Chevrolet / GM and Dodge / Mopar)."
+        ]
+      },
+      {
+        "title": "Parametric Part Studio",
+        "items": [
+          "Added the app icon next to the title in the top-left header bar to match Unit Converter, fixed mobile header layout so the icon sits beside the title with the version badge neatly aligned under the title text, and bumped version to v1.0.2."
+        ]
+      },
+      {
+        "title": "Driveshaft Angle Calculator",
+        "items": [
+          "Replaced the generic car SVG in the header with the app's icon to match Unit Converter, kept the icon visible on mobile headers, moved the sun/moon theme toggle to the top-right corner of the header bar to match the other apps, expanded the header and presets bar to full width, moved Saved Build Slots & Comparison to the bottom on mobile, disabled/grayed out the header Reset button when already at defaults, changed the default angle scale to 1x True, updated the Inclinometer Measurement Guide close button to a crisp square icon-only button matching the shared modals, renamed the display title to \"Driveshaft Angle Calculator\" (including page title, OG metadata, and setup summary text), and bumped version to v0.6.5."
+        ]
+      },
+      {
+        "title": "Website Hub",
+        "items": [
+          "Added Unit Converter (unit-converter-v1/, v1.0.0) as an active featured app in apps.json."
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-26",
     "date": "2026-12-26",
     "sections": [

@@ -11,12 +11,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/engine-cid-calculator-180x180.png" />
   <meta
     name="description"
-    content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
+    content="Multi-brand engine displacement and stroker calculator with factory specs, crank/bore/deck swaps, preset recipes, and side-by-side build comparison."
   />
   <meta property="og:title" content="Engine CID &amp; Stroker Calculator" />
   <meta
     property="og:description"
-    content="Precision engine displacement calculator for Ford Modular, Triton, Coyote, Windsor, and Cleveland engines with stroker cranks, factory crank swaps, overbore options, and build comparison."
+    content="Multi-brand engine displacement and stroker calculator with factory specs, crank/bore/deck swaps, preset recipes, and side-by-side build comparison."
   />
   <meta property="og:type" content="website" />
   <script>
@@ -56,8 +56,15 @@
           </svg>
         </button>
         <div class="header-brand">
+          <img
+            src="./icons/engine-cid-calculator-180x180.png"
+            alt=""
+            width="28"
+            height="28"
+            class="header-app-icon"
+          />
           <h1 class="app-hero-title"><a id="brandHomeLink" href="#calculator">Engine CID Calculator</a></h1>
-          <span class="header-version-badge" data-fva-version="engine-cid-calculator-v3">v3.0.1</span>
+          <span class="header-version-badge" data-fva-version="engine-cid-calculator-v3">v3.2.0</span>
         </div>
       </div>
 
@@ -143,7 +150,7 @@
                 id="engine-search-input"
                 type="text"
                 class="select-input select-input-sm engine-search-input"
-                placeholder="Search engines or strokers (e.g., 331, 427, SOHC, Coyote)..."
+                placeholder="Search engines or strokers (e.g., 331, 383, 426, LS3, HEMI)..."
                 autocomplete="off"
                 spellcheck="false"
                 aria-label="Search engines"
@@ -780,6 +787,9 @@
     </div>
   </div>
 
+  <script src="./brands/ford.js"></script>
+  <script src="./brands/chevrolet.js"></script>
+  <script src="./brands/mopar.js"></script>
   <script src="./data.js"></script>
   <script src="./calculations.js"></script>
   <script src="./app.js"></script>

@@ -19,7 +19,7 @@
     bushing: 'rubber',      // 'rubber' | 'poly' | 'solid'
 
     plane: 'side',          // 'side' | 'top'
-    exag: 3,                // 1 | 3 | 5
+    exag: 1,                // 1 | 3 | 5
     scenario: 'static',     // 'static' | 'cruise' | 'launch' | 'decel'
     showGhost: true,
 
@@ -51,7 +51,7 @@
     axleRatio: 3.27,
     tireDia: 25.7,          // 245/45R17 stock SN95 GT (~25.68")
     targetMph: 70,
-    engineRpm: 6500,
+    engineRpm: 6000,
     transGear: 1.00,
 
     material: 'steel',      // 'aluminum' | 'steel' | 'chromoly' | 'carbon'
@@ -1541,10 +1541,29 @@
     renderAll();
   }
 
+  function isAtDefaultState() {
+    const def = Object.assign({}, DEFAULT_STATE, CAR_PRESETS.sn95_stock);
+    for (const k of Object.keys(def)) {
+      if (k === 'unit') continue;
+      const a = state[k];
+      const b = def[k];
+      if (typeof b === 'number') {
+        if (Math.abs((Number(a) || 0) - b) > 0.001) return false;
+      } else if (a !== b) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   function updateResetButtons() {
     document.querySelectorAll('[data-reset-group]').forEach((btn) => {
       btn.disabled = !isGroupModified(btn.dataset.resetGroup);
     });
+    const globalResetBtn = $('btnResetState');
+    if (globalResetBtn) {
+      globalResetBtn.disabled = isAtDefaultState();
+    }
   }
 
   /* --------------------------------------------------------------------
@@ -1677,8 +1696,8 @@
     const diag = ctxData.diag || evaluateDiagnosticsFor(state, loadRes, rpm, spicerLimit, crit);
 
     const lines = [
-      'Car Driveshaft & Pinion Angle Calculator — Setup Summary',
-      '========================================================',
+      'Driveshaft Angle Calculator — Setup Summary',
+      '===========================================',
       `Units:        ${isMetric() ? 'Metric (mm, km/h)' : 'Imperial (in, MPH)'}`,
       `Preset:       ${state.activePreset && PRESET_LABELS[state.activePreset] ? PRESET_LABELS[state.activePreset] : 'Custom'}`,
       `Architecture: ${ARCH_LABELS[state.arch]}${state.arch === 'twopiece' ? ` (${state.phase2Piece === 'inphase' ? 'In-Phase' : '90° Phased'})` : ''}`,

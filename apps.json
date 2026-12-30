@@ -65,7 +65,7 @@
   {
     "id": "engine-cid-calculator-v3",
     "title": "Engine CID Calculator V3",
-    "description": "Calculate displacement, rod-to-stroke ratios, pin heights, and theoretical power across Ford V8 families.",
+    "description": "Multi-brand engine displacement and stroker calculator with factory specs, crank/bore/deck swaps, preset recipes, and build comparison.",
     "href": "./engine-cid-calculator-v3/",
     "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/engine-cid-calculator-v3",
     "icon": "./engine-cid-calculator-v3/icons/engine-cid-calculator-48x48.ico",
@@ -78,10 +78,10 @@
       "512": "./engine-cid-calculator-v3/icons/engine-cid-calculator-512x512.png"
     },
     "category": "Engineering",
-    "tags": ["V8", "Displacement", "Automotive", "Calculator"],
+    "tags": ["Engines", "Displacement", "Automotive", "Calculator"],
     "featured": true,
     "status": "active",
-    "version": "v3.0.1"
+    "version": "v3.2.0"
   },
   {
     "id": "parametric-part-studio",
@@ -102,7 +102,7 @@
     "tags": ["3D Printing", "CAD", "Parametric", "STL Export"],
     "featured": true,
     "status": "active",
-    "version": "v1.0.1"
+    "version": "v1.0.2"
   },
   {
     "id": "driveshaft-angle-calculator-v0",
@@ -123,7 +123,7 @@
     "tags": ["Driveshaft", "Pinion Angle", "Chassis", "Automotive", "Calculator"],
     "featured": true,
     "status": "active",
-    "version": "v0.6.4"
+    "version": "v0.6.5"
   },
   {
     "id": "interactive-inch-ruler-v1",
@@ -142,6 +142,27 @@
     },
     "category": "Engineering",
     "tags": ["Ruler", "Fractions", "Metric", "Measurement", "Tool"],
+    "featured": true,
+    "status": "active",
+    "version": "v1.0.1"
+  },
+  {
+    "id": "unit-converter-v1",
+    "title": "Unit Converter",
+    "description": "Precision engineering unit converter covering 13 measurement categories with bidirectional live conversion, fractional inch readouts, quick equivalents, and local history.",
+    "href": "./unit-converter-v1/",
+    "sourceUrl": "https://408windsor.github.io/fluffys-vibecoded-apps/unit-converter-v1",
+    "icon": "./unit-converter-v1/icons/unit-converter-48x48.ico",
+    "icons": {
+      "16": "./unit-converter-v1/icons/unit-converter-16x16.png",
+      "32": "./unit-converter-v1/icons/unit-converter-32x32.png",
+      "48": "./unit-converter-v1/icons/unit-converter-48x48.ico",
+      "180": "./unit-converter-v1/icons/unit-converter-180x180.png",
+      "192": "./unit-converter-v1/icons/unit-converter-192x192.png",
+      "512": "./unit-converter-v1/icons/unit-converter-512x512.png"
+    },
+    "category": "Engineering",
+    "tags": ["Units", "Converter", "Metric", "Imperial", "Tool"],
     "featured": true,
     "status": "active",
     "version": "v1.0.0"

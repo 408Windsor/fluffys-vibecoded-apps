@@ -172,6 +172,21 @@ html, body {
   min-width: 0;
 }
 
+.pps-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pps-app-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
 .pps-title {
   margin: 0;
   font-size: 1.05rem;
@@ -1794,11 +1809,21 @@ body.pps-is-fullscreen {
 
 @media (max-width: 640px) {
   .pps-brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+  }
+  .pps-app-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+  .pps-brand-text {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1px;
+    gap: 2px;
   }
-  .pps-title { font-size: 0.88rem; line-height: 1.15; }
+  .pps-title { font-size: 0.85rem; line-height: 1.15; }
   .pps-badge {
     display: inline-flex;
     font-size: 0.6rem;
@@ -1828,13 +1853,16 @@ body.pps-is-fullscreen {
 @media (max-width: 400px) {
   .pps-header {
     padding: 8px 10px 0;
-    gap: 6px;
+    gap: 5px;
   }
-  .pps-header-left { gap: 7px; }
-  .pps-title { font-size: 0.82rem; }
-  .pps-header-actions { gap: 4px; }
-  .pps-icon-btn { width: 32px; height: 32px; }
-  .pps-header-actions .pps-btn { padding: 6px 8px; }
+  .pps-header-left { gap: 6px; }
+  .pps-brand { gap: 5px; }
+  .pps-app-icon { width: 24px; height: 24px; border-radius: 6px; }
+  .pps-brand-text { width: 100%; }
+  .pps-title { font-size: 0.78rem; max-width: 100%; }
+  .pps-header-actions { gap: 3px; }
+  .pps-icon-btn { width: 30px; height: 30px; }
+  .pps-header-actions .pps-btn { padding: 6px 6px; }
 }
 
 /* Short landscape phones (e.g. iPhone 14 Pro 852x393) */
@@ -1854,6 +1882,11 @@ body.pps-is-fullscreen {
     gap: 5px;
   }
   .pps-brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .pps-brand-text {
     flex-direction: row;
     align-items: center;
     gap: 6px;

@@ -2,7 +2,7 @@
   'use strict';
 
   const C = window.CIDCalc;
-  const ENGINES = window.FORD_ENGINES || [];
+  const ENGINES = window.ENGINE_CATALOG || window.FORD_ENGINES || [];
   const BRANDS = window.ENGINE_BRANDS || ['Ford'];
   const FAMILIES = window.ENGINE_FAMILIES || ['All'];
   const FAMILY_INTRO_YEAR = window.ENGINE_FAMILY_INTRO_YEAR || {};
@@ -1410,12 +1410,16 @@
     return `${engine.name} — ${disp}`;
   }
 
+  function engineMatchesBrand(e) {
+    return state.selectedBrand === 'All' || e.brand === state.selectedBrand;
+  }
+
   function computeEngineSearchMatches(queryTrimmed) {
     const queryTokens = queryTrimmed.toLowerCase().split(/\s+/).filter(Boolean);
     const pool = C.sortEngines(
       ENGINES.filter(
         (e) =>
-          e.brand === state.selectedBrand &&
+          engineMatchesBrand(e) &&
           (state.selectedFamily === 'All' || e.family === state.selectedFamily)
       ),
       state.sortMode
@@ -1591,28 +1595,31 @@
     el.resetDefaultEngineBtn.title = `Reset to default engine (${DEFAULT_ENGINE.name})`;
 
     // Brand select
-    updateSelectOptions(
-      el.brandSelect,
-      BRANDS.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join(''),
-      state.selectedBrand
-    );
+    const brandOptionsHtml =
+      '<option value="All">All Brands</option>' +
+      BRANDS.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+    updateSelectOptions(el.brandSelect, brandOptionsHtml, state.selectedBrand);
 
     // Family select
     const availableFamilies = FAMILIES.filter(
-      (f) => f === 'All' || ENGINES.some((e) => e.brand === state.selectedBrand && e.family === f)
+      (f) => f === 'All' || ENGINES.some((e) => engineMatchesBrand(e) && e.family === f)
     );
     updateSelectOptions(
       el.familySelect,
       availableFamilies
         .map((f) => {
-          const label =
-            f === 'All'
-              ? `All ${state.selectedBrand} Engine Families`
-              : `${state.selectedBrand} ${f} Engine Family`;
+          if (f === 'All') {
+            return `<option value="All">${esc(state.selectedBrand === 'All' ? 'All Engine Families' : `All ${state.selectedBrand} Engine Families`)}</option>`;
+          }
+          const famBrand =
+            state.selectedBrand === 'All'
+              ? (ENGINES.find((e) => e.family === f)?.brand || '')
+              : state.selectedBrand;
+          const label = famBrand ? `${famBrand} ${f} Engine Family` : `${f} Engine Family`;
           return `<option value="${esc(f)}">${esc(label)}</option>`;
         })
         .join(''),
-      state.selectedFamily
+      availableFamilies.includes(state.selectedFamily) ? state.selectedFamily : 'All'
     );
 
     // Search input sync (avoid overwriting while typing)
@@ -1629,8 +1636,12 @@
 
     const famLabel =
       state.selectedFamily === 'All'
-        ? `All ${state.selectedBrand} Engine Families`
-        : `${state.selectedBrand} ${state.selectedFamily} Engine Family`;
+        ? state.selectedBrand === 'All'
+          ? 'All Brands'
+          : `All ${state.selectedBrand} Engine Families`
+        : state.selectedBrand === 'All'
+          ? `${ENGINES.find((e) => e.family === state.selectedFamily)?.brand || ''} ${state.selectedFamily} Engine Family`.trim()
+          : `${state.selectedBrand} ${state.selectedFamily} Engine Family`;
     el.engineModelLabel.textContent = `Engine (${famLabel})`;
     if (queryTokens.length > 0) {
       if (filtered.length > 0 && buildMatches.length > 0) {
@@ -1681,7 +1692,8 @@
               const opts = items
                 .map((e) => `<option value="${esc(e.id)}">${esc(formatEngineOption(e))}</option>`)
                 .join('');
-              return `<optgroup label="${esc(`${state.selectedBrand} ${fam} Engine Family`)}">${opts}</optgroup>`;
+              const groupBrand = state.selectedBrand === 'All' ? items[0].brand : state.selectedBrand;
+              return `<optgroup label="${esc(`${groupBrand} ${fam} Engine Family`)}">${opts}</optgroup>`;
             })
             .join('');
         } else {
@@ -3210,10 +3222,18 @@
 
     el.brandSelect.addEventListener('change', (e) => {
       state.selectedBrand = e.target.value;
-      const match = ENGINES.find(
-        (eng) => eng.brand === state.selectedBrand && (state.selectedFamily === 'All' || eng.family === state.selectedFamily)
-      );
-      if (match) selectEngine(match);
+      if (
+        state.selectedFamily !== 'All' &&
+        !ENGINES.some((eng) => engineMatchesBrand(eng) && eng.family === state.selectedFamily)
+      ) {
+        state.selectedFamily = 'All';
+      }
+      if (!engineMatchesBrand(getSelectedEngine())) {
+        const match = ENGINES.find(
+          (eng) => engineMatchesBrand(eng) && (state.selectedFamily === 'All' || eng.family === state.selectedFamily)
+        );
+        if (match) selectEngine(match);
+      }
       render();
     });
 
@@ -3221,7 +3241,7 @@
       state.selectedFamily = e.target.value;
       if (state.selectedFamily !== 'All' && getSelectedEngine().family !== state.selectedFamily) {
         const match = ENGINES.find(
-          (eng) => eng.brand === state.selectedBrand && eng.family === state.selectedFamily
+          (eng) => engineMatchesBrand(eng) && eng.family === state.selectedFamily
         );
         if (match) selectEngine(match);
       }

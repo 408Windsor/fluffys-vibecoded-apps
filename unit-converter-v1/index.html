@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unit Converter</title>
+    <link rel="icon" href="./icons/unit-converter-48x48.ico?v=1" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/unit-converter-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/unit-converter-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/unit-converter-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/unit-converter-180x180.png" />
+    <meta
+      name="description"
+      content="Precision engineering unit converter covering 13 measurement categories with bidirectional live conversion, fractional inch readouts, quick equivalents, and local history."
+    />
+    <meta property="og:title" content="Unit Converter" />
+    <meta
+      property="og:description"
+      content="Precision engineering unit converter covering 13 measurement categories with bidirectional live conversion, fractional inch readouts, quick equivalents, and local history."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./icons/unit-converter-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("fva-theme");
+          var theme = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../shared-menu.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Bar (matches hub apps: Menu + Icon + Title + Version | Theme Toggle) -->
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="header-left">
+            <button
+              id="appMenuToggle"
+              type="button"
+              class="fva-menu-btn"
+              aria-label="Open navigation menu"
+              title="Menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="18" x2="20" y2="18"></line>
+              </svg>
+            </button>
+
+            <div class="brand">
+              <img
+                src="./icons/unit-converter-180x180.png"
+                alt=""
+                width="28"
+                height="28"
+                class="brand-icon"
+              />
+              <h1 class="brand-title">Unit Converter</h1>
+              <span class="version-badge" data-fva-version="unit-converter-v1">v1.0.0</span>
+            </div>
+          </div>
+
+          <button
+            id="themeToggle"
+            class="fva-menu-btn fva-theme-btn"
+            type="button"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            <svg class="fva-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <line x1="12" y1="2.5" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="21.5"></line>
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+              <line x1="2.5" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="21.5" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="fva-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <div class="stack-main">
+          <!-- Category Selector (Dropdown on mobile, Pill tabs on tablet/desktop) -->
+          <section aria-label="Measurement category">
+            <div class="mobile-cat-wrap">
+              <label for="mobile-category-select" class="sr-only">Select measurement category</label>
+              <span id="mobileCatIcon" class="mobile-cat-icon" aria-hidden="true"></span>
+              <select id="mobile-category-select" class="mobile-cat-select"></select>
+              <svg class="select-chev mobile-cat-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+
+            <div id="categoryTabs" role="tablist" aria-label="Measurement categories" class="cat-tabs"></div>
+          </section>
+
+          <!-- Utility Toolbar -->
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <p id="formulaHint" class="formula-hint" data-testid="formula-hint">1 in = 25.4 mm</p>
+
+              <div id="dataModeGroup" class="seg-group" role="group" aria-label="Data unit standard" hidden>
+                <button type="button" class="seg-btn is-active" data-data-mode="decimal">Decimal (1000)</button>
+                <button type="button" class="seg-btn" data-data-mode="binary">Binary (1024)</button>
+              </div>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="precision-wrap">
+                <label for="precision-select" class="precision-label">Precision</label>
+                <div class="select-wrap">
+                  <select id="precision-select" class="ctrl-select">
+                    <option value="auto">Auto</option>
+                    <option value="2">2 dec</option>
+                    <option value="4">4 dec</option>
+                    <option value="6">6 dec</option>
+                    <option value="8">8 dec</option>
+                    <option value="full">Full</option>
+                  </select>
+                  <svg class="select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <button id="clearResetBtn" type="button" class="ctrl-btn" title="Clear input values">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+                <span id="clearResetLabel">Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bidirectional Converter Cards + Swap Button -->
+          <div class="converter-stack">
+            <div id="fromCard" class="conv-card is-active">
+              <div class="conv-card-head">
+                <label for="from-input" class="conv-label">From</label>
+                <div class="select-wrap unit-select-wrap">
+                  <label for="from-unit" class="sr-only">From unit</label>
+                  <select id="from-unit" class="unit-select"></select>
+                  <svg class="select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="conv-input-row">
+                <div class="conv-input-wrap">
+                  <input
+                    id="from-input"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="0"
+                    class="conv-input"
+                  />
+                  <span id="fromSymbol" class="conv-symbol" aria-hidden="true">in</span>
+                </div>
+
+                <button id="fromCopyBtn" type="button" class="copy-btn" aria-label="Copy from value">
+                  <svg id="fromCopyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <svg id="fromCheckIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                  <span id="fromCopyLabel" class="copy-label">Copy</span>
+                </button>
+              </div>
+
+              <p id="fromWarning" class="conv-warning" hidden></p>
+            </div>
+
+            <div class="swap-row">
+              <button
+                id="swapBtn"
+                type="button"
+                class="swap-btn"
+                aria-label="Swap from and to units"
+                title="Swap units"
+              >
+                <svg id="swapIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21 16-4 4-4-4"></path>
+                  <path d="M17 20V4"></path>
+                  <path d="m3 8 4-4 4 4"></path>
+                  <path d="M7 4v16"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div id="toCard" class="conv-card">
+              <div class="conv-card-head">
+                <label for="to-input" class="conv-label">To</label>
+                <div class="select-wrap unit-select-wrap">
+                  <label for="to-unit" class="sr-only">To unit</label>
+                  <select id="to-unit" class="unit-select"></select>
+                  <svg class="select-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="conv-input-row">
+                <div class="conv-input-wrap">
+                  <input
+                    id="to-input"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="0"
+                    class="conv-input"
+                  />
+                  <span id="toSymbol" class="conv-symbol" aria-hidden="true">mm</span>
+                </div>
+
+                <button id="toCopyBtn" type="button" class="copy-btn" aria-label="Copy to value">
+                  <svg id="toCopyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <svg id="toCheckIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                  <span id="toCopyLabel" class="copy-label">Copy</span>
+                </button>
+              </div>
+
+              <p id="toWarning" class="conv-warning" hidden></p>
+            </div>
+          </div>
+
+          <!-- Length Extras: Fractional Inch Readout + Miniature Ruler + Open in Inch Ruler -->
+          <div id="lengthExtras" class="length-extras">
+            <div id="fractionSection" class="fraction-section">
+              <div class="fraction-top">
+                <div class="fraction-readout-group">
+                  <span class="fraction-title">Nearest fraction</span>
+                  <span id="fractionReadout" class="fraction-value" data-testid="fractional-inch-readout">—</span>
+                  <span id="fractionError" class="fraction-error" hidden></span>
+                </div>
+
+                <div class="seg-group seg-group-sm" role="group" aria-label="Fraction rounding precision">
+                  <button type="button" class="seg-btn seg-btn-mono is-active" data-frac-den="16">1/16"</button>
+                  <button type="button" class="seg-btn seg-btn-mono" data-frac-den="32">1/32"</button>
+                  <button type="button" class="seg-btn seg-btn-mono" data-frac-den="64">1/64"</button>
+                </div>
+              </div>
+
+              <div class="mini-ruler-wrap" aria-hidden="true">
+                <svg id="miniRulerSvg" viewBox="0 0 160 20" class="mini-ruler-svg"></svg>
+              </div>
+            </div>
+
+            <div id="lengthPrompt" class="length-prompt" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
+                <path d="m14.5 12.5 2-2"></path>
+                <path d="m11.5 9.5 2-2"></path>
+                <path d="m8.5 6.5 2-2"></path>
+                <path d="m17.5 15.5 2-2"></path>
+              </svg>
+              <span>Inspect this measurement visually on the companion ruler.</span>
+            </div>
+
+            <a id="openInchRulerLink" href="../interactive-inch-ruler-v1/" class="ruler-link-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
+                <path d="m14.5 12.5 2-2"></path>
+                <path d="m11.5 9.5 2-2"></path>
+                <path d="m8.5 6.5 2-2"></path>
+                <path d="m17.5 15.5 2-2"></path>
+              </svg>
+              <span>Open in Inch Ruler</span>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"></path>
+                <path d="M10 14 21 3"></path>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Data Mode Note -->
+          <p id="dataModeNote" class="data-mode-note" hidden></p>
+
+          <!-- Quick Equivalents Strip -->
+          <section id="quickEqSection" aria-labelledby="quick-equivalents-heading" class="quick-eq-section">
+            <div class="quick-eq-head">
+              <h2 id="quick-equivalents-heading" class="quick-eq-title">About equal to</h2>
+              <span class="quick-eq-sub">Select any unit to target</span>
+            </div>
+            <div id="quickEqGrid" class="quick-eq-grid"></div>
+          </section>
+
+          <!-- Recent Conversions History -->
+          <section aria-label="Recent conversions" class="history-card">
+            <div class="history-head">
+              <button
+                id="historyToggleBtn"
+                type="button"
+                class="history-toggle"
+                aria-expanded="false"
+                aria-controls="recent-conversions-list"
+              >
+                <svg class="history-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="history-title">Recent conversions</span>
+                <span id="historyCount" class="history-count">0</span>
+                <svg id="historyChevron" class="history-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <div class="history-actions">
+                <button id="saveHistoryBtn" type="button" class="history-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"></path>
+                    <line x1="12" x2="12" y1="7" y2="13"></line>
+                    <line x1="15" x2="9" y1="10" y2="10"></line>
+                  </svg>
+                  <span>Save</span>
+                </button>
+                <button id="clearHistoryBtn" type="button" class="history-clear-btn" aria-label="Clear history" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"></path>
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                  </svg>
+                  <span class="clear-history-label">Clear history</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="recent-conversions-list" class="history-body" hidden></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>Unit Converter</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span>NIST / SI standard factors</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span>Saved locally</span>
+      </footer>
+    </div>
+
+    <script src="./units.js"></script>
+    <script src="./converter.js"></script>
+    <script src="./app.js"></script>
+    <script src="../shared-menu.js" data-base=".." defer></script>
+  </body>
+</html>

@@ -4191,5 +4191,2897 @@
                              "isIntercooled":  true,
                              "note":  "12.0:1 liquid-LPG injection turbo build leveraging cooling \u0026 106 oct."
                          }
-                     ]
+                     ],
+    "sbc-283":  [
+                    {
+                        "id":  "sbc-283-307",
+                        "label":  "307 Factory Crank Swap (3.875\" × 3.250\")",
+                        "note":  "Pairs a 327 small-journal crank inside the 283 block for classic 307 CID torque.",
+                        "strokeIn":  3.25,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-283-333",
+                        "label":  "333 Sleeper (3.905\" × 3.480\", 5.700\" Rod)",
+                        "note":  "283 block bored +.030\" with a 350 stroke crank for revvy street muscle.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.48,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-283-359",
+                        "label":  "359 Stroker (3.905\" × 3.750\", 5.700\" Rod)",
+                        "note":  "Forged 3.750\" stroker crank inside a +.030\" 283 block.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  5.7,
+                        "headTierId":  "mild-2v",
+                        "camProfileId":  "street-tow"
+                    }
+                ],
+    "sbc-302":  [
+                    {
+                        "id":  "sbc-302-transam",
+                        "label":  "Z/28 Trans-Am Build (11.0:1 · 7,000 RPM)",
+                        "note":  "Solid-lifter aluminum-head road-race setup maximizing high-RPM power.",
+                        "headTierId":  "ported-perf",
+                        "compressionRatio":  11,
+                        "peakRpm":  7000,
+                        "camProfileId":  "strip-high-rpm",
+                        "fuelTypeId":  "93"
+                    },
+                    {
+                        "id":  "sbc-302-327",
+                        "label":  "327 Crank Swap (4.000\" × 3.250\")",
+                        "note":  "Direct conversion to 327 CID using the 3.250\" stroke crank.",
+                        "strokeIn":  3.25,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-302-383",
+                        "label":  "383 Stroker (4.030\" × 3.750\", 6.000\" Rod)",
+                        "note":  "Classic 383 forged stroker assembly with 6.000\" rods.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  6,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "street-tow"
+                    }
+                ],
+    "sbc-305":  [
+                    {
+                        "id":  "sbc-305-334",
+                        "label":  "334 Budget Stroker (3.766\" × 3.750\")",
+                        "note":  "Popular +.030\" 305 block paired with a 3.750\" stroker crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-305-345",
+                        "label":  "345 Max-Stroke (3.766\" × 3.875\")",
+                        "note":  "Long-stroke 3.875\" crank maximizing torque in the small-bore 305 block.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.875,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-305-tpi-boost",
+                        "label":  "305 Street Turbo (8 PSI IC · 93 AKI)",
+                        "note":  "Low-compression iron 305 block with modest intercooled street boost.",
+                        "boostPsi":  8,
+                        "isIntercooled":  true,
+                        "aspirationId":  "turbo",
+                        "fuelTypeId":  "93",
+                        "peakRpm":  5400
+                    }
+                ],
+    "sbc-327":  [
+                    {
+                        "id":  "sbc-327-331",
+                        "label":  "331 Street Screamer (4.030\" × 3.250\")",
+                        "note":  "Crisp +.030\" 327 with aluminum heads and street/strip cam.",
+                        "overboreIn":  0.03,
+                        "headTierId":  "modern-street",
+                        "camProfileId":  "street-tow",
+                        "peakRpm":  6200
+                    },
+                    {
+                        "id":  "sbc-327-355",
+                        "label":  "355 Crank Swap (4.030\" × 3.480\")",
+                        "note":  "Large-journal 327 block rebuilt with a 350 stroke crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.48,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-327-383",
+                        "label":  "383 Stroker (4.030\" × 3.750\", 6.000\" Rod)",
+                        "note":  "Classic 383 forged stroker assembly in a +.030\" block.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  6
+                    }
+                ],
+    "sbc-350":  [
+                    {
+                        "id":  "sbc-350-383",
+                        "label":  "383 Stroker (4.030\" × 3.750\", 6.000\" Rod)",
+                        "note":  "The quintessential Chevy street/strip stroker (382.7 CID).",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  6,
+                        "headTierId":  "modern-street",
+                        "camProfileId":  "street-tow",
+                        "peakRpm":  5800
+                    },
+                    {
+                        "id":  "sbc-350-396",
+                        "label":  "396 Small-Block (4.030\" × 3.875\", 6.000\" Rod)",
+                        "note":  "Forged 3.875\" crank SBC stroker requiring cam base-circle clearance.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.875,
+                        "rodLengthIn":  6,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "street-tow",
+                        "peakRpm":  6000
+                    },
+                    {
+                        "id":  "sbc-350-434",
+                        "label":  "434 Dart Big-Bore (4.155\" × 4.000\", 6.000\" Rod)",
+                        "note":  "Aftermarket Dart SHP / Little M block built to 434 CID.",
+                        "baseBoreIn":  4.125,
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6,
+                        "headTierId":  "race-all-out",
+                        "camProfileId":  "strip-high-rpm",
+                        "peakRpm":  6600
+                    }
+                ],
+    "sbc-400":  [
+                    {
+                        "id":  "sbc-400-377",
+                        "label":  "377 Destroked Screamer (4.155\" × 3.480\")",
+                        "note":  "Classic 400 block + 350 crank high-RPM drag/road-race combo.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.48,
+                        "rodLengthIn":  6,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "strip-high-rpm",
+                        "peakRpm":  6800
+                    },
+                    {
+                        "id":  "sbc-400-406",
+                        "label":  "406 Street/Strip (4.155\" × 3.750\")",
+                        "note":  "Classic +.030\" 400 SBC rebuild with 6.000\" rods.",
+                        "overboreIn":  0.03,
+                        "rodLengthIn":  6,
+                        "headTierId":  "modern-street",
+                        "camProfileId":  "street-tow"
+                    },
+                    {
+                        "id":  "sbc-400-421",
+                        "label":  "421 Stroker (4.155\" × 3.875\", 6.000\" Rod)",
+                        "note":  "Hard-hitting 421 CID street/strip SBC stroker.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.875,
+                        "rodLengthIn":  6,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "strip-high-rpm"
+                    },
+                    {
+                        "id":  "sbc-400-434",
+                        "label":  "434 Max-Effort (4.155\" × 4.000\", 6.000\" Rod)",
+                        "note":  "Signature 434 CID SBC (best with aftermarket Dart block).",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6,
+                        "headTierId":  "race-all-out",
+                        "camProfileId":  "strip-high-rpm"
+                    }
+                ],
+    "gen2-lt1":  [
+                     {
+                         "id":  "gen2-lt1-383",
+                         "label":  "383 LT1 Stroker (4.030\" × 3.750\", 6.000\" Rod)",
+                         "note":  "Classic 1-piece RMS forged 383 LT1 street/strip build.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  3.75,
+                         "rodLengthIn":  6,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow",
+                         "peakRpm":  6200
+                     },
+                     {
+                         "id":  "gen2-lt1-396",
+                         "label":  "396 LT1 Stroker (4.030\" × 3.875\", 5.850\" Rod)",
+                         "note":  "Big-torque 396 LT1 stroker with ported aluminum heads.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  3.875,
+                         "rodLengthIn":  5.85,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "strip-high-rpm",
+                         "peakRpm":  6400
+                     }
+                 ],
+    "gen2-lt4":  [
+                     {
+                         "id":  "gen2-lt4-383",
+                         "label":  "383 LT4 Stroker (4.030\" × 3.750\", 6.000\" Rod)",
+                         "note":  "High-revving raised-port LT4 top end on a forged 383 bottom end.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  3.75,
+                         "rodLengthIn":  6,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "strip-high-rpm",
+                         "peakRpm":  6500
+                     },
+                     {
+                         "id":  "gen2-lt4-396",
+                         "label":  "396 LT4 Stroker (4.030\" × 3.875\", 5.850\" Rod)",
+                         "note":  "Potent 396 CID Gen II LT4 street/track build.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  3.875,
+                         "rodLengthIn":  5.85,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "strip-high-rpm",
+                         "peakRpm":  6400
+                     }
+                 ],
+    "bbc-396":  [
+                    {
+                        "id":  "bbc-396-402",
+                        "label":  "402 Factory Overbore (4.125\" × 3.760\")",
+                        "note":  "Matches GM\u0027s 1970–72 factory 402 CID +.030\" bore bump.",
+                        "overboreIn":  0.031
+                    },
+                    {
+                        "id":  "bbc-396-428",
+                        "label":  "428 Crank Swap (4.124\" × 4.000\")",
+                        "note":  "454 stroke crank dropped into a +.030\" 396/402 block.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4,
+                        "rodLengthIn":  6.135
+                    },
+                    {
+                        "id":  "bbc-396-454",
+                        "label":  "454 Stroker (4.124\" × 4.250\", 6.385\" Rod)",
+                        "note":  "Long-stroke 4.250\" crank turning a 396 into a true 454 CID sleeper.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.385,
+                        "headTierId":  "modern-street",
+                        "camProfileId":  "street-tow"
+                    }
+                ],
+    "bbc-427":  [
+                    {
+                        "id":  "bbc-427-l88",
+                        "label":  "427 L88 / ZL1 Tribute (11.5:1 · 6,500 RPM)",
+                        "note":  "Aluminum-head solid-roller tribute to the legendary L88.",
+                        "headTierId":  "race-all-out",
+                        "compressionRatio":  11.5,
+                        "camProfileId":  "strip-high-rpm",
+                        "peakRpm":  6500,
+                        "fuelTypeId":  "93"
+                    },
+                    {
+                        "id":  "bbc-427-454",
+                        "label":  "454 Crank Swap (4.250\" × 4.000\")",
+                        "note":  "Direct conversion to 454 CID using factory 4.000\" stroke.",
+                        "strokeIn":  4,
+                        "rodLengthIn":  6.135
+                    },
+                    {
+                        "id":  "bbc-427-496",
+                        "label":  "496 Stroker (4.310\" × 4.250\", 6.385\" Rod)",
+                        "note":  "Iconic 496 CID BBC stroker inside a standard 9.800\" deck.",
+                        "overboreIn":  0.06,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.385,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "street-tow"
+                    }
+                ],
+    "bbc-454":  [
+                    {
+                        "id":  "bbc-454-489",
+                        "label":  "489 Stroker (4.280\" × 4.250\", 6.385\" Rod)",
+                        "note":  "Classic 454 +.030\" street/strip BBC stroker kit.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.385,
+                        "headTierId":  "modern-street",
+                        "camProfileId":  "street-tow",
+                        "peakRpm":  5800
+                    },
+                    {
+                        "id":  "bbc-454-496",
+                        "label":  "496 Stroker (4.310\" × 4.250\", 6.385\" Rod)",
+                        "note":  "Most popular 454 +.060\" street/drag BBC stroker.",
+                        "overboreIn":  0.06,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.385,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "street-tow",
+                        "peakRpm":  6000
+                    },
+                    {
+                        "id":  "bbc-454-540",
+                        "label":  "540 Big-Bore (4.500\" × 4.250\", 6.385\" Rod)",
+                        "note":  "502/Dart Big M 4.500\" bore paired with a 4.250\" stroker crank.",
+                        "baseBoreIn":  4.5,
+                        "overboreIn":  0,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.385,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "strip-high-rpm",
+                        "peakRpm":  6200
+                    }
+                ],
+    "bbc-502":  [
+                    {
+                        "id":  "bbc-502-540",
+                        "label":  "540 Standard-Deck (4.500\" × 4.250\", 6.385\" Rod)",
+                        "note":  "Street/marine legend fitting a standard 9.800\" deck.",
+                        "baseBoreIn":  4.5,
+                        "overboreIn":  0,
+                        "strokeIn":  4.25,
+                        "rodLengthIn":  6.385,
+                        "headTierId":  "ported-perf",
+                        "camProfileId":  "street-tow",
+                        "peakRpm":  6000
+                    },
+                    {
+                        "id":  "bbc-502-572",
+                        "label":  "572 Tall-Deck Crate (4.500\" × 4.500\", 10.200\" Deck)",
+                        "note":  "Matches GM\u0027s ZZ572 geometry using 10.200\" tall-deck block and 6.535\" rods.",
+                        "baseBoreIn":  4.5,
+                        "overboreIn":  0,
+                        "strokeIn":  4.5,
+                        "deckHeightIn":  10.2,
+                        "rodLengthIn":  6.535,
+                        "headTierId":  "race-all-out",
+                        "camProfileId":  "strip-high-rpm",
+                        "peakRpm":  6300
+                    },
+                    {
+                        "id":  "bbc-502-632",
+                        "label":  "632 Big M Monster (4.600\" × 4.750\", 10.200\" Deck)",
+                        "note":  "Maximum street/strip BBC displacement on tall-deck Dart Big M block.",
+                        "baseBoreIn":  4.6,
+                        "overboreIn":  0,
+                        "strokeIn":  4.75,
+                        "deckHeightIn":  10.2,
+                        "rodLengthIn":  6.7,
+                        "headTierId":  "race-all-out",
+                        "camProfileId":  "race-cam",
+                        "peakRpm":  6600
+                    }
+                ],
+    "ls-48-lr4":  [
+                      {
+                          "id":  "ls-48-turbo-e85",
+                          "label":  "4.8L Budget Turbo (14 PSI IC · E85)",
+                          "note":  "Classic iron-block 4.8L turbo recipe with cam, valve springs, and E85.",
+                          "boostPsi":  14,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "e85",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6400,
+                          "headTierId":  "modern-street"
+                      },
+                      {
+                          "id":  "ls-48-325",
+                          "label":  "5.3L Crank Swap (3.780\" × 3.622\")",
+                          "note":  "Direct conversion to 5.3L displacement using a factory 3.622\" LS crank.",
+                          "strokeIn":  3.622,
+                          "rodLengthIn":  6.098
+                      }
+                  ],
+    "ls-53-lm7":  [
+                      {
+                          "id":  "ls-53-iron-ls1",
+                          "label":  "Iron LS1 Bore (3.905\" × 3.622\")",
+                          "note":  "Iron 5.3L block bored to 3.905\" forged LS1 diameter (347 CID).",
+                          "baseBoreIn":  3.905,
+                          "overboreIn":  0,
+                          "headTierId":  "modern-street",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6200
+                      },
+                      {
+                          "id":  "ls-53-383",
+                          "label":  "383 Stroker (3.905\" × 4.000\", 6.125\" Rod)",
+                          "note":  "Bored iron 5.3L block with a 4.000\" forged LS stroker crank.",
+                          "baseBoreIn":  3.905,
+                          "overboreIn":  0,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "street-tow"
+                      },
+                      {
+                          "id":  "ls-53-turbo-e85",
+                          "label":  "5.3L Junkyard Turbo (15 PSI IC · E85)",
+                          "note":  "Iconic single-turbo 5.3L swap recipe with ring gap and E85.",
+                          "boostPsi":  15,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "e85",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6400,
+                          "headTierId":  "modern-street"
+                      }
+                  ],
+    "ls-57-ls1":  [
+                      {
+                          "id":  "ls-57-ls1-347",
+                          "label":  "347 Forged Rebuild (3.905\" × 3.622\")",
+                          "note":  "Standard LS1 honed forged rebuild (347 CID) with cam/heads.",
+                          "baseBoreIn":  3.905,
+                          "overboreIn":  0,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6400
+                      },
+                      {
+                          "id":  "ls-57-ls1-383",
+                          "label":  "383 LS1 Stroker (3.905\" × 4.000\", 6.125\" Rod)",
+                          "note":  "Popular forged 4.000\" stroke LS1 build (383.2 CID).",
+                          "baseBoreIn":  3.905,
+                          "overboreIn":  0,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6500
+                      },
+                      {
+                          "id":  "ls-57-ls1-procharger",
+                          "label":  "LS1 Centrifugal Boost (9 PSI IC · 93 AKI)",
+                          "note":  "Street-friendly intercooled blower build on pump 93.",
+                          "boostPsi":  9,
+                          "isIntercooled":  true,
+                          "aspirationId":  "supercharged",
+                          "fuelTypeId":  "93",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6300
+                      }
+                  ],
+    "ls-57-ls6":  [
+                      {
+                          "id":  "ls-57-ls6-383",
+                          "label":  "383 Z06 Stroker (3.905\" × 4.000\", 6.125\" Rod)",
+                          "note":  "4.000\" forged stroker retaining crisp 243 cathedral heads.",
+                          "baseBoreIn":  3.905,
+                          "overboreIn":  0,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6600
+                      },
+                      {
+                          "id":  "ls-57-ls6-cam",
+                          "label":  "Heads/Cam C5 Z06 NA (6,600 RPM)",
+                          "note":  "Ported 243 heads and strip cam on factory 346 CID short block.",
+                          "headTierId":  "race-all-out",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6600,
+                          "compressionRatio":  11.2
+                      }
+                  ],
+    "ls-60-lq4":  [
+                      {
+                          "id":  "ls-60-lq4-408",
+                          "label":  "408 Iron LS Stroker (4.030\" × 4.000\", 6.125\" Rod)",
+                          "note":  "Gold-standard 408 CID iron-block LS stroker (408.2 CID).",
+                          "overboreIn":  0.03,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6300
+                      },
+                      {
+                          "id":  "ls-60-lq4-408-turbo",
+                          "label":  "408 Turbo Strip Build (16 PSI IC · E85)",
+                          "note":  "Forged 408 LQ4 rotating assembly with intercooled boost on E85.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "boostPsi":  16,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "e85",
+                          "compressionRatio":  9.5,
+                          "peakRpm":  6600
+                      },
+                      {
+                          "id":  "ls-60-lq4-418",
+                          "label":  "418 Long-Stroke (4.030\" × 4.100\", 6.125\" Rod)",
+                          "note":  "Extra torque arm with 4.100\" forged crank.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  4.1,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "street-tow"
+                      }
+                  ],
+    "ls-60-ls2":  [
+                      {
+                          "id":  "ls-60-ls2-402",
+                          "label":  "402 Aluminum Stroker (4.005\" × 4.000\", 6.125\" Rod)",
+                          "note":  "Light aluminum LS2 block built with a 4.000\" stroker crank.",
+                          "overboreIn":  0.005,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6400
+                      },
+                      {
+                          "id":  "ls-60-ls2-408",
+                          "label":  "408 LS2 Stroker (4.030\" × 4.000\", 6.125\" Rod)",
+                          "note":  "Max honed 4.030\" LS2 bore paired with 4.000\" crank.",
+                          "overboreIn":  0.03,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6500
+                      }
+                  ],
+    "ls-62-ls3":  [
+                      {
+                          "id":  "ls-62-ls3-416",
+                          "label":  "416 LS3 Stroker (4.070\" × 4.000\", 6.125\" Rod)",
+                          "note":  "#1 street/strip aluminum LS stroker (416.3 CID).",
+                          "overboreIn":  0.005,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "ported-perf",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6500
+                      },
+                      {
+                          "id":  "ls-62-ls3-427",
+                          "label":  "427 Sleeved LS3 (4.125\" × 4.000\", 6.125\" Rod)",
+                          "note":  "Darton-sleeved LS3 block matching LS7 427 CID geometry.",
+                          "baseBoreIn":  4.125,
+                          "overboreIn":  0,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "race-all-out",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6800
+                      },
+                      {
+                          "id":  "ls-62-ls3-416-boost",
+                          "label":  "416 Forged Blower/E85 (12 PSI IC · E85)",
+                          "note":  "Forged 416 LS3 lowered to 9.8:1 CR on intercooled E85 boost.",
+                          "overboreIn":  0.005,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "compressionRatio":  9.8,
+                          "boostPsi":  12,
+                          "isIntercooled":  true,
+                          "aspirationId":  "supercharged",
+                          "fuelTypeId":  "e85",
+                          "peakRpm":  6600
+                      }
+                  ],
+    "ls-62-lsa":  [
+                      {
+                          "id":  "ls-62-lsa-pulley",
+                          "label":  "LSA Pulley / Cam / E85 (14 PSI IC)",
+                          "note":  "Upper/lower pulley swap, blower cam, and flex-fuel E85 tune.",
+                          "boostPsi":  14,
+                          "isIntercooled":  true,
+                          "aspirationId":  "supercharged",
+                          "fuelTypeId":  "e85",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6400
+                      },
+                      {
+                          "id":  "ls-62-lsa-416",
+                          "label":  "416 Blown LSA (4.070\" × 4.000\", 12 PSI IC)",
+                          "note":  "Forged 416 stroker under a ported TVS blower.",
+                          "overboreIn":  0.005,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "boostPsi":  12,
+                          "isIntercooled":  true,
+                          "aspirationId":  "supercharged",
+                          "fuelTypeId":  "e85",
+                          "peakRpm":  6500
+                      }
+                  ],
+    "ls-62-ls9":  [
+                      {
+                          "id":  "ls-62-ls9-e85",
+                          "label":  "LS9 Bolt-On / Pulley / E85 (15 PSI IC)",
+                          "note":  "Ported snout, pulley upgrade, and E85 on the forged dry-sump ZR1 block.",
+                          "boostPsi":  15,
+                          "isIntercooled":  true,
+                          "aspirationId":  "supercharged",
+                          "fuelTypeId":  "e85",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  6600
+                      },
+                      {
+                          "id":  "ls-62-ls9-416",
+                          "label":  "416 Blown LS9 (4.070\" × 4.000\", 14 PSI IC)",
+                          "note":  "Forged 416 CID dry-sump ZR1 stroker on E85.",
+                          "overboreIn":  0.005,
+                          "strokeIn":  4,
+                          "rodLengthIn":  6.125,
+                          "boostPsi":  14,
+                          "isIntercooled":  true,
+                          "aspirationId":  "supercharged",
+                          "fuelTypeId":  "e85",
+                          "peakRpm":  6700
+                      }
+                  ],
+    "ls-70-ls7":  [
+                      {
+                          "id":  "ls-70-ls7-hc",
+                          "label":  "LS7 Heads/Cam NA (11.5:1 · 7,000 RPM)",
+                          "note":  "Fixed/CNC LS7 heads and high-RPM cam on factory 427 CID short block.",
+                          "headTierId":  "race-all-out",
+                          "compressionRatio":  11.5,
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  7000,
+                          "fuelTypeId":  "93"
+                      },
+                      {
+                          "id":  "ls-70-ls7-440",
+                          "label":  "440 Darton-Sleeved (4.185\" × 4.000\")",
+                          "note":  "Big-bore sleeved 4.185\" × 4.000\" (440.1 CID) NA monster.",
+                          "baseBoreIn":  4.185,
+                          "overboreIn":  0,
+                          "headTierId":  "race-all-out",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6800
+                      },
+                      {
+                          "id":  "ls-70-ls7-454",
+                          "label":  "454 LSX Stroker (4.185\" × 4.125\")",
+                          "note":  "Full 454 CID LSX iron-block build matching classic BBC displacement.",
+                          "baseBoreIn":  4.185,
+                          "overboreIn":  0,
+                          "strokeIn":  4.125,
+                          "rodLengthIn":  6.125,
+                          "headTierId":  "race-all-out",
+                          "camProfileId":  "strip-high-rpm",
+                          "peakRpm":  6700
+                      }
+                  ],
+    "gen5-l86":  [
+                     {
+                         "id":  "gen5-l86-cam",
+                         "label":  "6.2L L86 Cam / E85 (6,200 RPM)",
+                         "note":  "Popular Silverado/Sierra/Escalade AFM-delete performance cam on E85.",
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6200
+                     },
+                     {
+                         "id":  "gen5-l86-416",
+                         "label":  "416 L86 Stroker (4.070\" × 4.000\", 6.125\" Rod)",
+                         "note":  "Forged 416 CID EcoTec3 stroker for heavy-truck torque.",
+                         "overboreIn":  0.005,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow"
+                     }
+                 ],
+    "gen5-lt1":  [
+                     {
+                         "id":  "gen5-lt1-416",
+                         "label":  "416 LT1 Stroker (4.070\" × 4.000\", 6.125\" Rod)",
+                         "note":  "Flagship Gen V NA/boost stroker combo (416.3 CID).",
+                         "overboreIn":  0.005,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow",
+                         "peakRpm":  6500
+                     },
+                     {
+                         "id":  "gen5-lt1-427",
+                         "label":  "427 Sleeved LT1 (4.125\" × 4.000\", 6.125\" Rod)",
+                         "note":  "Sleeved Gen V LT1 block built to 427 CID.",
+                         "baseBoreIn":  4.125,
+                         "overboreIn":  0,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "headTierId":  "race-all-out",
+                         "camProfileId":  "strip-high-rpm",
+                         "peakRpm":  6800
+                     },
+                     {
+                         "id":  "gen5-lt1-blower-e85",
+                         "label":  "LT1 Street Blower (8 PSI IC · E85)",
+                         "note":  "Drop-in supercharger with auxiliary fuel tuned on E85.",
+                         "boostPsi":  8,
+                         "isIntercooled":  true,
+                         "aspirationId":  "supercharged",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6400
+                     }
+                 ],
+    "gen5-lt4":  [
+                     {
+                         "id":  "gen5-lt4-e85",
+                         "label":  "LT4 Pulley / Cam / E85 (14 PSI IC)",
+                         "note":  "Classic ZL1/Z06 bolt-on pulley + cam + E85 flex-fuel combo.",
+                         "boostPsi":  14,
+                         "isIntercooled":  true,
+                         "aspirationId":  "supercharged",
+                         "fuelTypeId":  "e85",
+                         "camProfileId":  "street-tow",
+                         "peakRpm":  6600
+                     },
+                     {
+                         "id":  "gen5-lt4-416",
+                         "label":  "416 Forged LT4 (4.070\" × 4.000\", 13 PSI IC)",
+                         "note":  "Forged 416 CID LT4 stroker supporting big TVS or centrifugal boost.",
+                         "overboreIn":  0.005,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "boostPsi":  13,
+                         "isIntercooled":  true,
+                         "aspirationId":  "supercharged",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6600
+                     }
+                 ],
+    "gen5-lt5":  [
+                     {
+                         "id":  "gen5-lt5-e85",
+                         "label":  "LT5 Pulley / Intake / E85 (17 PSI IC)",
+                         "note":  "Takes full advantage of dual DI+PI fueling on E85.",
+                         "boostPsi":  17,
+                         "isIntercooled":  true,
+                         "aspirationId":  "supercharged",
+                         "fuelTypeId":  "e85",
+                         "camProfileId":  "street-tow",
+                         "peakRpm":  6600
+                     },
+                     {
+                         "id":  "gen5-lt5-416",
+                         "label":  "416 Forged LT5 (4.070\" × 4.000\", 15 PSI IC)",
+                         "note":  "Forged 416 CID C7 ZR1 stroker under the 2.65L blower.",
+                         "overboreIn":  0.005,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "boostPsi":  15,
+                         "isIntercooled":  true,
+                         "aspirationId":  "supercharged",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6700
+                     }
+                 ],
+    "gen6-lt6":  [
+                     {
+                         "id":  "gen6-lt6-track",
+                         "label":  "C8 Z06 Track Spec (12.5:1 · 8,600 RPM)",
+                         "note":  "Full-rev track configuration matching factory redline.",
+                         "headTierId":  "race-all-out",
+                         "camProfileId":  "race-cam",
+                         "peakRpm":  8600,
+                         "fuelTypeId":  "93"
+                     },
+                     {
+                         "id":  "gen6-lt6-344",
+                         "label":  "5.6L Billet Stroker (4.104\" × 3.250\", 5.650\" Rod)",
+                         "note":  "Mild flat-plane billet stroker concept (~344 CID / 5.64L).",
+                         "strokeIn":  3.25,
+                         "rodLengthIn":  5.65,
+                         "headTierId":  "race-all-out",
+                         "camProfileId":  "race-cam",
+                         "peakRpm":  8400
+                     }
+                 ],
+    "gm-duramax-lb7":  [
+                           {
+                               "id":  "dmax-lb7-tow",
+                               "label":  "LB7 / LLY Tow Tune (26 PSI IC · ULSD)",
+                               "note":  "Reliable tow-tuned 6.6L Duramax with upgraded turbo inlet and exhaust.",
+                               "boostPsi":  26,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "ulsd",
+                               "dieselTierId":  "diesel-tow",
+                               "peakRpm":  3200
+                           },
+                           {
+                               "id":  "dmax-lb7-69l",
+                               "label":  "6.9L Forged Stroker (4.075\" × 4.094\")",
+                               "note":  "+.020\" forged build paired with a 4.094\" stroker crank (~427 CID / 7.0L).",
+                               "overboreIn":  0.02,
+                               "strokeIn":  4.094,
+                               "rodLengthIn":  6.417,
+                               "boostPsi":  38,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "ulsd",
+                               "dieselTierId":  "diesel-race"
+                           }
+                       ],
+    "gm-duramax-lbz":  [
+                           {
+                               "id":  "dmax-lbz-street",
+                               "label":  "LBZ Street Tune (30 PSI IC · ULSD)",
+                               "note":  "Classic EFI Live LBZ daily/tow sweet spot on stock bottom end.",
+                               "boostPsi":  30,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "ulsd",
+                               "dieselTierId":  "diesel-street",
+                               "peakRpm":  3300
+                           },
+                           {
+                               "id":  "dmax-lbz-69l",
+                               "label":  "6.9L Forged Puller (4.095\" × 4.094\")",
+                               "note":  "Competition +.040\" forged Duramax stroker (~431 CID / 7.07L).",
+                               "overboreIn":  0.04,
+                               "strokeIn":  4.094,
+                               "rodLengthIn":  6.417,
+                               "boostPsi":  45,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "ulsd",
+                               "dieselTierId":  "diesel-race"
+                           }
+                       ],
+    "gm-duramax-l5p":  [
+                           {
+                               "id":  "dmax-l5p-tow",
+                               "label":  "L5P Tow / Daily Tune (32 PSI IC · ULSD)",
+                               "note":  "Mild calibrated tune leveraging the stronger L5P block and Denso fuel system.",
+                               "boostPsi":  32,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "ulsd",
+                               "dieselTierId":  "diesel-tow",
+                               "peakRpm":  3300
+                           },
+                           {
+                               "id":  "dmax-l5p-69l",
+                               "label":  "6.9L Billet Stroker (4.075\" × 4.094\")",
+                               "note":  "Custom billet stroker taking advantage of the taller reinforced L5P deck.",
+                               "overboreIn":  0.02,
+                               "strokeIn":  4.094,
+                               "rodLengthIn":  6.417,
+                               "boostPsi":  44,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "ulsd",
+                               "dieselTierId":  "diesel-race"
+                           }
+                       ],
+    "gm-250-i6":  [
+                      {
+                          "id":  "gm-250-258",
+                          "label":  "258 Street Cruiser (3.935\" × 3.530\")",
+                          "note":  "Classic +.060\" 250 rebuild with 4-bbl intake and split headers.",
+                          "overboreIn":  0.06,
+                          "headTierId":  "mild-2v",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  4800
+                      },
+                      {
+                          "id":  "gm-250-277",
+                          "label":  "277 Stroker (3.935\" × 3.800\")",
+                          "note":  "Offset-ground 3.800\" crank delivering strong mid-range torque.",
+                          "overboreIn":  0.06,
+                          "strokeIn":  3.8,
+                          "rodLengthIn":  5.7
+                      }
+                  ],
+    "gm-292-i6":  [
+                      {
+                          "id":  "gm-292-301",
+                          "label":  "301 Torque Build (3.935\" × 4.125\")",
+                          "note":  "Classic +.060\" tall-deck 292 rebuild with lump-port head and 4-bbl.",
+                          "overboreIn":  0.06,
+                          "headTierId":  "mild-2v",
+                          "camProfileId":  "street-tow",
+                          "peakRpm":  4600
+                      },
+                      {
+                          "id":  "gm-292-turbo",
+                          "label":  "292 Street Turbo (12 PSI IC · 93 AKI)",
+                          "note":  "Low-compression tall-deck 292 boosted inline-6 drag/street build.",
+                          "boostPsi":  12,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "93",
+                          "peakRpm":  4800
+                      }
+                  ],
+    "gm-atlas-4200":  [
+                          {
+                              "id":  "atlas-4200-turbo",
+                              "label":  "Atlas Turbo Swap (14 PSI IC · E85)",
+                              "note":  "Popular \u0027American 2JZ\u0027 single-turbo setup on E85 flex-fuel.",
+                              "boostPsi":  14,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "e85",
+                              "headTierId":  "ported-perf",
+                              "peakRpm":  6600
+                          },
+                          {
+                              "id":  "atlas-4200-43l",
+                              "label":  "4.3L Forged Stroker (3.701\" × 4.150\")",
+                              "note":  "Billet stroker + 94 mm forged pistons for high-power boosted LL8 builds.",
+                              "overboreIn":  0.04,
+                              "strokeIn":  4.15,
+                              "rodLengthIn":  5.984,
+                              "boostPsi":  18,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "e85"
+                          }
+                      ],
+    "gm-43-vortec":  [
+                         {
+                             "id":  "gm-43-syclone",
+                             "label":  "Syclone / Typhoon Turbo (14 PSI IC · 93)",
+                             "note":  "Replicates GMC\u0027s legendary AWD turbocharged 4.3L V6 setup.",
+                             "boostPsi":  14,
+                             "isIntercooled":  true,
+                             "aspirationId":  "turbo",
+                             "fuelTypeId":  "93",
+                             "compressionRatio":  8.35,
+                             "peakRpm":  5000
+                         },
+                         {
+                             "id":  "gm-43-287",
+                             "label":  "287 Vortec Stroker (4.030\" × 3.750\")",
+                             "note":  "SBC 383-style rotating geometry for a punchy 4.7L V6.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  3.75,
+                             "rodLengthIn":  6,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow"
+                         }
+                     ],
+    "gm-buick-38-turbo":  [
+                              {
+                                  "id":  "buick-38-gnx",
+                                  "label":  "GNX Street/Strip (18 PSI IC · 93/E85)",
+                                  "note":  "Upgraded turbo, front-mount intercooler, and tune on the 109 block.",
+                                  "boostPsi":  18,
+                                  "isIntercooled":  true,
+                                  "aspirationId":  "turbo",
+                                  "fuelTypeId":  "e85",
+                                  "camProfileId":  "street-tow",
+                                  "peakRpm":  5600
+                              },
+                              {
+                                  "id":  "buick-38-251",
+                                  "label":  "251 Forged Stroker (3.830\" × 3.625\")",
+                                  "note":  "Classic 3.625\" forged crank stroker on a +.030\" 109 block.",
+                                  "overboreIn":  0.03,
+                                  "strokeIn":  3.625,
+                                  "rodLengthIn":  6,
+                                  "boostPsi":  20,
+                                  "isIntercooled":  true,
+                                  "aspirationId":  "turbo",
+                                  "fuelTypeId":  "e85"
+                              }
+                          ],
+    "gm-36-lfx":  [
+                      {
+                          "id":  "gm-36-lgx-spec",
+                          "label":  "LGX 3.65L Spec (3.740\" × 3.378\")",
+                          "note":  "Matches Gen IV High Feature LGX bore and stroke dimensions.",
+                          "baseBoreIn":  3.74,
+                          "overboreIn":  0,
+                          "strokeIn":  3.378,
+                          "rodLengthIn":  5.921,
+                          "peakRpm":  6800
+                      },
+                      {
+                          "id":  "gm-36-lfx-turbo",
+                          "label":  "LFX Twin-Turbo Street (8 PSI IC · E85)",
+                          "note":  "High-efficiency DI V6 with light intercooled boost on E85.",
+                          "boostPsi":  8,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "e85",
+                          "peakRpm":  6800
+                      }
+                  ],
+    "gm-pontiac-389":  [
+                           {
+                               "id":  "pont-389-tripower",
+                               "label":  "GTO Tri-Power Spec (10.75:1 · 5,200 RPM)",
+                               "note":  "Classic 3x2 Tri-Power Pontiac GTO street configuration.",
+                               "headTierId":  "mild-2v",
+                               "camProfileId":  "street-tow",
+                               "peakRpm":  5200,
+                               "fuelTypeId":  "93"
+                           },
+                           {
+                               "id":  "pont-389-443",
+                               "label":  "443 Stroker (4.092\" × 4.210\")",
+                               "note":  "455-stroke crank inside a +.030\" 389 block.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  4.21,
+                               "rodLengthIn":  6.625
+                           }
+                       ],
+    "gm-pontiac-400":  [
+                           {
+                               "id":  "pont-400-461",
+                               "label":  "461 Pontiac Stroker (4.150\" × 4.250\")",
+                               "note":  "Iconic street/strip Butler/Eagle Pontiac stroker (460.2 CID).",
+                               "overboreIn":  0.03,
+                               "strokeIn":  4.25,
+                               "rodLengthIn":  6.625,
+                               "headTierId":  "modern-street",
+                               "camProfileId":  "street-tow",
+                               "peakRpm":  5600
+                           },
+                           {
+                               "id":  "pont-400-467",
+                               "label":  "467 Pontiac Stroker (4.180\" × 4.250\")",
+                               "note":  "Maximum common +.060\" 400 block stroker (466.9 CID).",
+                               "overboreIn":  0.06,
+                               "strokeIn":  4.25,
+                               "rodLengthIn":  6.625,
+                               "headTierId":  "ported-perf",
+                               "camProfileId":  "strip-high-rpm",
+                               "peakRpm":  5800
+                           }
+                       ],
+    "gm-pontiac-455":  [
+                           {
+                               "id":  "pont-455-462",
+                               "label":  "462 Aluminum-Head Street (4.181\" × 4.210\")",
+                               "note":  "Classic +.030\" 455 rebuild topped with Edelbrock/Kauffman heads.",
+                               "overboreIn":  0.03,
+                               "headTierId":  "modern-street",
+                               "camProfileId":  "street-tow",
+                               "compressionRatio":  9.8,
+                               "peakRpm":  5400
+                           },
+                           {
+                               "id":  "pont-455-535",
+                               "label":  "535 IA2 / MR-1 Monster (4.350\" × 4.500\")",
+                               "note":  "Aftermarket Pontiac race block delivering 535 CID.",
+                               "baseBoreIn":  4.35,
+                               "overboreIn":  0,
+                               "strokeIn":  4.5,
+                               "rodLengthIn":  6.625,
+                               "headTierId":  "race-all-out",
+                               "camProfileId":  "strip-high-rpm",
+                               "peakRpm":  6000
+                           }
+                       ],
+    "gm-olds-350":  [
+                        {
+                            "id":  "olds-350-355",
+                            "label":  "355 Street Rocket (4.087\" × 3.385\")",
+                            "note":  "Classic +.030\" Olds 350 rebuild with aluminum heads and street cam.",
+                            "overboreIn":  0.03,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow",
+                            "compressionRatio":  9.6,
+                            "peakRpm":  5400
+                        },
+                        {
+                            "id":  "olds-350-409",
+                            "label":  "409 Small-Block Olds Stroker (4.087\" × 3.900\")",
+                            "note":  "Forged 3.900\" stroke crank turning a Rocket 350 into 409 CID.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.9,
+                            "rodLengthIn":  6,
+                            "headTierId":  "ported-perf",
+                            "camProfileId":  "street-tow"
+                        }
+                    ],
+    "gm-olds-455":  [
+                        {
+                            "id":  "olds-455-461",
+                            "label":  "461 W-30 Tribute (4.156\" × 4.250\")",
+                            "note":  "Classic +.030\" 455 Rocket rebuild with crisp street cam.",
+                            "overboreIn":  0.03,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5400
+                        },
+                        {
+                            "id":  "olds-455-496",
+                            "label":  "496 Rocket Stroker (4.186\" × 4.500\")",
+                            "note":  "Massive 496 CID tall-deck Olds street/strip build.",
+                            "overboreIn":  0.06,
+                            "strokeIn":  4.5,
+                            "rodLengthIn":  6.735,
+                            "headTierId":  "ported-perf",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5600
+                        }
+                    ],
+    "gm-buick-455":  [
+                         {
+                             "id":  "buick-455-stage1",
+                             "label":  "Stage 1 Aluminum-Head (4.3425\" × 3.900\")",
+                             "note":  "Classic +.030\" 455 Buick rebuild with TA Performance aluminum heads.",
+                             "overboreIn":  0.03,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5500
+                         },
+                         {
+                             "id":  "buick-455-503",
+                             "label":  "503 TA Stroker (4.3425\" × 4.250\")",
+                             "note":  "TA Performance forged stroker kit pushing past 500 CID.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.25,
+                             "rodLengthIn":  6.7,
+                             "headTierId":  "ported-perf",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5700
+                         }
+                     ],
+    "mopar-slant6-225":  [
+                             {
+                                 "id":  "slant6-225-242",
+                                 "label":  "242 Stroker (3.466\" × 4.300\")",
+                                 "note":  "Offset-ground crank inside a +.060\" tall-deck 225 block.",
+                                 "overboreIn":  0.06,
+                                 "strokeIn":  4.3,
+                                 "rodLengthIn":  6.699
+                             },
+                             {
+                                 "id":  "slant6-225-turbo",
+                                 "label":  "225 Street Turbo (10 PSI IC · 93 AKI)",
+                                 "note":  "Surprisingly tough cast-iron Slant-6 responding great to boost.",
+                                 "boostPsi":  10,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "93",
+                                 "peakRpm":  4800
+                             }
+                         ],
+    "mopar-la-273":  [
+                         {
+                             "id":  "la-273-commando",
+                             "label":  "273 Commando 4-Bbl (10.5:1 · 5,600 RPM)",
+                             "note":  "Replicates the iconic solid-lifter 235 hp Barracuda/Dart 273.",
+                             "compressionRatio":  10.5,
+                             "headTierId":  "mild-2v",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5600,
+                             "fuelTypeId":  "93"
+                         },
+                         {
+                             "id":  "la-273-335",
+                             "label":  "335 Stroker (3.655\" × 4.000\")",
+                             "note":  "4.000\" forged LA crank inside a +.030\" 273 block.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4,
+                             "rodLengthIn":  6.123
+                         }
+                     ],
+    "mopar-la-318":  [
+                         {
+                             "id":  "la-318-349",
+                             "label":  "349 Crank Swap (3.940\" × 3.580\")",
+                             "note":  "Ground 360 crank inside a +.030\" 318/5.2L block.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  3.58,
+                             "rodLengthIn":  6.123
+                         },
+                         {
+                             "id":  "la-318-390",
+                             "label":  "390 Magnum Stroker (3.940\" × 4.000\")",
+                             "note":  "Classic 4.000\" forged stroker turning a 318 into a 390 CID sleeper.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4,
+                             "rodLengthIn":  6.123,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5700
+                         }
+                     ],
+    "mopar-la-340":  [
+                         {
+                             "id":  "la-340-ta",
+                             "label":  "340 Six-Pack / T/A Build (10.5:1 · 6,200 RPM)",
+                             "note":  "High-revving AAR \u0027Cuda / Challenger T/A street setup.",
+                             "headTierId":  "ported-perf",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  6200,
+                             "fuelTypeId":  "93"
+                         },
+                         {
+                             "id":  "la-340-416",
+                             "label":  "416 Mopar Stroker (4.070\" × 4.000\")",
+                             "note":  "Iconic 416 CID 340 small-block stroker with aluminum heads.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4,
+                             "rodLengthIn":  6.123,
+                             "headTierId":  "ported-perf",
+                             "camProfileId":  "strip-high-rpm",
+                             "peakRpm":  6200
+                         }
+                     ],
+    "mopar-la-360":  [
+                         {
+                             "id":  "la-360-408",
+                             "label":  "408 Mopar Stroker (4.030\" × 4.000\")",
+                             "note":  "The #1 budget Mopar small-block stroker (408.2 CID).",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4,
+                             "rodLengthIn":  6.123,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5900
+                         },
+                         {
+                             "id":  "la-360-421",
+                             "label":  "421 Long-Stroke (4.030\" × 4.125\")",
+                             "note":  "Maximum common LA/Magnum stroke for torque-heavy street/strip cars.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.125,
+                             "rodLengthIn":  6.123,
+                             "headTierId":  "ported-perf",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  6000
+                         },
+                         {
+                             "id":  "la-360-440-r3",
+                             "label":  "440 R3 Small-Block (4.185\" × 4.000\")",
+                             "note":  "Aftermarket Mopar R3 race block delivering big-block cubes in a small-block package.",
+                             "baseBoreIn":  4.185,
+                             "overboreIn":  0,
+                             "strokeIn":  4,
+                             "rodLengthIn":  6.123,
+                             "headTierId":  "race-all-out",
+                             "camProfileId":  "strip-high-rpm",
+                             "peakRpm":  6500
+                         }
+                     ],
+    "mopar-b-383":  [
+                        {
+                            "id":  "b-383-431",
+                            "label":  "431 Crank Swap (4.280\" × 3.750\")",
+                            "note":  "440 stroke crank fitted into a +.030\" 383 low-deck block.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.75,
+                            "rodLengthIn":  6.358
+                        },
+                        {
+                            "id":  "b-383-451",
+                            "label":  "451 Low-Deck Swap (4.370\" × 3.750\")",
+                            "note":  "400 block bore + 440 stroke legendary low-deck recipe.",
+                            "baseBoreIn":  4.34,
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.75,
+                            "rodLengthIn":  6.76,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow"
+                        }
+                    ],
+    "mopar-b-400":  [
+                        {
+                            "id":  "b-400-451",
+                            "label":  "451 Low-Deck Stroker (4.370\" × 3.750\")",
+                            "note":  "The classic 400 block + 440 crank low-deck Mopar build.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.75,
+                            "rodLengthIn":  6.76,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5800
+                        },
+                        {
+                            "id":  "b-400-470",
+                            "label":  "470 Stroker (4.370\" × 3.915\")",
+                            "note":  "Hard-hitting low-deck B-block stroker with aluminum heads.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.915,
+                            "rodLengthIn":  6.76,
+                            "headTierId":  "ported-perf",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  6000
+                        },
+                        {
+                            "id":  "b-400-512",
+                            "label":  "512 Low-Deck Monster (4.370\" × 4.250\")",
+                            "note":  "Massive 512 CID torque packed into a compact 9.980\" B-block.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  4.25,
+                            "rodLengthIn":  6.76,
+                            "headTierId":  "race-all-out",
+                            "camProfileId":  "strip-high-rpm",
+                            "peakRpm":  6000
+                        }
+                    ],
+    "mopar-rb-413":  [
+                         {
+                             "id":  "rb-413-maxwedge",
+                             "label":  "413 Max Wedge (11.0:1 · 5,800 RPM)",
+                             "note":  "Cross-ram factory drag tribute (415–425 hp).",
+                             "compressionRatio":  11,
+                             "headTierId":  "ported-perf",
+                             "camProfileId":  "strip-high-rpm",
+                             "peakRpm":  5800,
+                             "fuelTypeId":  "93"
+                         },
+                         {
+                             "id":  "rb-413-464",
+                             "label":  "464 RB Stroker (4.217\" × 4.150\")",
+                             "note":  "Forged 4.150\" RB crank inside a +.030\" 413 block.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.15,
+                             "rodLengthIn":  6.768
+                         }
+                     ],
+    "mopar-rb-440":  [
+                         {
+                             "id":  "rb-440-493",
+                             "label":  "493 RB Stroker (4.350\" × 4.150\")",
+                             "note":  "Classic 493 CID street/strip 440 stroker.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.15,
+                             "rodLengthIn":  6.768,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5700
+                         },
+                         {
+                             "id":  "rb-440-505",
+                             "label":  "505 RB Stroker (4.350\" × 4.250\")",
+                             "note":  "Iconic 505 CID Mopar street/strip torque monster.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.25,
+                             "rodLengthIn":  6.768,
+                             "headTierId":  "ported-perf",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5800
+                         },
+                         {
+                             "id":  "rb-440-543",
+                             "label":  "543 Max-Effort (4.380\" × 4.500\")",
+                             "note":  "Big-inch 440 stroker paired with ported aluminum heads.",
+                             "overboreIn":  0.06,
+                             "strokeIn":  4.5,
+                             "rodLengthIn":  6.768,
+                             "headTierId":  "race-all-out",
+                             "camProfileId":  "strip-high-rpm",
+                             "peakRpm":  6000
+                         }
+                     ],
+    "mopar-426-hemi":  [
+                           {
+                               "id":  "hemi-426-472",
+                               "label":  "472 Crate HEMI (4.250\" × 4.150\")",
+                               "note":  "Matches Mopar Performance 472 HEMI crate geometry.",
+                               "strokeIn":  4.15,
+                               "rodLengthIn":  6.86,
+                               "headTierId":  "race-all-out",
+                               "camProfileId":  "street-tow",
+                               "peakRpm":  6000
+                           },
+                           {
+                               "id":  "hemi-426-528",
+                               "label":  "528 Street/Strip HEMI (4.320\" × 4.500\")",
+                               "note":  "Iconic 528 CID Gen II Elephant HEMI build.",
+                               "baseBoreIn":  4.32,
+                               "overboreIn":  0,
+                               "strokeIn":  4.5,
+                               "rodLengthIn":  6.86,
+                               "headTierId":  "race-all-out",
+                               "camProfileId":  "strip-high-rpm",
+                               "peakRpm":  6200
+                           },
+                           {
+                               "id":  "hemi-426-572",
+                               "label":  "572 Mega Block HEMI (4.500\" × 4.500\")",
+                               "note":  "Legendary 572 CID Siamese-bore Elephant HEMI.",
+                               "baseBoreIn":  4.5,
+                               "overboreIn":  0,
+                               "strokeIn":  4.5,
+                               "rodLengthIn":  6.86,
+                               "headTierId":  "race-all-out",
+                               "camProfileId":  "race-cam",
+                               "peakRpm":  6400
+                           }
+                       ],
+    "mopar-hemi-57":  [
+                          {
+                              "id":  "hemi-57-394",
+                              "label":  "394 Stroker (3.937\" × 4.050\")",
+                              "note":  "Classic forged 4.050\" crank stroker for the 5.7L Eagle block.",
+                              "overboreIn":  0.02,
+                              "strokeIn":  4.05,
+                              "rodLengthIn":  6.125,
+                              "headTierId":  "ported-perf",
+                              "camProfileId":  "street-tow",
+                              "peakRpm":  6100
+                          },
+                          {
+                              "id":  "hemi-57-boost",
+                              "label":  "5.7L Street Blower (8 PSI IC · 93 AKI)",
+                              "note":  "Safe stock-ring-gap street supercharger combo.",
+                              "boostPsi":  8,
+                              "isIntercooled":  true,
+                              "aspirationId":  "supercharged",
+                              "fuelTypeId":  "93",
+                              "peakRpm":  6000
+                          }
+                      ],
+    "mopar-hemi-61":  [
+                          {
+                              "id":  "hemi-61-426",
+                              "label":  "426 Gen III Stroker (4.085\" × 4.050\")",
+                              "note":  "Iconic modern 426 CID SRT8 iron-block stroker.",
+                              "overboreIn":  0.03,
+                              "strokeIn":  4.05,
+                              "rodLengthIn":  6.125,
+                              "headTierId":  "ported-perf",
+                              "camProfileId":  "strip-high-rpm",
+                              "peakRpm":  6400
+                          },
+                          {
+                              "id":  "hemi-61-426-boost",
+                              "label":  "426 Forged Boost (12 PSI IC · E85)",
+                              "note":  "Forged 426 SRT block lowered to 9.5:1 CR for big boost.",
+                              "overboreIn":  0.03,
+                              "strokeIn":  4.05,
+                              "rodLengthIn":  6.125,
+                              "compressionRatio":  9.5,
+                              "boostPsi":  12,
+                              "isIntercooled":  true,
+                              "aspirationId":  "supercharged",
+                              "fuelTypeId":  "e85",
+                              "peakRpm":  6500
+                          }
+                      ],
+    "mopar-hemi-64":  [
+                          {
+                              "id":  "hemi-64-426",
+                              "label":  "426 Apache Stroker (4.091\" × 4.050\")",
+                              "note":  "Direct forged 4.050\" stroker turning a 392 into a 426 HEMI.",
+                              "strokeIn":  4.05,
+                              "rodLengthIn":  6.125,
+                              "headTierId":  "ported-perf",
+                              "camProfileId":  "strip-high-rpm",
+                              "peakRpm":  6400
+                          },
+                          {
+                              "id":  "hemi-64-cam",
+                              "label":  "392 Scat Pack Cam / E85 (6,400 RPM)",
+                              "note":  "Cam, headers, and flex-fuel E85 on 10.9:1 factory short block.",
+                              "headTierId":  "ported-perf",
+                              "camProfileId":  "strip-high-rpm",
+                              "fuelTypeId":  "e85",
+                              "peakRpm":  6400
+                          }
+                      ],
+    "mopar-hemi-62-hellcat":  [
+                                  {
+                                      "id":  "hellcat-e85",
+                                      "label":  "Hellcat Pulley / E85 (16 PSI IC)",
+                                      "note":  "Classic 2.85\" upper pulley, injectors, and E85 flex-fuel tune.",
+                                      "boostPsi":  16,
+                                      "isIntercooled":  true,
+                                      "aspirationId":  "supercharged",
+                                      "fuelTypeId":  "e85",
+                                      "camProfileId":  "street-tow",
+                                      "peakRpm":  6400
+                                  },
+                                  {
+                                      "id":  "hellcat-426",
+                                      "label":  "426 Hellephant-Style (4.125\" × 4.000\", 15 PSI)",
+                                      "note":  "Forged 426 CID supercharged build inspired by Mopar\u0027s 1,000 hp crate.",
+                                      "baseBoreIn":  4.125,
+                                      "overboreIn":  0,
+                                      "strokeIn":  4,
+                                      "rodLengthIn":  6.125,
+                                      "boostPsi":  15,
+                                      "isIntercooled":  true,
+                                      "aspirationId":  "supercharged",
+                                      "fuelTypeId":  "e85",
+                                      "peakRpm":  6500
+                                  }
+                              ],
+    "mopar-hemi-62-demon":  [
+                                {
+                                    "id":  "demon-170-e85",
+                                    "label":  "Demon 170 E85 Spec (21.3 PSI IC · E85)",
+                                    "note":  "Matches Dodge\u0027s 1,025 hp factory E85 drag-strip configuration.",
+                                    "boostPsi":  21.3,
+                                    "isIntercooled":  true,
+                                    "aspirationId":  "supercharged",
+                                    "fuelTypeId":  "e85",
+                                    "peakRpm":  6500,
+                                    "headTierId":  "race-all-out"
+                                },
+                                {
+                                    "id":  "demon-426",
+                                    "label":  "426 Forged Demon (4.096\" × 4.050\", 18 PSI)",
+                                    "note":  "Forged 426 CID drag-strip HEMI under a big twin-screw blower.",
+                                    "overboreIn":  0.005,
+                                    "strokeIn":  4.05,
+                                    "rodLengthIn":  6.125,
+                                    "boostPsi":  18,
+                                    "isIntercooled":  true,
+                                    "aspirationId":  "supercharged",
+                                    "fuelTypeId":  "e85",
+                                    "peakRpm":  6600
+                                }
+                            ],
+    "sbc-265":  [
+                    {
+                        "id":  "sbc-265-pp",
+                        "label":  "1956 Power Pack (9.25:1 · 5,000 RPM)",
+                        "note":  "Classic dual-exhaust 4-bbl Tri-Five setup.",
+                        "compressionRatio":  9.25,
+                        "headTierId":  "mild-2v",
+                        "peakRpm":  5000
+                    },
+                    {
+                        "id":  "sbc-265-287",
+                        "label":  "287 Crank Swap (3.750\" × 3.250\")",
+                        "note":  "327 small-journal crank fitted into the original 265 bore.",
+                        "strokeIn":  3.25,
+                        "rodLengthIn":  5.7
+                    }
+                ],
+    "sbc-307":  [
+                    {
+                        "id":  "sbc-307-333",
+                        "label":  "333 Crank Swap (3.905\" × 3.480\")",
+                        "note":  "350 crank swap inside a +.030\" 307 block.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.48,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-307-359",
+                        "label":  "359 Stroker (3.905\" × 3.750\")",
+                        "note":  "3.750\" stroker crank turning a 307 into a torquey 359 CID sleeper.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  5.7,
+                        "headTierId":  "mild-2v",
+                        "camProfileId":  "street-tow"
+                    }
+                ],
+    "gm-w-348":  [
+                     {
+                         "id":  "w-348-tripower",
+                         "label":  "348 Tri-Power (11.0:1 · 5,600 RPM)",
+                         "note":  "Classic 1958–61 Impala 3x2 Tri-Power high-compression build.",
+                         "compressionRatio":  11,
+                         "headTierId":  "mild-2v",
+                         "camProfileId":  "street-tow",
+                         "peakRpm":  5600,
+                         "fuelTypeId":  "93"
+                     },
+                     {
+                         "id":  "w-348-374",
+                         "label":  "374 Crank Swap (4.125\" × 3.500\")",
+                         "note":  "409 stroke crank installed inside a 348 bore.",
+                         "strokeIn":  3.5,
+                         "rodLengthIn":  6
+                     }
+                 ],
+    "gm-w-409":  [
+                     {
+                         "id":  "w-409-dualquad",
+                         "label":  "409/425 Dual-Quad Spec (11.0:1 · 6,000 RPM)",
+                         "note":  "Legendary 1962–63 dual-4-bbl solid-lifter spec.",
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "strip-high-rpm",
+                         "peakRpm":  6000,
+                         "fuelTypeId":  "93"
+                     },
+                     {
+                         "id":  "w-409-427-z11",
+                         "label":  "427 Z11 Mystery Tribute (4.3125\" × 3.650\")",
+                         "note":  "Matches the ultra-rare 1963 Z11 drag motor stroke.",
+                         "strokeIn":  3.65,
+                         "rodLengthIn":  6
+                     },
+                     {
+                         "id":  "w-409-474",
+                         "label":  "474 Forged Stroker (4.3425\" × 4.000\")",
+                         "note":  "Modern aluminum-head 409 stroker kit.",
+                         "overboreIn":  0.03,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.135,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow"
+                     }
+                 ],
+    "gen5-lt2":  [
+                     {
+                         "id":  "gen5-lt2-cam-e85",
+                         "label":  "C8 LT2 Headers / E85 (6,500 RPM)",
+                         "note":  "High-flow intake/exhaust and flex-fuel E85 on 11.5:1 stock short block.",
+                         "headTierId":  "ported-perf",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6500
+                     },
+                     {
+                         "id":  "gen5-lt2-416",
+                         "label":  "416 Forged LT2 (4.070\" × 4.000\", 6.125\" Rod)",
+                         "note":  "Forged 416 CID C8 mid-engine stroker build.",
+                         "overboreIn":  0.005,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow"
+                     }
+                 ],
+    "gm-ecotec-20-lnf":  [
+                             {
+                                 "id":  "ecotec-lnf-e47",
+                                 "label":  "LNF Tune / E47 (22 PSI IC · E85)",
+                                 "note":  "Classic bolt-on Cobalt SS Turbo / Solstice GXP tune.",
+                                 "boostPsi":  22,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "e85",
+                                 "peakRpm":  6200
+                             },
+                             {
+                                 "id":  "ecotec-lnf-22l",
+                                 "label":  "2.2L Forged Stroker (86.5 mm × 94.6 mm)",
+                                 "note":  "2.2L crank inside a honed forged LNF block.",
+                                 "overboreIn":  0.02,
+                                 "strokeIn":  3.724,
+                                 "rodLengthIn":  5.765,
+                                 "boostPsi":  24,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "e85"
+                             }
+                         ],
+    "gm-pontiac-421":  [
+                           {
+                               "id":  "pont-421-sd",
+                               "label":  "421 Super Duty Dual-Quad (11.0:1 · 5,800 RPM)",
+                               "note":  "Early-60s drag/NASCAR tribute.",
+                               "compressionRatio":  11,
+                               "headTierId":  "ported-perf",
+                               "camProfileId":  "strip-high-rpm",
+                               "peakRpm":  5800,
+                               "fuelTypeId":  "93"
+                           },
+                           {
+                               "id":  "pont-421-450",
+                               "label":  "450 Crank Swap (4.123\" × 4.210\")",
+                               "note":  "Direct 455 stroke crank swap inside a +.030\" 421 block.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  4.21,
+                               "rodLengthIn":  6.625
+                           }
+                       ],
+    "gm-cad-500":  [
+                       {
+                           "id":  "cad-500-514",
+                           "label":  "514 Hot-Rod Build (4.360\" × 4.304\")",
+                           "note":  "Classic +.060\" Cadillac 500 street/strip rebuild.",
+                           "overboreIn":  0.06,
+                           "headTierId":  "modern-street",
+                           "camProfileId":  "street-tow",
+                           "peakRpm":  5000
+                       },
+                       {
+                           "id":  "cad-500-538",
+                           "label":  "538 Forged Stroker (4.330\" × 4.500\")",
+                           "note":  "MTS/Cad500 forged stroker assembly.",
+                           "overboreIn":  0.03,
+                           "strokeIn":  4.5,
+                           "rodLengthIn":  6.75,
+                           "headTierId":  "ported-perf",
+                           "camProfileId":  "street-tow"
+                       }
+                   ],
+    "mopar-early-hemi-392":  [
+                                 {
+                                     "id":  "ehemi-392-434",
+                                     "label":  "434 Forged Stroker (4.030\" × 4.250\")",
+                                     "note":  "Modern forged 4.250\" crank inside the tall 10.870\" block.",
+                                     "overboreIn":  0.03,
+                                     "strokeIn":  4.25,
+                                     "rodLengthIn":  6.956,
+                                     "headTierId":  "ported-perf",
+                                     "camProfileId":  "street-tow"
+                                 },
+                                 {
+                                     "id":  "ehemi-392-blower",
+                                     "label":  "392 6-71 Blown Nostalgia (10 PSI)",
+                                     "note":  "Iconic GMC 6-71 roots-blown nostalgia coupe / gasser setup.",
+                                     "boostPsi":  10,
+                                     "isIntercooled":  false,
+                                     "aspirationId":  "supercharged",
+                                     "fuelTypeId":  "93",
+                                     "compressionRatio":  8.2,
+                                     "peakRpm":  5600
+                                 }
+                             ],
+    "mopar-rb-426-wedge":  [
+                               {
+                                   "id":  "rb-426w-stage3",
+                                   "label":  "Stage III Max Wedge (12.0:1 · 6,000 RPM)",
+                                   "note":  "Cross-ram dual-quad factory drag legend.",
+                                   "compressionRatio":  12,
+                                   "headTierId":  "ported-perf",
+                                   "camProfileId":  "strip-high-rpm",
+                                   "peakRpm":  6000,
+                                   "fuelTypeId":  "race-gas"
+                               },
+                               {
+                                   "id":  "rb-426w-518",
+                                   "label":  "518 RB Stroker (4.280\" × 4.500\")",
+                                   "note":  "Massive forged RB wedge street/strip build.",
+                                   "overboreIn":  0.03,
+                                   "strokeIn":  4.5,
+                                   "rodLengthIn":  6.768,
+                                   "headTierId":  "race-all-out",
+                                   "camProfileId":  "strip-high-rpm"
+                               }
+                           ],
+    "mopar-hemi-426-hellephant":  [
+                                      {
+                                          "id":  "hellephant-e85",
+                                          "label":  "Hellephant E85 / Pulley (18 PSI IC · E85)",
+                                          "note":  "Flex-fuel upgrade pushing Mopar\u0027s 426 crate past 1,100 hp.",
+                                          "boostPsi":  18,
+                                          "isIntercooled":  true,
+                                          "aspirationId":  "supercharged",
+                                          "fuelTypeId":  "e85",
+                                          "peakRpm":  6600,
+                                          "headTierId":  "race-all-out"
+                                      },
+                                      {
+                                          "id":  "hellephant-441",
+                                          "label":  "441 Forged Stroker (4.130\" × 4.125\", 16 PSI)",
+                                          "note":  "Max-cube Gen III HEMI billet stroker build.",
+                                          "overboreIn":  0.005,
+                                          "strokeIn":  4.125,
+                                          "rodLengthIn":  6.125,
+                                          "boostPsi":  16,
+                                          "isIntercooled":  true,
+                                          "aspirationId":  "supercharged",
+                                          "fuelTypeId":  "e85"
+                                      }
+                                  ],
+    "mopar-viper-80":  [
+                           {
+                               "id":  "viper-80-505",
+                               "label":  "505 Gen 3 Conversion (4.032\" × 3.961\")",
+                               "note":  "Replicates 8.3L Gen 3 Viper displacement.",
+                               "baseBoreIn":  4.032,
+                               "overboreIn":  0,
+                               "strokeIn":  3.961,
+                               "rodLengthIn":  6.24
+                           },
+                           {
+                               "id":  "viper-80-tt",
+                               "label":  "Gen 2 Twin-Turbo (12 PSI IC · 93/E85)",
+                               "note":  "Classic 1,000+ whp forged twin-turbo Viper recipe.",
+                               "boostPsi":  12,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "e85",
+                               "peakRpm":  6000,
+                               "headTierId":  "ported-perf"
+                           }
+                       ],
+    "mopar-viper-84":  [
+                           {
+                               "id":  "viper-84-tt",
+                               "label":  "Gen 5 Twin-Turbo (14 PSI IC · E85)",
+                               "note":  "Forged 8.4L V10 twin-turbo monster on E85.",
+                               "boostPsi":  14,
+                               "isIntercooled":  true,
+                               "aspirationId":  "turbo",
+                               "fuelTypeId":  "e85",
+                               "compressionRatio":  9.5,
+                               "peakRpm":  6400,
+                               "headTierId":  "race-all-out"
+                           },
+                           {
+                               "id":  "viper-84-533",
+                               "label":  "533 NA Race Stroker (4.055\" × 4.125\")",
+                               "note":  "Huge 8.7L naturally aspirated track Viper.",
+                               "strokeIn":  4.125,
+                               "rodLengthIn":  6.24,
+                               "headTierId":  "race-all-out",
+                               "camProfileId":  "race-cam",
+                               "peakRpm":  6500
+                           }
+                       ],
+    "mopar-cummins-67":  [
+                             {
+                                 "id":  "cum67-tow",
+                                 "label":  "6.7L Tow / Daily Tune (36 PSI IC · ULSD)",
+                                 "note":  "Studded heavy-tow configuration with compound/VGT headroom.",
+                                 "boostPsi":  36,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "ulsd",
+                                 "dieselTierId":  "diesel-tow",
+                                 "peakRpm":  3000
+                             },
+                             {
+                                 "id":  "cum67-70l",
+                                 "label":  "7.0L Billet Stroker (4.232\" × 5.100\")",
+                                 "note":  "Full-effort pulling/drag billet stroker (~430 CID / 7.05L).",
+                                 "overboreIn":  0.02,
+                                 "strokeIn":  5.1,
+                                 "rodLengthIn":  7.49,
+                                 "boostPsi":  55,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "ulsd",
+                                 "dieselTierId":  "diesel-race"
+                             }
+                         ],
+    "gen5-l83":  [
+                     {
+                         "id":  "gen5-l83-cam",
+                         "label":  "5.3L DI Cam / Headers / E85 (6,100 RPM)",
+                         "note":  "AFM-delete cam, headers, and flex-fuel E85 on 11.0:1 stock short block.",
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6100
+                     },
+                     {
+                         "id":  "gen5-l83-boost",
+                         "label":  "5.3L Gen V Street Boost (9 PSI IC · E85)",
+                         "note":  "Compact street turbo or blower build tuned safely on E85.",
+                         "boostPsi":  9,
+                         "isIntercooled":  true,
+                         "aspirationId":  "turbo",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  6200
+                     },
+                     {
+                         "id":  "gen5-l83-383",
+                         "label":  "383 Gen V Stroker (3.905\" × 4.000\", 6.125\" Rod)",
+                         "note":  "Sleeved/bored 5.3L EcoTec3 paired with a 4.000\" forged LS/LT stroker crank.",
+                         "baseBoreIn":  3.905,
+                         "overboreIn":  0,
+                         "strokeIn":  4,
+                         "rodLengthIn":  6.125,
+                         "headTierId":  "ported-perf",
+                         "camProfileId":  "street-tow",
+                         "peakRpm":  6300
+                     }
+                 ],
+    "sbc-267":  [
+                    {
+                        "id":  "sbc-267-294",
+                        "label":  "294 Stroker (3.530\" × 3.750\")",
+                        "note":  "+.030\" 267 block with a 3.750\" forged stroker crank.",
+                        "overboreIn":  0.03,
+                        "strokeIn":  3.75,
+                        "rodLengthIn":  5.7
+                    },
+                    {
+                        "id":  "sbc-267-350-bore",
+                        "label":  "267 + .060\" Cleanup (3.560\" × 3.480\")",
+                        "note":  "Sonic-checked +.060\" rebuild keeping the factory 350-stroke crank (277 CID).",
+                        "overboreIn":  0.06,
+                        "headTierId":  "mild-2v",
+                        "camProfileId":  "street-tow"
+                    }
+                ],
+    "gen6-lt7":  [
+                     {
+                         "id":  "gen6-lt7-e85",
+                         "label":  "C8 ZR1 E85 Street/Track (24 PSI IC · E85)",
+                         "note":  "Modest extra boost on factory dual DI+PI fueling with E85.",
+                         "boostPsi":  24,
+                         "isIntercooled":  true,
+                         "aspirationId":  "turbo",
+                         "fuelTypeId":  "e85",
+                         "peakRpm":  7200,
+                         "headTierId":  "race-all-out"
+                     },
+                     {
+                         "id":  "gen6-lt7-344",
+                         "label":  "5.6L Billet Flat-Plane Stroker (4.104\" × 3.250\")",
+                         "note":  "Custom billet flat-plane stroker crank retaining short-deck Gemini clearance (~344 CID).",
+                         "strokeIn":  3.25,
+                         "rodLengthIn":  5.65,
+                         "boostPsi":  22,
+                         "isIntercooled":  true,
+                         "aspirationId":  "turbo",
+                         "fuelTypeId":  "e85",
+                         "headTierId":  "race-all-out",
+                         "peakRpm":  7200
+                     },
+                     {
+                         "id":  "gen6-lt7-337",
+                         "label":  "5.52L Sleeved Big-Bore (4.125\" × 3.150\")",
+                         "note":  "Darton-style sleeved big-bore opening displacement to 336.8 CID.",
+                         "baseBoreIn":  4.125,
+                         "overboreIn":  0,
+                         "boostPsi":  24,
+                         "isIntercooled":  true,
+                         "aspirationId":  "turbo",
+                         "fuelTypeId":  "e85",
+                         "headTierId":  "race-all-out"
+                     }
+                 ],
+    "gm-iron-duke-25":  [
+                            {
+                                "id":  "iron-duke-163",
+                                "label":  "163 Super Duty Build (4.000\" × 3.250\")",
+                                "note":  "Classic circle-track / Fiero stroker concept.",
+                                "strokeIn":  3.25,
+                                "rodLengthIn":  6.05,
+                                "headTierId":  "mild-2v",
+                                "peakRpm":  5200
+                            },
+                            {
+                                "id":  "iron-duke-153",
+                                "label":  "153 Cleanup Build (4.030\" × 3.000\")",
+                                "note":  "Standard +.030\" SBC-piston rebuild for durable street/circle-track duty.",
+                                "overboreIn":  0.03,
+                                "headTierId":  "mild-2v",
+                                "camProfileId":  "street-tow",
+                                "peakRpm":  4800
+                            }
+                        ],
+    "gm-ecotec-20-ltg":  [
+                             {
+                                 "id":  "ecotec-ltg-e85",
+                                 "label":  "LTG Big-Turbo / E85 (24 PSI IC · E85)",
+                                 "note":  "Upgraded turbo + flex-fuel E85 on 2.0T Camaro / ATS.",
+                                 "boostPsi":  24,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "e85",
+                                 "peakRpm":  6400
+                             },
+                             {
+                                 "id":  "ecotec-ltg-22l",
+                                 "label":  "2.2L Forged Stroker (86.5 mm × 94.6 mm)",
+                                 "note":  "Custom 94.6 mm stroker crank + +.020\" forged pistons boosting torque across the band.",
+                                 "overboreIn":  0.02,
+                                 "strokeIn":  3.724,
+                                 "rodLengthIn":  5.835,
+                                 "boostPsi":  22,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "e85",
+                                 "peakRpm":  6400
+                             },
+                             {
+                                 "id":  "ecotec-ltg-202l",
+                                 "label":  "2.02L Forged Hone (86.5 mm × 86.0 mm)",
+                                 "note":  "Forged piston cleanup hone built for high-boost street/track duty.",
+                                 "overboreIn":  0.02,
+                                 "boostPsi":  26,
+                                 "isIntercooled":  true,
+                                 "aspirationId":  "turbo",
+                                 "fuelTypeId":  "e85",
+                                 "peakRpm":  6600
+                             }
+                         ],
+    "gm-ecotec-22":  [
+                         {
+                             "id":  "ecotec-22-turbo",
+                             "label":  "2.2L Forged Turbo (14 PSI IC · 93 AKI)",
+                             "note":  "Popular budget Ecotec swap build.",
+                             "boostPsi":  14,
+                             "isIntercooled":  true,
+                             "aspirationId":  "turbo",
+                             "fuelTypeId":  "93",
+                             "peakRpm":  6400
+                         },
+                         {
+                             "id":  "ecotec-22-24-swap",
+                             "label":  "2.4L Crank Swap (86.0 mm × 98.0 mm — 2.28L)",
+                             "note":  "Uses longer 2.4L LE5 factory stroke inside the 86 mm block.",
+                             "strokeIn":  3.858,
+                             "rodLengthIn":  5.659,
+                             "headTierId":  "modern-street",
+                             "peakRpm":  6200
+                         },
+                         {
+                             "id":  "ecotec-22-24-bore",
+                             "label":  "2.4L Full Conversion (88.0 mm × 98.0 mm)",
+                             "note":  "Sleeved 88 mm bore paired with 2.4L LE5 crank for full 2.38L.",
+                             "baseBoreIn":  3.465,
+                             "overboreIn":  0,
+                             "strokeIn":  3.858,
+                             "rodLengthIn":  5.659
+                         }
+                     ],
+    "gm-ecotec-24":  [
+                         {
+                             "id":  "ecotec-24-sc",
+                             "label":  "2.4L LSJ Blower Swap (11 PSI IC · 93 AKI)",
+                             "note":  "Classic bolt-on supercharger swap onto 2.4L LE5.",
+                             "boostPsi":  11,
+                             "isIntercooled":  true,
+                             "aspirationId":  "supercharged",
+                             "fuelTypeId":  "93",
+                             "peakRpm":  6600
+                         },
+                         {
+                             "id":  "ecotec-24-25l",
+                             "label":  "2.5L Stroke Conversion (88.0 mm × 101.6 mm)",
+                             "note":  "Matches 2.5L LCV 4.000\" stroke displacement (2,473 cc).",
+                             "strokeIn":  4,
+                             "rodLengthIn":  5.6,
+                             "headTierId":  "modern-street",
+                             "peakRpm":  6200
+                         },
+                         {
+                             "id":  "ecotec-24-242l",
+                             "label":  "2.42L Forged Build (88.5 mm × 98.0 mm)",
+                             "note":  "Standard +.020\" forged piston hone for boosted LE5 builds.",
+                             "overboreIn":  0.02,
+                             "boostPsi":  14,
+                             "isIntercooled":  true,
+                             "aspirationId":  "turbo",
+                             "fuelTypeId":  "93",
+                             "peakRpm":  6500
+                         }
+                     ],
+    "gm-27-l3b":  [
+                      {
+                          "id":  "l3b-tune",
+                          "label":  "2.7L TurboMax Tuned (25 PSI IC · 93 AKI)",
+                          "note":  "Calibration-optimized mid-range torque on premium fuel.",
+                          "boostPsi":  25,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "93",
+                          "peakRpm":  5600
+                      },
+                      {
+                          "id":  "l3b-279l",
+                          "label":  "2.79L Forged Stroker (92.25 mm × 4.100\")",
+                          "note":  "Concept forged stroker crank maximizing mid-range boost response (~170 CID).",
+                          "strokeIn":  4.1,
+                          "rodLengthIn":  5.908,
+                          "boostPsi":  25,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "93",
+                          "peakRpm":  5600
+                      },
+                      {
+                          "id":  "l3b-273l",
+                          "label":  "2.73L Forged Overbore (92.75 mm × 102.0 mm)",
+                          "note":  "+.020\" forged piston cleanup bore tuned for heavy street/tow boost.",
+                          "overboreIn":  0.02,
+                          "boostPsi":  26,
+                          "isIntercooled":  true,
+                          "aspirationId":  "turbo",
+                          "fuelTypeId":  "e85",
+                          "peakRpm":  5600
+                      }
+                  ],
+    "gm-3800-l36":  [
+                        {
+                            "id":  "gm-3800-l36-turbo",
+                            "label":  "3800 NA-to-Turbo (12 PSI IC · E85)",
+                            "note":  "Classic budget iron-block Series II turbo swap.",
+                            "boostPsi":  12,
+                            "isIntercooled":  true,
+                            "aspirationId":  "turbo",
+                            "fuelTypeId":  "e85",
+                            "peakRpm":  5800
+                        },
+                        {
+                            "id":  "gm-3800-l36-250",
+                            "label":  "250 Forged Stroker (3.829\" × 3.625\")",
+                            "note":  "Classic 3.625\" forged stroker crank inside a +.030\" 3800 block.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.625,
+                            "rodLengthIn":  5.94,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5800
+                        },
+                        {
+                            "id":  "gm-3800-l36-235",
+                            "label":  "235 Forged Rebuild (3.829\" × 3.402\")",
+                            "note":  "+.030\" forged piston cleanup bore ready for turbo boost.",
+                            "overboreIn":  0.03,
+                            "boostPsi":  14,
+                            "isIntercooled":  true,
+                            "aspirationId":  "turbo",
+                            "fuelTypeId":  "e85"
+                        }
+                    ],
+    "gm-3800-l67":  [
+                        {
+                            "id":  "gm-3800-l67-pulley",
+                            "label":  "GTP 3.4\" Pulley / IC / E85 (12 PSI)",
+                            "note":  "Iconic intercooled pulley swap on 3800 Series II SC.",
+                            "boostPsi":  12,
+                            "isIntercooled":  true,
+                            "aspirationId":  "supercharged",
+                            "fuelTypeId":  "e85",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5800
+                        },
+                        {
+                            "id":  "gm-3800-l67-turbo",
+                            "label":  "L67 Single-Turbo Swap (18 PSI IC · E85)",
+                            "note":  "Replaces the M90 blower with a turbo on the tough L67 short block.",
+                            "boostPsi":  18,
+                            "isIntercooled":  true,
+                            "aspirationId":  "turbo",
+                            "fuelTypeId":  "e85",
+                            "peakRpm":  6000
+                        },
+                        {
+                            "id":  "gm-3800-l67-250",
+                            "label":  "250 Blown Stroker (3.829\" × 3.625\", 14 PSI IC)",
+                            "note":  "Forged 3.625\" stroker crank paired with intercooled pulley upgrade on E85.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  3.625,
+                            "rodLengthIn":  5.64,
+                            "boostPsi":  14,
+                            "isIntercooled":  true,
+                            "aspirationId":  "supercharged",
+                            "fuelTypeId":  "e85",
+                            "peakRpm":  5900
+                        }
+                    ],
+    "gm-pontiac-326":  [
+                           {
+                               "id":  "pont-326-348",
+                               "label":  "348 Crank Swap (3.719\" × 4.000\")",
+                               "note":  "421/428 stroke crank giving a sleeper 326 strong low-end torque.",
+                               "strokeIn":  4,
+                               "rodLengthIn":  6.625
+                           },
+                           {
+                               "id":  "pont-326-331",
+                               "label":  "331 Street Cruiser (3.749\" × 3.750\")",
+                               "note":  "Classic +.030\" 326 rebuild with 4-bbl intake and dual exhaust.",
+                               "overboreIn":  0.03,
+                               "headTierId":  "mild-2v",
+                               "camProfileId":  "street-tow",
+                               "peakRpm":  5000
+                           }
+                       ],
+    "gm-pontiac-350":  [
+                           {
+                               "id":  "pont-350-401",
+                               "label":  "401 Pontiac Stroker (3.907\" × 4.250\")",
+                               "note":  "Forged 4.250\" crank turning a Pontiac 350 into 401+ CID.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  4.25,
+                               "rodLengthIn":  6.625,
+                               "headTierId":  "modern-street",
+                               "camProfileId":  "street-tow"
+                           },
+                           {
+                               "id":  "pont-350-360",
+                               "label":  "360 Street Build (3.907\" × 3.754\")",
+                               "note":  "+.030\" Pontiac 350 rebuild topped with early high-compression heads.",
+                               "overboreIn":  0.03,
+                               "headTierId":  "mild-2v",
+                               "camProfileId":  "street-tow",
+                               "compressionRatio":  9.5,
+                               "peakRpm":  5200
+                           }
+                       ],
+    "gm-pontiac-428":  [
+                           {
+                               "id":  "pont-428-460",
+                               "label":  "460 Forged Stroker (4.150\" × 4.250\")",
+                               "note":  "Direct stroker upgrade pairing Pontiac 428 geometry with 4.250\" stroke.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  4.25,
+                               "rodLengthIn":  6.625,
+                               "headTierId":  "ported-perf",
+                               "camProfileId":  "street-tow"
+                           },
+                           {
+                               "id":  "pont-428-433",
+                               "label":  "433 Street HO (4.150\" × 4.000\")",
+                               "note":  "Standard +.030\" 428 HO rebuild with crisp street cam.",
+                               "overboreIn":  0.03,
+                               "headTierId":  "modern-street",
+                               "camProfileId":  "street-tow",
+                               "peakRpm":  5600
+                           }
+                       ],
+    "gm-olds-400":  [
+                        {
+                            "id":  "olds-400-447",
+                            "label":  "447 Crank Swap (4.090\" × 4.250\")",
+                            "note":  "455 stroke crank dropped into a +.030\" early 400 big-block.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  4.25,
+                            "rodLengthIn":  6.735
+                        },
+                        {
+                            "id":  "olds-400-418",
+                            "label":  "418 Rocket Rebuild (4.090\" × 3.975\")",
+                            "note":  "Standard +.030\" early 442 big-block rebuild with modern cam.",
+                            "overboreIn":  0.03,
+                            "headTierId":  "mild-2v",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5200
+                        }
+                    ],
+    "gm-olds-403":  [
+                        {
+                            "id":  "olds-403-bandit",
+                            "label":  "403 Trans Am Street Build (9.2:1 · 4,800 RPM)",
+                            "note":  "Upgraded heads/cam waking up the smog-era 6.6L.",
+                            "compressionRatio":  9.2,
+                            "headTierId":  "mild-2v",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  4800,
+                            "fuelTypeId":  "91"
+                        },
+                        {
+                            "id":  "olds-403-464",
+                            "label":  "464 Small-Block Stroker (4.351\" × 3.900\")",
+                            "note":  "Offset-ground 3.900\" stroker packing 464 CID inside a 9.330\" small-block deck.",
+                            "strokeIn":  3.9,
+                            "rodLengthIn":  6,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5000
+                        },
+                        {
+                            "id":  "olds-403-408",
+                            "label":  "408 Cleanup Rebuild (4.375\" × 3.385\")",
+                            "note":  "Light +.024\" hone recommended for windowed-main 403 castings.",
+                            "overboreIn":  0.024,
+                            "headTierId":  "mild-2v",
+                            "camProfileId":  "street-tow"
+                        }
+                    ],
+    "gm-olds-425":  [
+                        {
+                            "id":  "olds-425-461",
+                            "label":  "461 Crank Swap (4.155\" × 4.250\")",
+                            "note":  "455 stroke crank inside a +.030\" 425 Super Rocket block.",
+                            "overboreIn":  0.03,
+                            "strokeIn":  4.25,
+                            "rodLengthIn":  6.735,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow"
+                        },
+                        {
+                            "id":  "olds-425-431",
+                            "label":  "431 Super Rocket (4.155\" × 3.975\")",
+                            "note":  "+.030\" rebuild retaining the prized forged crank and 7.000\" rods.",
+                            "overboreIn":  0.03,
+                            "headTierId":  "modern-street",
+                            "camProfileId":  "street-tow",
+                            "peakRpm":  5500
+                        }
+                    ],
+    "gm-buick-400":  [
+                         {
+                             "id":  "buick-400-442",
+                             "label":  "442 TA Stroker (4.070\" × 4.250\")",
+                             "note":  "Forged 4.250\" crank inside a +.030\" GS 400 block.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.25,
+                             "rodLengthIn":  6.7,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow"
+                         },
+                         {
+                             "id":  "buick-400-406",
+                             "label":  "406 GS 400 Rebuild (4.070\" × 3.900\")",
+                             "note":  "+.030\" GS 400 street rebuild keeping stock 3.900\" stroke.",
+                             "overboreIn":  0.03,
+                             "headTierId":  "mild-2v",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5200
+                         }
+                     ],
+    "gm-buick-430":  [
+                         {
+                             "id":  "buick-430-475",
+                             "label":  "475 TA Stroker (4.218\" × 4.250\")",
+                             "note":  "Forged 4.250\" crank pushing a 430 block to 475 CID.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.25,
+                             "rodLengthIn":  6.7,
+                             "headTierId":  "modern-street",
+                             "camProfileId":  "street-tow"
+                         },
+                         {
+                             "id":  "buick-430-436",
+                             "label":  "436 Riviera Cruiser (4.218\" × 3.900\")",
+                             "note":  "+.030\" big-torque rebuild with modern hydraulic roller cam.",
+                             "overboreIn":  0.03,
+                             "headTierId":  "mild-2v",
+                             "camProfileId":  "street-tow",
+                             "peakRpm":  5200
+                         }
+                     ],
+    "gm-cad-472":  [
+                       {
+                           "id":  "cad-472-500",
+                           "label":  "500 Crank Swap (4.300\" × 4.304\")",
+                           "note":  "Direct drop-in swap turning a 472 into a 500 CID torque monster.",
+                           "strokeIn":  4.304,
+                           "rodLengthIn":  6.75
+                       },
+                       {
+                           "id":  "cad-472-478",
+                           "label":  "478 Street Build (4.330\" × 4.060\")",
+                           "note":  "+.030\" Cadillac 472 rebuild with aluminum intake and headers.",
+                           "overboreIn":  0.03,
+                           "headTierId":  "mild-2v",
+                           "camProfileId":  "street-tow",
+                           "peakRpm":  4800
+                       }
+                   ],
+    "gm-cad-northstar-46":  [
+                                {
+                                    "id":  "northstar-swap",
+                                    "label":  "Northstar Hot-Rod Tune (10.3:1 · 6,500 RPM)",
+                                    "note":  "Lightened chassis/kit-car swap tuned on 93 AKI.",
+                                    "headTierId":  "modern-street",
+                                    "camProfileId":  "street-tow",
+                                    "peakRpm":  6500,
+                                    "fuelTypeId":  "93"
+                                },
+                                {
+                                    "id":  "northstar-465",
+                                    "label":  "4.65L Forged Hone (93.5 mm × 84.0 mm)",
+                                    "note":  "+.020\" forged cleanup bore with head stud upgrade for high-RPM or boost.",
+                                    "overboreIn":  0.02,
+                                    "headTierId":  "ported-perf",
+                                    "peakRpm":  6800
+                                }
+                            ],
+    "gm-detroit-62":  [
+                          {
+                              "id":  "detroit-62-turbo",
+                              "label":  "6.2L Banks Sidewinder Turbo (10 PSI)",
+                              "note":  "Classic bolt-on turbo waking up the NA 6.2L diesel.",
+                              "boostPsi":  10,
+                              "isIntercooled":  false,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "ulsd",
+                              "dieselTierId":  "diesel-tow",
+                              "peakRpm":  3500
+                          },
+                          {
+                              "id":  "detroit-62-65-crank",
+                              "label":  "6.5L Crank Swap (3.980\" × 3.820\")",
+                              "note":  "Slight stroke bump from a factory 6.5L turbo-diesel crank.",
+                              "strokeIn":  3.82,
+                              "rodLengthIn":  6.45
+                          },
+                          {
+                              "id":  "detroit-62-384",
+                              "label":  "6.29L Overbore Rebuild (4.010\" × 3.800\")",
+                              "note":  "Standard +.030\" cleanup rebuild for long-lived HMMWV/truck duty.",
+                              "overboreIn":  0.03
+                          }
+                      ],
+    "gm-detroit-65":  [
+                          {
+                              "id":  "detroit-65-tow",
+                              "label":  "6.5L Reliability / Tow (14 PSI IC)",
+                              "note":  "Intercooler, upgraded turbo, and exhaust for lower EGTs.",
+                              "boostPsi":  14,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "ulsd",
+                              "dieselTierId":  "diesel-tow",
+                              "peakRpm":  3400
+                          },
+                          {
+                              "id":  "detroit-65-409",
+                              "label":  "6.7L Optimizer Stroker (4.060\" × 3.950\")",
+                              "note":  "Heavy-duty aftermarket stroker crank concept for Optimizer blocks.",
+                              "strokeIn":  3.95,
+                              "rodLengthIn":  6.45,
+                              "boostPsi":  18,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "ulsd",
+                              "dieselTierId":  "diesel-street"
+                          },
+                          {
+                              "id":  "detroit-65-400",
+                              "label":  "6.55L Rebuild (4.080\" × 3.820\")",
+                              "note":  "Standard +.020\" cleanup overbore with intercooler upgrade.",
+                              "overboreIn":  0.02,
+                              "boostPsi":  15,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "ulsd",
+                              "dieselTierId":  "diesel-tow"
+                          }
+                      ],
+    "gm-duramax-30-lm2":  [
+                              {
+                                  "id":  "dmax-30-lz0",
+                                  "label":  "LZ0 305 HP Spec (31 PSI IC · ULSD)",
+                                  "note":  "2023+ steel-piston LZ0 updated output profile.",
+                                  "boostPsi":  31,
+                                  "isIntercooled":  true,
+                                  "aspirationId":  "turbo",
+                                  "fuelTypeId":  "ulsd",
+                                  "dieselTierId":  "diesel-tow",
+                                  "peakRpm":  3750
+                              },
+                              {
+                                  "id":  "dmax-30-308l",
+                                  "label":  "3.08L Forged Stroker (84.0 mm × 3.650\")",
+                                  "note":  "Concept forged stroker crank boosting low-RPM diesel torque (~188 CID).",
+                                  "strokeIn":  3.65,
+                                  "rodLengthIn":  5.696,
+                                  "boostPsi":  32,
+                                  "isIntercooled":  true,
+                                  "aspirationId":  "turbo",
+                                  "fuelTypeId":  "ulsd",
+                                  "dieselTierId":  "diesel-street"
+                              },
+                              {
+                                  "id":  "dmax-30-020",
+                                  "label":  "3.03L Overbore Rebuild (84.5 mm × 90.0 mm)",
+                                  "note":  "+0.5 mm cleanup bore for custom forged rebuilds.",
+                                  "overboreIn":  0.02
+                              }
+                          ],
+    "mopar-slant6-170":  [
+                             {
+                                 "id":  "slant6-170-hyper",
+                                 "label":  "174 Hyper-Pak Street (3.436\" × 3.125\")",
+                                 "note":  "Classic +.030\" 170 Slant-6 with long-runner 4-bbl and header.",
+                                 "overboreIn":  0.03,
+                                 "headTierId":  "mild-2v",
+                                 "camProfileId":  "street-tow",
+                                 "peakRpm":  5000
+                             },
+                             {
+                                 "id":  "slant6-170-225",
+                                 "label":  "225 Tall-Deck Conversion (3.406\" × 4.125\")",
+                                 "note":  "Standard 225 tall-deck crank/rod swap geometry.",
+                                 "strokeIn":  4.125,
+                                 "rodLengthIn":  6.699,
+                                 "deckHeightIn":  10.68
+                             }
+                         ],
+    "mopar-slant6-198":  [
+                             {
+                                 "id":  "slant6-198-225",
+                                 "label":  "225 Crank Swap (3.406\" × 4.125\")",
+                                 "note":  "Direct conversion to 225 CID inside the tall-deck block.",
+                                 "strokeIn":  4.125,
+                                 "rodLengthIn":  6.699
+                             },
+                             {
+                                 "id":  "slant6-198-203",
+                                 "label":  "203 Street Rebuild (3.436\" × 3.640\")",
+                                 "note":  "Standard +.030\" cleanup bore keeping long 7.006\" rods.",
+                                 "overboreIn":  0.03,
+                                 "headTierId":  "mild-2v",
+                                 "peakRpm":  4800
+                             }
+                         ],
+    "mopar-poly-318":  [
+                           {
+                               "id":  "poly-318-390",
+                               "label":  "390 Poly Stroker (3.940\" × 4.000\")",
+                               "note":  "Forged 4.000\" stroker turning a vintage Poly 318 into a 390 CID sleeper.",
+                               "overboreIn":  0.03,
+                               "strokeIn":  4,
+                               "rodLengthIn":  6.123,
+                               "headTierId":  "mild-2v",
+                               "camProfileId":  "street-tow"
+                           },
+                           {
+                               "id":  "poly-318-323",
+                               "label":  "323 Dual-Quad Poly (3.940\" × 3.310\")",
+                               "note":  "Period +.030\" Poly 318 rebuild inspired by 1957–58 Fury V800.",
+                               "overboreIn":  0.03,
+                               "headTierId":  "mild-2v",
+                               "camProfileId":  "street-tow",
+                               "peakRpm":  5200
+                           }
+                       ],
+    "mopar-early-hemi-331":  [
+                                 {
+                                     "id":  "ehemi-331-354",
+                                     "label":  "354 Bore Upgrade (3.9375\" × 3.625\")",
+                                     "note":  "Sonic-checked 331 bored straight to 354 FirePower specs.",
+                                     "baseBoreIn":  3.9375,
+                                     "overboreIn":  0,
+                                     "headTierId":  "mild-2v",
+                                     "camProfileId":  "street-tow"
+                                 },
+                                 {
+                                     "id":  "ehemi-331-357",
+                                     "label":  "357 Stroker (3.8125\" × 3.906\")",
+                                     "note":  "392-stroke custom hot-rod crank inside a 331 low-deck block.",
+                                     "strokeIn":  3.906,
+                                     "rodLengthIn":  6.625,
+                                     "headTierId":  "mild-2v",
+                                     "camProfileId":  "street-tow"
+                                 }
+                             ],
+    "mopar-early-hemi-354":  [
+                                 {
+                                     "id":  "ehemi-354-386",
+                                     "label":  "386 Hot-Rod Stroker (3.9675\" × 3.906\")",
+                                     "note":  "392-stroke hot-rod FirePower combo.",
+                                     "overboreIn":  0.03,
+                                     "strokeIn":  3.906,
+                                     "rodLengthIn":  6.625,
+                                     "headTierId":  "mild-2v",
+                                     "camProfileId":  "street-tow"
+                                 },
+                                 {
+                                     "id":  "ehemi-354-364",
+                                     "label":  "364 Big-Bore (4.000\" × 3.625\")",
+                                     "note":  "392 piston diameter bored into a 354 block at factory stroke.",
+                                     "baseBoreIn":  4,
+                                     "overboreIn":  0,
+                                     "headTierId":  "mild-2v",
+                                     "camProfileId":  "street-tow"
+                                 }
+                             ],
+    "mopar-b-350":  [
+                        {
+                            "id":  "b-350-389",
+                            "label":  "389 Crank Swap (4.062\" × 3.750\")",
+                            "note":  "440 stroke crank fitted into the early low-deck B block.",
+                            "strokeIn":  3.75,
+                            "rodLengthIn":  6.358
+                        },
+                        {
+                            "id":  "b-350-355",
+                            "label":  "355 Golden Commando (4.092\" × 3.375\")",
+                            "note":  "Standard +.030\" cleanup rebuild for vintage 1958 Fury/DeSoto.",
+                            "overboreIn":  0.03,
+                            "headTierId":  "mild-2v",
+                            "peakRpm":  5200
+                        }
+                    ],
+    "mopar-b-361":  [
+                        {
+                            "id":  "b-361-401",
+                            "label":  "401 Crank Swap (4.125\" × 3.750\")",
+                            "note":  "440 stroke crank fitted into the 361 low-deck B block.",
+                            "strokeIn":  3.75,
+                            "rodLengthIn":  6.358
+                        },
+                        {
+                            "id":  "b-361-366",
+                            "label":  "366 Street Wedge (4.155\" × 3.375\")",
+                            "note":  "Standard +.030\" rebuild with upgraded 4-bbl and headers.",
+                            "overboreIn":  0.03,
+                            "headTierId":  "mild-2v",
+                            "peakRpm":  5000
+                        }
+                    ],
+    "mopar-rb-383":  [
+                         {
+                             "id":  "rb-383-430",
+                             "label":  "430 RB Stroker (4.061\" × 4.150\")",
+                             "note":  "Forged 4.150\" RB crank inside the rare raised-block 383.",
+                             "overboreIn":  0.03,
+                             "strokeIn":  4.15,
+                             "rodLengthIn":  6.768
+                         },
+                         {
+                             "id":  "rb-383-389",
+                             "label":  "389 Classic RB Rebuild (4.061\" × 3.750\")",
+                             "note":  "Standard +.030\" cleanup rebuild for rare 1959–60 RB 383 blocks.",
+                             "overboreIn":  0.03,
+                             "headTierId":  "mild-2v",
+                             "peakRpm":  5000
+                         }
+                     ],
+    "mopar-viper-83":  [
+                           {
+                               "id":  "viper-83-527",
+                               "label":  "527 Forged Stroker (4.032\" × 4.125\")",
+                               "note":  "Aftermarket forged stroker kit delivering 8.6L NA torque.",
+                               "strokeIn":  4.125,
+                               "rodLengthIn":  6.24,
+                               "headTierId":  "race-all-out",
+                               "camProfileId":  "strip-high-rpm",
+                               "peakRpm":  6000
+                           },
+                           {
+                               "id":  "viper-83-512",
+                               "label":  "512 Gen 5 Conversion (4.055\" × 3.961\")",
+                               "note":  "Gen 5 8.4L bore spec paired with factory 3.961\" stroke.",
+                               "baseBoreIn":  4.055,
+                               "overboreIn":  0,
+                               "headTierId":  "race-all-out",
+                               "peakRpm":  6200
+                           }
+                       ],
+    "mopar-magnum-v10":  [
+                             {
+                                 "id":  "magv10-503",
+                                 "label":  "503 Heavy-Duty Stroker (4.000\" × 4.000\")",
+                                 "note":  "Square 4x4 towing monster concept.",
+                                 "strokeIn":  4,
+                                 "rodLengthIn":  6.123
+                             },
+                             {
+                                 "id":  "magv10-495",
+                                 "label":  "495 Heavy-Duty Rebuild (4.030\" × 3.880\")",
+                                 "note":  "Standard +.030\" cleanup bore for iron-block Ram 2500/3500 V10.",
+                                 "overboreIn":  0.03,
+                                 "headTierId":  "mild-2v",
+                                 "camProfileId":  "street-tow"
+                             }
+                         ],
+    "mopar-srt4-24":  [
+                          {
+                              "id":  "srt4-stage3",
+                              "label":  "Stage 3 / Big Turbo (24 PSI IC · E85)",
+                              "note":  "Forged SRT-4 classic hitting 450–600+ whp on E85.",
+                              "boostPsi":  24,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "e85",
+                              "peakRpm":  6400,
+                              "headTierId":  "ported-perf"
+                          },
+                          {
+                              "id":  "srt4-25l",
+                              "label":  "2.5L Forged Stroker (87.5 mm × 4.100\")",
+                              "note":  "Custom 4.100\" forged stroker crank boosting spool for big-turbo setups.",
+                              "strokeIn":  4.1,
+                              "rodLengthIn":  5.568,
+                              "boostPsi":  26,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "e85",
+                              "headTierId":  "ported-perf",
+                              "peakRpm":  6500
+                          },
+                          {
+                              "id":  "srt4-249l",
+                              "label":  "2.49L Forged Overbore (88.5 mm × 101.0 mm)",
+                              "note":  "+.040\" forged rebuild bore built for high-boost street/strip duty.",
+                              "overboreIn":  0.04,
+                              "boostPsi":  28,
+                              "isIntercooled":  true,
+                              "aspirationId":  "turbo",
+                              "fuelTypeId":  "e85",
+                              "headTierId":  "ported-perf"
+                          }
+                      ],
+    "mopar-pentastar-36":  [
+                               {
+                                   "id":  "penta-36-sc",
+                                   "label":  "Pentastar Street Blower (7 PSI IC · 93)",
+                                   "note":  "Popular Ripp/Edelbrock supercharger kit on Wrangler/Charger.",
+                                   "boostPsi":  7,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "supercharged",
+                                   "fuelTypeId":  "93",
+                                   "peakRpm":  6500
+                               },
+                               {
+                                   "id":  "penta-36-375l",
+                                   "label":  "3.75L Concept Stroker (96.0 mm × 3.400\")",
+                                   "note":  "Mild concept stroker crank increasing mid-range V6 torque (~229 CID).",
+                                   "strokeIn":  3.4,
+                                   "rodLengthIn":  5.684,
+                                   "headTierId":  "modern-street",
+                                   "peakRpm":  6500
+                               },
+                               {
+                                   "id":  "penta-36-364l",
+                                   "label":  "3.64L Forged Hone (96.5 mm × 83.0 mm)",
+                                   "note":  "+.020\" forged cleanup hone prepped for boosted Wrangler/Charger builds.",
+                                   "overboreIn":  0.02,
+                                   "boostPsi":  10,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "supercharged",
+                                   "fuelTypeId":  "e85"
+                               }
+                           ],
+    "mopar-hurricane-so":  [
+                               {
+                                   "id":  "hurr-so-tune",
+                                   "label":  "Hurricane SO Tuned (26 PSI IC · 93 AKI)",
+                                   "note":  "Calibration-bumped 3.0T inline-6 matching HO-level punch.",
+                                   "boostPsi":  26,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "turbo",
+                                   "fuelTypeId":  "93",
+                                   "peakRpm":  5600
+                               },
+                               {
+                                   "id":  "hurr-so-308l",
+                                   "label":  "3.08L Forged Stroker (84.0 mm × 3.650\")",
+                                   "note":  "Concept forged stroker crank bumping displacement from 2.99L to 3.08L (~188 CID).",
+                                   "strokeIn":  3.65,
+                                   "rodLengthIn":  5.696,
+                                   "boostPsi":  28,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "turbo",
+                                   "fuelTypeId":  "e85",
+                                   "peakRpm":  5800
+                               },
+                               {
+                                   "id":  "hurr-so-303l",
+                                   "label":  "3.03L Forged Overbore (84.5 mm × 90.0 mm)",
+                                   "note":  "+0.5 mm forged cleanup bore for high-boost Hurricane twin-turbo builds.",
+                                   "overboreIn":  0.02,
+                                   "boostPsi":  27,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "turbo",
+                                   "fuelTypeId":  "93"
+                               }
+                           ],
+    "mopar-hurricane-ho":  [
+                               {
+                                   "id":  "hurr-ho-e85",
+                                   "label":  "Hurricane HO E85 Tune (30 PSI IC · E85)",
+                                   "note":  "Flex-fuel boost ramp leveraging forged 9.5:1 HO internals.",
+                                   "boostPsi":  30,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "turbo",
+                                   "fuelTypeId":  "e85",
+                                   "peakRpm":  6000
+                               },
+                               {
+                                   "id":  "hurr-ho-308l",
+                                   "label":  "3.08L Forged Stroker (84.0 mm × 3.650\")",
+                                   "note":  "Concept forged stroker crank + 9.5:1 HO compression for monster twin-turbo torque.",
+                                   "strokeIn":  3.65,
+                                   "rodLengthIn":  5.696,
+                                   "boostPsi":  32,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "turbo",
+                                   "fuelTypeId":  "e85",
+                                   "peakRpm":  6200
+                               },
+                               {
+                                   "id":  "hurr-ho-303l",
+                                   "label":  "3.03L Forged Overbore (84.5 mm × 90.0 mm)",
+                                   "note":  "+0.5 mm forged cleanup bore paired with E85 boost ramp.",
+                                   "overboreIn":  0.02,
+                                   "boostPsi":  31,
+                                   "isIntercooled":  true,
+                                   "aspirationId":  "turbo",
+                                   "fuelTypeId":  "e85",
+                                   "peakRpm":  6200
+                               }
+                           ],
+    "mopar-cummins-59-12v":  [
+                                 {
+                                     "id":  "cum59-12v-p7100",
+                                     "label":  "12V Fuel Plate / Turbo (38 PSI IC · ULSD)",
+                                     "note":  "Classic mechanical P7100 tow/street build.",
+                                     "boostPsi":  38,
+                                     "isIntercooled":  true,
+                                     "aspirationId":  "turbo",
+                                     "fuelTypeId":  "ulsd",
+                                     "dieselTierId":  "diesel-street",
+                                     "peakRpm":  3000
+                                 },
+                                 {
+                                     "id":  "cum59-12v-61l",
+                                     "label":  "6.1L Stroker (6.7L Crank Swap — 4.020\" × 4.882\")",
+                                     "note":  "Uses a 6.7L Cummins long-stroke crank inside the legendary 12-valve 6BT block (~372 CID).",
+                                     "strokeIn":  4.882,
+                                     "rodLengthIn":  7.598,
+                                     "boostPsi":  45,
+                                     "isIntercooled":  true,
+                                     "aspirationId":  "turbo",
+                                     "fuelTypeId":  "ulsd",
+                                     "dieselTierId":  "diesel-race"
+                                 },
+                                 {
+                                     "id":  "cum59-12v-367",
+                                     "label":  "6.01L Competition Bore (4.060\" × 4.724\")",
+                                     "note":  "+.040\" forged rebuild overbore for sled-pulling and drag trucks.",
+                                     "overboreIn":  0.04,
+                                     "boostPsi":  48,
+                                     "isIntercooled":  true,
+                                     "aspirationId":  "turbo",
+                                     "fuelTypeId":  "ulsd",
+                                     "dieselTierId":  "diesel-race"
+                                 }
+                             ],
+    "mopar-cummins-59-24v":  [
+                                 {
+                                     "id":  "cum59-24v-cr",
+                                     "label":  "CR Tow / Street (40 PSI IC · ULSD)",
+                                     "note":  "2003–07 Common Rail tuned with injectors and turbo upgrade.",
+                                     "boostPsi":  40,
+                                     "isIntercooled":  true,
+                                     "aspirationId":  "turbo",
+                                     "fuelTypeId":  "ulsd",
+                                     "dieselTierId":  "diesel-street",
+                                     "peakRpm":  3200
+                                 },
+                                 {
+                                     "id":  "cum59-24v-61l",
+                                     "label":  "6.1L Stroker (6.7L Crank Swap — 4.020\" × 4.882\")",
+                                     "note":  "Drops a 6.7L Cummins crank into the 5.9L Common Rail block (~372 CID).",
+                                     "strokeIn":  4.882,
+                                     "rodLengthIn":  7.598,
+                                     "boostPsi":  48,
+                                     "isIntercooled":  true,
+                                     "aspirationId":  "turbo",
+                                     "fuelTypeId":  "ulsd",
+                                     "dieselTierId":  "diesel-race"
+                                 },
+                                 {
+                                     "id":  "cum59-24v-367",
+                                     "label":  "6.01L Forged Overbore (4.060\" × 4.724\")",
+                                     "note":  "+.040\" competition rebuild bore yielding 367 CID.",
+                                     "overboreIn":  0.04,
+                                     "boostPsi":  50,
+                                     "isIntercooled":  true,
+                                     "aspirationId":  "turbo",
+                                     "fuelTypeId":  "ulsd",
+                                     "dieselTierId":  "diesel-race"
+                                 }
+                             ],
+    "mopar-cummins-67-ho":  [
+                                {
+                                    "id":  "cum67ho-tow",
+                                    "label":  "6.7L HO Heavy-Tow (40 PSI IC · ULSD)",
+                                    "note":  "Takes advantage of the lighter, stronger CGI block.",
+                                    "boostPsi":  40,
+                                    "isIntercooled":  true,
+                                    "aspirationId":  "turbo",
+                                    "fuelTypeId":  "ulsd",
+                                    "dieselTierId":  "diesel-tow",
+                                    "peakRpm":  3000
+                                },
+                                {
+                                    "id":  "cum67ho-70l",
+                                    "label":  "7.0L Billet Stroker (4.232\" × 5.100\")",
+                                    "note":  "Custom billet puller/drag stroker inside the CGI 6.7L block (~430 CID).",
+                                    "overboreIn":  0.02,
+                                    "strokeIn":  5.1,
+                                    "rodLengthIn":  7.49,
+                                    "boostPsi":  55,
+                                    "isIntercooled":  true,
+                                    "aspirationId":  "turbo",
+                                    "fuelTypeId":  "ulsd",
+                                    "dieselTierId":  "diesel-race"
+                                },
+                                {
+                                    "id":  "cum67ho-675l",
+                                    "label":  "6.75L Forged Hone (4.232\" × 4.882\")",
+                                    "note":  "+.020\" forged cleanup overbore for heavy-boost towing/street builds.",
+                                    "overboreIn":  0.02,
+                                    "boostPsi":  46,
+                                    "isIntercooled":  true,
+                                    "aspirationId":  "turbo",
+                                    "fuelTypeId":  "ulsd",
+                                    "dieselTierId":  "diesel-street"
+                                }
+                            ]
 }
